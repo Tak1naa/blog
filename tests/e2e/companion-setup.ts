@@ -9,6 +9,9 @@ export async function quietCompanionBackdrop(page: Page): Promise<void> {
     config.effects.sakura = false;
     config.effects.typewriter = false;
     config.background.wallpapers = config.background.wallpapers.slice(0, 1);
+    if (config.background.lightWallpapers) {
+      config.background.lightWallpapers = config.background.lightWallpapers.slice(0, 1);
+    }
     await route.fulfill({ response, json: config });
   });
 }

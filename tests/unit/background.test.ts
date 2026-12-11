@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recedeProgress, resolveBackgroundMode } from "../../src/enhancements/background";
+import { recedeProgress, resolveBackgroundMode, selectWallpapers } from "../../src/enhancements/background";
 
 describe("background policy", () => {
   const available = { enabled: true, userEnabled: true, mobileBlocked: false, reducedMotion: false };
@@ -28,5 +28,20 @@ describe("stage recede", () => {
 
   it("tolerates a zero-height hero", () => {
     expect(recedeProgress(10, 0)).toBe(1);
+  });
+});
+
+describe("theme wallpaper selection", () => {
+  const dark = [{ src: "/media/takina/aquarium.jpg", alt: "dark" }];
+  const light = [{ src: "/media/takina/daylight-sky.jpg", alt: "light" }];
+
+  it("uses lightWallpapers in light mode and dark wallpapers in dark mode", () => {
+    expect(selectWallpapers({ wallpapers: dark, lightWallpapers: light }, "light")).toEqual(light);
+    expect(selectWallpapers({ wallpapers: dark, lightWallpapers: light }, "dark")).toEqual(dark);
+  });
+
+  it("falls back to dark wallpapers when lightWallpapers are omitted", () => {
+    expect(selectWallpapers({ wallpapers: dark }, "light")).toEqual(dark);
+    expect(selectWallpapers({ wallpapers: dark, lightWallpapers: [] }, "light")).toEqual(dark);
   });
 });

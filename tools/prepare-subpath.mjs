@@ -14,7 +14,7 @@ export function prefixPath(value, base) {
 export function prefixText(text, base) {
   // Solitude's fallback helper can apply root twice to already-resolved images.
   while (text.includes(base + base.slice(1))) text = text.replaceAll(base + base.slice(1), base);
-  return text.replace(/(["'`(=])\/(custom|media|vendor|api|css|js|img|posts|archives|categories|tags|projects|links|about|music|credits|search\.xml|404\.html|atom\.xml|feed\.xml|feed\.xsl|sitemap\.xml|robots\.txt|sw\.js)(?=\/|["'`?#)\s]|$)/g,
+  return text.replace(/(["'`(=])\/(custom|media|vendor|api|css|js|img|posts|archives|categories|tags|projects|links|about|music|credits|search\.xml|404\.html|atom\.xml|feed\.xml|feed-style\.xml|feed\.xsl|sitemap\.xml|robots\.txt|sw\.js)(?=\/|["'`?#)\s]|$)/g,
     (_match, delimiter, namespace) => `${delimiter}${base}${namespace}`);
 }
 

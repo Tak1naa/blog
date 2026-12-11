@@ -49,7 +49,7 @@ describe("SEO, RSS/Atom feeds, sitemap, and reading metadata generation", () => 
 
     const [rss, atom, xsl] = generators.get("feeds")!(locals);
     expect(rss.path).toBe("feed.xml");
-    expect(rss.data).toContain('<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>');
+    expect(rss.data).toContain('<?xml-stylesheet type="text/xsl" href="/feed-style.xml"?>');
     expect(rss.data).toContain('<rss version="2.0"');
     expect(rss.data).toContain("https://tak1naa.github.io/blog/posts/speedtest-architecture/");
     expect(rss.data).toContain('href="https://tak1naa.github.io/blog/projects/"');
@@ -61,7 +61,7 @@ describe("SEO, RSS/Atom feeds, sitemap, and reading metadata generation", () => 
     expect(atom.path).toBe("atom.xml");
     expect(atom.data).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
     expect(atom.data).toContain('rel="alternate" type="text/html"');
-    expect(xsl.path).toBe("feed.xsl");
+    expect(xsl.path).toBe("feed-style.xml");
     expect(xsl.data).toContain("<xsl:stylesheet");
 
     const [sitemap, robots] = generators.get("sitemap-and-robots")!(locals);

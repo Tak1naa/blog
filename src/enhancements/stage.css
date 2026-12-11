@@ -105,6 +105,40 @@
     opacity: var(--recede);
   }
 
+  /* Daylight stage: bright sky-tinted veil and frosted reading wash over
+     light-toned official stills so light mode feels airy and cohesive. */
+  html[data-theme="light"] #ff-media-background {
+    background: #edf2fc;
+  }
+
+  html[data-theme="light"] .ff-wallpaper-slide.is-failed {
+    background: linear-gradient(145deg, #e5eefc, #f5f7fd);
+  }
+
+  html[data-theme="light"] .ff-background-overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        rgb(246 249 255 / calc(22% + var(--ff-overlay) * 32%)),
+        rgb(240 245 253 / calc(36% + var(--ff-overlay) * 44%))
+      );
+    backdrop-filter: blur(1.5px) saturate(1.04) brightness(1.05);
+  }
+
+  html[data-theme="light"] .ff-background-overlay::before {
+    background:
+      radial-gradient(ellipse 120% 90% at 50% 38%, transparent 52%, rgb(244 247 254 / 36%) 100%),
+      radial-gradient(ellipse 85% 75% at 50% 45%, rgb(255 255 255 / 14%) 0%, rgb(236 242 253 / 26%) 100%);
+  }
+
+  html[data-theme="light"] .ff-background-overlay::after {
+    background: linear-gradient(125deg, rgb(186 212 255 / 22%), transparent 52%, rgb(255 232 244 / 14%));
+  }
+
+  html[data-theme="light"] #ff-media-background::after {
+    background: linear-gradient(to bottom, rgb(246 248 254 / 70%), rgb(242 246 253 / 86%));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     #ff-media-background {
       transition: none;

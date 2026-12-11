@@ -33,7 +33,7 @@ hexo.extend.filter.register("after_render:html", html => {
   // Native image sources must work without executing theme JavaScript.
   html = html.replace(/<img\b[^>]*>/g, tag => {
     const avatar = /\/media\/takina\/avatar\.png/.test(tag);
-    const landscape = /\/media\/takina\/(?:aquarium|night-action)\.jpg/.test(tag);
+    const landscape = /\/media\/takina\/(?:aquarium|night-[a-z-]+|daylight-[a-z-]+)\.jpg/.test(tag);
     if (!/\bdecoding=/.test(tag)) tag = tag.replace("<img", '<img decoding="async"');
     if ((avatar || landscape) && !/\bwidth=/.test(tag)) {
       tag = tag.replace("<img", avatar ? '<img width="400" height="400"' : '<img width="1200" height="675"');

@@ -10,6 +10,9 @@ async function fixtureSite(page: Page, preview: string): Promise<void> {
     if (url.pathname === "/custom/config.json") {
       const config = await response.json(); config.effects.enabled = false;
       config.background.wallpapers = config.background.wallpapers.slice(0, 1);
+      if (config.background.lightWallpapers) {
+        config.background.lightWallpapers = config.background.lightWallpapers.slice(0, 1);
+      }
       await route.fulfill({ response, json: config });
     } else await route.fulfill({ response });
   });

@@ -106,6 +106,7 @@ export interface ExperienceConfig {
     intervalMs: number;
     transitionMs: number;
     overlayOpacity: number;
+    lightWallpapers?: WallpaperItem[];
     wallpapers: WallpaperItem[];
     video: {
       enabled: boolean;

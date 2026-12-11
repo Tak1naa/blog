@@ -7,6 +7,9 @@ test.beforeEach(async ({ page, baseURL }) => {
     const response = await route.fetch(); const config = await response.json();
     config.effects.sakura = false; config.effects.typewriter = false;
     config.background.wallpapers = config.background.wallpapers.slice(0, 1);
+    if (config.background.lightWallpapers) {
+      config.background.lightWallpapers = config.background.lightWallpapers.slice(0, 1);
+    }
     await route.fulfill({ response, json: config });
   });
   await page.addInitScript(() => {
@@ -50,6 +53,13 @@ test("Pages preserves local music, companion video and PJAX without backend requ
   await expect(page.locator("html")).toHaveAttribute("data-minimal", "true");
   await page.locator('[data-nav-action="minimal"]').click();
   await expect(page.locator("html")).not.toHaveAttribute("data-minimal", "true");
+  await expect(page.locator("#ff-media-background .ff-wallpaper-slide img").first()).toHaveAttribute("src", "/blog/media/takina/daylight-sky.jpg");
+  await page.locator('[data-nav-action="theme"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("#ff-media-background .ff-wallpaper-slide img").first()).toHaveAttribute("src", "/blog/media/takina/aquarium.jpg");
+  await page.locator('[data-nav-action="theme"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("#ff-media-background .ff-wallpaper-slide img").first()).toHaveAttribute("src", "/blog/media/takina/daylight-sky.jpg");
   await page.locator("#footer").scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("pages-footer.png") });
   expect(api).toEqual([]); expect(errors).toEqual([]);

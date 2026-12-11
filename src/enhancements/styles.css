@@ -437,6 +437,26 @@ figure.highlight .number {
   letter-spacing: -0.025em;
 }
 
+/* Light-mode hero sits over bright daylight stills with a luminous veil, so
+   crisp dark ink with a soft white halo replaces white-on-dark typography. */
+html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy {
+  color: #162038;
+  filter: none;
+  text-shadow:
+    0 0 22px rgb(255 255 255 / 96%),
+    0 2px 10px rgb(255 255 255 / 92%),
+    0 1px 2px rgb(255 255 255 / 90%);
+}
+
+html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-hero-title,
+html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy strong {
+  color: #0f182e;
+}
+
+html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-source {
+  color: #253b92;
+}
+
 .ff-hero-copy span {
   width: min(92vw, 900px);
   min-height: 1.6em;

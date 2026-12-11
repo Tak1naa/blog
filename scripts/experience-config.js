@@ -67,6 +67,7 @@ const experienceSchema = z.object({
     intervalMs: z.number().int().min(3000),
     transitionMs: z.number().int().min(200),
     overlayOpacity: z.number().min(0).max(0.85),
+    lightWallpapers: z.array(z.object({ src: mediaPath, alt: z.string() })).min(1).optional(),
     wallpapers: z.array(z.object({ src: mediaPath, alt: z.string() })).min(1),
     video: z.object({
       enabled: z.boolean(),

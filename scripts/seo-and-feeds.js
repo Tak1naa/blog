@@ -255,7 +255,7 @@ hexo.extend.generator.register("feeds", function generateFeeds(locals) {
 
   const atomXml = [
     '<?xml version="1.0" encoding="utf-8"?>',
-    '<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>',
+    '<?xml-stylesheet type="text/xsl" href="/feed-style.xml"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom">',
     `  <title>${escapeXml(title)}</title>`,
     subtitle ? `  <subtitle>${escapeXml(subtitle)}</subtitle>` : "",
@@ -293,7 +293,7 @@ hexo.extend.generator.register("feeds", function generateFeeds(locals) {
 
   const rssXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>',
+    '<?xml-stylesheet type="text/xsl" href="/feed-style.xml"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     "  <channel>",
     `    <title>${escapeXml(title)}</title>`,
@@ -311,7 +311,7 @@ hexo.extend.generator.register("feeds", function generateFeeds(locals) {
   return [
     { path: "feed.xml", data: rssXml },
     { path: "atom.xml", data: atomXml },
-    { path: "feed.xsl", data: buildFeedXsl() },
+    { path: "feed-style.xml", data: buildFeedXsl() },
   ];
 });
 
