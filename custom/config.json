@@ -102,6 +102,32 @@
     "intervalMs": 9000,
     "transitionMs": 1200,
     "overlayOpacity": 0.38,
+    "lightWallpapers": [
+      {
+        "src": "/blog/media/takina/daylight-sky.jpg",
+        "alt": "Takina Inoue overlooking a bright winter blue sky and Tokyo tower"
+      },
+      {
+        "src": "/blog/media/takina/daylight-cafe.jpg",
+        "alt": "Takina and Chisato at a sunlit Tokyo street cafe in clear daylight"
+      },
+      {
+        "src": "/blog/media/takina/daylight-op.jpg",
+        "alt": "Chisato and Takina running across a bright white sky with sakura petals"
+      },
+      {
+        "src": "/blog/media/takina/daylight-tower.jpg",
+        "alt": "Takina framed against a sunlit daytime sky over the Tokyo skyline"
+      },
+      {
+        "src": "/blog/media/takina/daylight-pastel.jpg",
+        "alt": "Takina and Chisato in a bright pastel daytime interior"
+      },
+      {
+        "src": "/blog/media/takina/daylight-room.jpg",
+        "alt": "Takina in a sunlit daytime room at Cafe LycoReco"
+      }
+    ],
     "wallpapers": [
       {
         "src": "/blog/media/takina/aquarium.jpg",
@@ -110,6 +136,22 @@
       {
         "src": "/blog/media/takina/night-action.jpg",
         "alt": "Night action illustration in deep cool tones"
+      },
+      {
+        "src": "/blog/media/takina/night-river.jpg",
+        "alt": "Takina by the shimmering blue night river in Tokyo"
+      },
+      {
+        "src": "/blog/media/takina/night-dusk.jpg",
+        "alt": "Takina framed against a quiet twilight sky at dusk"
+      },
+      {
+        "src": "/blog/media/takina/night-aim.jpg",
+        "alt": "Takina taking aim under cool blue night shadows"
+      },
+      {
+        "src": "/blog/media/takina/night-evening.jpg",
+        "alt": "Takina and Chisato in dim evening lighting"
       }
     ],
     "video": {

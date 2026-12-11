@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="/blog/feed.xsl"?>
+<?xml-stylesheet type="text/xsl" href="/blog/feed-style.xml"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Takina</title>
   <subtitle>Takina（Li³⁺）的个人博客：记录 Java 后端、Linux 与自托管折腾、AI 工程评测和踩坑笔记。</subtitle>
