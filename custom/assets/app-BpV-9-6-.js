@@ -1,66 +1,66 @@
-function Ge(s) {
+function We(s) {
   return typeof s == "number";
 }
-function He(s) {
+function Ne(s) {
   return typeof s == "string";
 }
-function Le(s) {
+function Me(s) {
   return typeof s == "boolean";
 }
-function rt(s) {
+function at(s) {
   return Object.prototype.toString.call(s) === "[object Object]";
 }
-function V(s) {
+function $(s) {
   return Math.abs(s);
 }
-function Re(s) {
+function ze(s) {
   return Math.sign(s);
 }
-function ge(s, n) {
-  return V(s - n);
-}
-function $t(s, n) {
-  if (s === 0 || n === 0 || V(s) <= V(n)) return 0;
-  const e = ge(V(s), V(n));
-  return V(e / s);
-}
-function Gt(s) {
-  return Math.round(s * 100) / 100;
-}
-function _e(s) {
-  return ve(s).map(Number);
-}
-function Z(s) {
-  return s[we(s)];
-}
-function we(s) {
-  return Math.max(0, s.length - 1);
-}
-function je(s, n) {
-  return n === we(s);
-}
-function st(s, n = 0) {
-  return Array.from(Array(s), (e, i) => n + i);
-}
-function ve(s) {
-  return Object.keys(s);
-}
-function vt(s, n) {
-  return [s, n].reduce((e, i) => (ve(i).forEach((r) => {
-    const c = e[r], u = i[r], m = rt(c) && rt(u);
-    e[r] = m ? vt(c, u) : u;
-  }), e), {});
-}
-function Be(s, n) {
-  return typeof n.MouseEvent < "u" && s instanceof n.MouseEvent;
+function _e(s, n) {
+  return $(s - n);
 }
 function Rt(s, n) {
+  if (s === 0 || n === 0 || $(s) <= $(n)) return 0;
+  const e = _e($(s), $(n));
+  return $(e / s);
+}
+function jt(s) {
+  return Math.round(s * 100) / 100;
+}
+function ye(s) {
+  return we(s).map(Number);
+}
+function J(s) {
+  return s[Se(s)];
+}
+function Se(s) {
+  return Math.max(0, s.length - 1);
+}
+function Ue(s, n) {
+  return n === Se(s);
+}
+function ct(s, n = 0) {
+  return Array.from(Array(s), (e, o) => n + o);
+}
+function we(s) {
+  return Object.keys(s);
+}
+function _t(s, n) {
+  return [s, n].reduce((e, o) => (we(o).forEach((r) => {
+    const c = e[r], u = o[r], m = at(c) && at(u);
+    e[r] = m ? _t(c, u) : u;
+  }), e), {});
+}
+function $e(s, n) {
+  return typeof n.MouseEvent < "u" && s instanceof n.MouseEvent;
+}
+function Gt(s, n) {
   const e = {
-    start: i,
+    start: o,
     center: r,
     end: c
   };
-  function i() {
+  function o() {
     return 0;
   }
   function r(f) {
@@ -70,13 +70,13 @@ function Rt(s, n) {
     return n - f;
   }
   function u(f, g) {
-    return He(s) ? e[s](f) : s(n, f, g);
+    return Ne(s) ? e[s](f) : s(n, f, g);
   }
   return {
     measure: u
   };
 }
-function ye() {
+function ke() {
   let s = [];
   function n(r, c, u, m = {
     passive: !0
@@ -88,26 +88,26 @@ function ye() {
       const g = r;
       g.addListener(u), f = () => g.removeListener(u);
     }
-    return s.push(f), i;
+    return s.push(f), o;
   }
   function e() {
     s = s.filter((r) => r());
   }
-  const i = {
+  const o = {
     add: n,
     clear: e
   };
-  return i;
+  return o;
 }
-function jt(s, n, e, i) {
-  const r = ye(), c = 1e3 / 60;
+function Wt(s, n, e, o) {
+  const r = ke(), c = 1e3 / 60;
   let u = null, m = 0, f = 0;
   function g() {
     r.add(s, "visibilitychange", () => {
       s.hidden && l();
     });
   }
-  function v() {
+  function b() {
     a(), r.clear();
   }
   function t(h) {
@@ -116,10 +116,10 @@ function jt(s, n, e, i) {
     const d = h - u;
     for (u = h, m += d; m >= c; )
       e(), m -= c;
-    const _ = m / c;
-    i(_), f && (f = n.requestAnimationFrame(t));
+    const v = m / c;
+    o(v), f && (f = n.requestAnimationFrame(t));
   }
-  function o() {
+  function i() {
     f || (f = n.requestAnimationFrame(t));
   }
   function a() {
@@ -130,29 +130,29 @@ function jt(s, n, e, i) {
   }
   return {
     init: g,
-    destroy: v,
-    start: o,
+    destroy: b,
+    start: i,
     stop: a,
     update: e,
-    render: i
+    render: o
   };
 }
-function Wt(s, n) {
-  const e = n === "rtl", i = s === "y", r = i ? "y" : "x", c = i ? "x" : "y", u = !i && e ? -1 : 1, m = v(), f = t();
+function zt(s, n) {
+  const e = n === "rtl", o = s === "y", r = o ? "y" : "x", c = o ? "x" : "y", u = !o && e ? -1 : 1, m = b(), f = t();
   function g(l) {
     const {
       height: p,
       width: h
     } = l;
-    return i ? p : h;
+    return o ? p : h;
   }
-  function v() {
-    return i ? "top" : e ? "right" : "left";
+  function b() {
+    return o ? "top" : e ? "right" : "left";
   }
   function t() {
-    return i ? "bottom" : e ? "left" : "right";
+    return o ? "bottom" : e ? "left" : "right";
   }
-  function o(l) {
+  function i(l) {
     return l * u;
   }
   return {
@@ -161,22 +161,22 @@ function Wt(s, n) {
     startEdge: m,
     endEdge: f,
     measureSize: g,
-    direction: o
+    direction: i
   };
 }
-function ce(s = 0, n = 0) {
-  const e = V(s - n);
-  function i(g) {
+function de(s = 0, n = 0) {
+  const e = $(s - n);
+  function o(g) {
     return g < s;
   }
   function r(g) {
     return g > n;
   }
   function c(g) {
-    return i(g) || r(g);
+    return o(g) || r(g);
   }
   function u(g) {
-    return c(g) ? i(g) ? s : n : g;
+    return c(g) ? o(g) ? s : n : g;
   }
   function m(g) {
     return e ? g - e * Math.ceil((g - n) / e) : g;
@@ -188,128 +188,128 @@ function ce(s = 0, n = 0) {
     constrain: u,
     reachedAny: c,
     reachedMax: r,
-    reachedMin: i,
+    reachedMin: o,
     removeOffset: m
   };
 }
 function yt(s, n, e) {
   const {
-    constrain: i
-  } = ce(0, s), r = s + 1;
+    constrain: o
+  } = de(0, s), r = s + 1;
   let c = u(n);
-  function u(o) {
-    return e ? V((r + o) % r) : i(o);
+  function u(i) {
+    return e ? $((r + i) % r) : o(i);
   }
   function m() {
     return c;
   }
-  function f(o) {
-    return c = u(o), t;
+  function f(i) {
+    return c = u(i), t;
   }
-  function g(o) {
-    return v().set(m() + o);
+  function g(i) {
+    return b().set(m() + i);
   }
-  function v() {
+  function b() {
     return yt(s, m(), e);
   }
   const t = {
     get: m,
     set: f,
     add: g,
-    clone: v
+    clone: b
   };
   return t;
 }
-function zt(s, n, e, i, r, c, u, m, f, g, v, t, o, a, l, p, h, d, _) {
+function Ut(s, n, e, o, r, c, u, m, f, g, b, t, i, a, l, p, h, d, v) {
   const {
-    cross: y,
+    cross: _,
     direction: S
   } = s, M = ["INPUT", "SELECT", "TEXTAREA"], x = {
     passive: !1
-  }, A = ye(), L = ye(), w = ce(50, 225).constrain(a.measure(20)), H = {
+  }, A = ke(), L = ke(), w = de(50, 225).constrain(a.measure(20)), H = {
     mouse: 300,
     touch: 400
-  }, P = {
+  }, O = {
     mouse: 500,
     touch: 600
-  }, G = l ? 43 : 25;
-  let z = !1, b = 0, T = 0, E = !1, O = !1, I = !1, C = !1;
-  function F(k) {
-    if (!_) return;
-    function B(Y) {
-      (Le(_) || _(k, Y)) && fe(Y);
+  }, R = l ? 43 : 25;
+  let z = !1, y = 0, T = 0, E = !1, C = !1, P = !1, F = !1;
+  function q(k) {
+    if (!v) return;
+    function D(Y) {
+      (Me(v) || v(k, Y)) && he(Y);
     }
-    const R = n;
-    A.add(R, "dragstart", (Y) => Y.preventDefault(), x).add(R, "touchmove", () => {
-    }, x).add(R, "touchend", () => {
-    }).add(R, "touchstart", B).add(R, "mousedown", B).add(R, "touchcancel", U).add(R, "contextmenu", U).add(R, "click", te, !0);
+    const j = n;
+    A.add(j, "dragstart", (Y) => Y.preventDefault(), x).add(j, "touchmove", () => {
+    }, x).add(j, "touchend", () => {
+    }).add(j, "touchstart", D).add(j, "mousedown", D).add(j, "touchcancel", U).add(j, "contextmenu", U).add(j, "click", te, !0);
   }
-  function q() {
+  function B() {
     A.clear(), L.clear();
   }
-  function $() {
-    const k = C ? e : n;
+  function V() {
+    const k = F ? e : n;
     L.add(k, "touchmove", X, x).add(k, "touchend", U).add(k, "mousemove", X, x).add(k, "mouseup", U);
   }
-  function j(k) {
-    const B = k.nodeName || "";
-    return M.includes(B);
+  function G(k) {
+    const D = k.nodeName || "";
+    return M.includes(D);
   }
   function W() {
-    return (l ? P : H)[C ? "mouse" : "touch"];
+    return (l ? O : H)[F ? "mouse" : "touch"];
   }
-  function ee(k, B) {
-    const R = t.add(Re(k) * -1), Y = v.byDistance(k, !l).distance;
-    return l || V(k) < w ? Y : h && B ? Y * 0.5 : v.byIndex(R.get(), 0).distance;
+  function ee(k, D) {
+    const j = t.add(ze(k) * -1), Y = b.byDistance(k, !l).distance;
+    return l || $(k) < w ? Y : h && D ? Y * 0.5 : b.byIndex(j.get(), 0).distance;
   }
-  function fe(k) {
-    const B = Be(k, i);
-    C = B, I = l && B && !k.buttons && z, z = ge(r.get(), u.get()) >= 2, !(B && k.button !== 0) && (j(k.target) || (E = !0, c.pointerDown(k), g.useFriction(0).useDuration(0), r.set(u), $(), b = c.readPoint(k), T = c.readPoint(k, y), o.emit("pointerDown")));
+  function he(k) {
+    const D = $e(k, o);
+    F = D, P = l && D && !k.buttons && z, z = _e(r.get(), u.get()) >= 2, !(D && k.button !== 0) && (G(k.target) || (E = !0, c.pointerDown(k), g.useFriction(0).useDuration(0), r.set(u), V(), y = c.readPoint(k), T = c.readPoint(k, _), i.emit("pointerDown")));
   }
   function X(k) {
-    if (!Be(k, i) && k.touches.length >= 2) return U(k);
-    const R = c.readPoint(k), Y = c.readPoint(k, y), J = ge(R, b), ne = ge(Y, T);
-    if (!O && !C && (!k.cancelable || (O = J > ne, !O)))
+    if (!$e(k, o) && k.touches.length >= 2) return U(k);
+    const j = c.readPoint(k), Y = c.readPoint(k, _), Z = _e(j, y), ne = _e(Y, T);
+    if (!C && !F && (!k.cancelable || (C = Z > ne, !C)))
       return U(k);
-    const re = c.pointerMove(k);
-    J > p && (I = !0), g.useFriction(0.3).useDuration(0.75), m.start(), r.add(S(re)), k.preventDefault();
+    const ce = c.pointerMove(k);
+    Z > p && (P = !0), g.useFriction(0.3).useDuration(0.75), m.start(), r.add(S(ce)), k.preventDefault();
   }
   function U(k) {
-    const R = v.byDistance(0, !1).index !== t.get(), Y = c.pointerUp(k) * W(), J = ee(S(Y), R), ne = $t(Y, J), re = G - 10 * ne, oe = d + ne / 50;
-    O = !1, E = !1, L.clear(), g.useDuration(re).useFriction(oe), f.distance(J, !l), C = !1, o.emit("pointerUp");
+    const j = b.byDistance(0, !1).index !== t.get(), Y = c.pointerUp(k) * W(), Z = ee(S(Y), j), ne = Rt(Y, Z), ce = R - 10 * ne, se = d + ne / 50;
+    C = !1, E = !1, L.clear(), g.useDuration(ce).useFriction(se), f.distance(Z, !l), F = !1, i.emit("pointerUp");
   }
   function te(k) {
-    I && (k.stopPropagation(), k.preventDefault(), I = !1);
+    P && (k.stopPropagation(), k.preventDefault(), P = !1);
   }
   function Q() {
     return E;
   }
   return {
-    init: F,
-    destroy: q,
+    init: q,
+    destroy: B,
     pointerDown: Q
   };
 }
-function Ut(s, n) {
-  let i, r;
+function Yt(s, n) {
+  let o, r;
   function c(t) {
     return t.timeStamp;
   }
-  function u(t, o) {
-    const l = `client${(o || s.scroll) === "x" ? "X" : "Y"}`;
-    return (Be(t, n) ? t : t.touches[0])[l];
+  function u(t, i) {
+    const l = `client${(i || s.scroll) === "x" ? "X" : "Y"}`;
+    return ($e(t, n) ? t : t.touches[0])[l];
   }
   function m(t) {
-    return i = t, r = t, u(t);
+    return o = t, r = t, u(t);
   }
   function f(t) {
-    const o = u(t) - u(r), a = c(t) - c(i) > 170;
-    return r = t, a && (i = t), o;
+    const i = u(t) - u(r), a = c(t) - c(o) > 170;
+    return r = t, a && (o = t), i;
   }
   function g(t) {
-    if (!i || !r) return 0;
-    const o = u(r) - u(i), a = c(t) - c(i), l = c(t) - c(r) > 170, p = o / a;
-    return a && !l && V(p) > 0.1 ? p : 0;
+    if (!o || !r) return 0;
+    const i = u(r) - u(o), a = c(t) - c(o), l = c(t) - c(r) > 170, p = i / a;
+    return a && !l && $(p) > 0.1 ? p : 0;
   }
   return {
     pointerDown: m,
@@ -318,18 +318,18 @@ function Ut(s, n) {
     readPoint: u
   };
 }
-function Yt() {
+function Xt() {
   function s(e) {
     const {
-      offsetTop: i,
+      offsetTop: o,
       offsetLeft: r,
       offsetWidth: c,
       offsetHeight: u
     } = e;
     return {
-      top: i,
+      top: o,
       right: r + c,
-      bottom: i + u,
+      bottom: o + u,
       left: r,
       width: c,
       height: u
@@ -339,37 +339,37 @@ function Yt() {
     measure: s
   };
 }
-function Xt(s) {
-  function n(i) {
-    return s * (i / 100);
+function Qt(s) {
+  function n(o) {
+    return s * (o / 100);
   }
   return {
     measure: n
   };
 }
-function Qt(s, n, e, i, r, c, u) {
-  const m = [s].concat(i);
-  let f, g, v = [], t = !1;
-  function o(h) {
+function Jt(s, n, e, o, r, c, u) {
+  const m = [s].concat(o);
+  let f, g, b = [], t = !1;
+  function i(h) {
     return r.measureSize(u.measure(h));
   }
   function a(h) {
     if (!c) return;
-    g = o(s), v = i.map(o);
-    function d(_) {
-      for (const y of _) {
+    g = i(s), b = o.map(i);
+    function d(v) {
+      for (const _ of v) {
         if (t) return;
-        const S = y.target === s, M = i.indexOf(y.target), x = S ? g : v[M], A = o(S ? s : i[M]);
-        if (V(A - x) >= 0.5) {
+        const S = _.target === s, M = o.indexOf(_.target), x = S ? g : b[M], A = i(S ? s : o[M]);
+        if ($(A - x) >= 0.5) {
           h.reInit(), n.emit("resize");
           break;
         }
       }
     }
-    f = new ResizeObserver((_) => {
-      (Le(c) || c(h, _)) && d(_);
+    f = new ResizeObserver((v) => {
+      (Me(c) || c(h, v)) && d(v);
     }), e.requestAnimationFrame(() => {
-      m.forEach((_) => f.observe(_));
+      m.forEach((v) => f.observe(v));
     });
   }
   function l() {
@@ -380,16 +380,16 @@ function Qt(s, n, e, i, r, c, u) {
     destroy: l
   };
 }
-function Zt(s, n, e, i, r, c) {
-  let u = 0, m = 0, f = r, g = c, v = s.get(), t = 0;
-  function o() {
-    const x = i.get() - s.get(), A = !f;
+function Kt(s, n, e, o, r, c) {
+  let u = 0, m = 0, f = r, g = c, b = s.get(), t = 0;
+  function i() {
+    const x = o.get() - s.get(), A = !f;
     let L = 0;
-    return A ? (u = 0, e.set(i), s.set(i), L = x) : (e.set(s), u += x / f, u *= g, v += u, s.add(u), L = v - t), m = Re(L), t = v, M;
+    return A ? (u = 0, e.set(o), s.set(o), L = x) : (e.set(s), u += x / f, u *= g, b += u, s.add(u), L = b - t), m = ze(L), t = b, M;
   }
   function a() {
-    const x = i.get() - n.get();
-    return V(x) < 1e-3;
+    const x = o.get() - n.get();
+    return $(x) < 1e-3;
   }
   function l() {
     return f;
@@ -401,12 +401,12 @@ function Zt(s, n, e, i, r, c) {
     return u;
   }
   function d() {
-    return y(r);
+    return _(r);
   }
-  function _() {
+  function v() {
     return S(c);
   }
-  function y(x) {
+  function _(x) {
     return f = x, M;
   }
   function S(x) {
@@ -416,56 +416,56 @@ function Zt(s, n, e, i, r, c) {
     direction: p,
     duration: l,
     velocity: h,
-    seek: o,
+    seek: i,
     settled: a,
-    useBaseFriction: _,
+    useBaseFriction: v,
     useBaseDuration: d,
     useFriction: S,
-    useDuration: y
+    useDuration: _
   };
   return M;
 }
-function Kt(s, n, e, i, r) {
-  const c = r.measure(10), u = r.measure(50), m = ce(0.1, 0.99);
+function Zt(s, n, e, o, r) {
+  const c = r.measure(10), u = r.measure(50), m = de(0.1, 0.99);
   let f = !1;
   function g() {
     return !(f || !s.reachedAny(e.get()) || !s.reachedAny(n.get()));
   }
-  function v(a) {
+  function b(a) {
     if (!g()) return;
-    const l = s.reachedMin(n.get()) ? "min" : "max", p = V(s[l] - n.get()), h = e.get() - n.get(), d = m.constrain(p / u);
-    e.subtract(h * d), !a && V(h) < c && (e.set(s.constrain(e.get())), i.useDuration(25).useBaseFriction());
+    const l = s.reachedMin(n.get()) ? "min" : "max", p = $(s[l] - n.get()), h = e.get() - n.get(), d = m.constrain(p / u);
+    e.subtract(h * d), !a && $(h) < c && (e.set(s.constrain(e.get())), o.useDuration(25).useBaseFriction());
   }
   function t(a) {
     f = !a;
   }
   return {
     shouldConstrain: g,
-    constrain: v,
+    constrain: b,
     toggleActive: t
   };
 }
-function Jt(s, n, e, i, r) {
-  const c = ce(-n + s, 0), u = t(), m = v(), f = o();
+function en(s, n, e, o, r) {
+  const c = de(-n + s, 0), u = t(), m = b(), f = i();
   function g(l, p) {
-    return ge(l, p) <= 1;
+    return _e(l, p) <= 1;
   }
-  function v() {
-    const l = u[0], p = Z(u), h = u.lastIndexOf(l), d = u.indexOf(p) + 1;
-    return ce(h, d);
+  function b() {
+    const l = u[0], p = J(u), h = u.lastIndexOf(l), d = u.indexOf(p) + 1;
+    return de(h, d);
   }
   function t() {
     return e.map((l, p) => {
       const {
         min: h,
         max: d
-      } = c, _ = c.constrain(l), y = !p, S = je(e, p);
-      return y ? d : S || g(h, _) ? h : g(d, _) ? d : _;
+      } = c, v = c.constrain(l), _ = !p, S = Ue(e, p);
+      return _ ? d : S || g(h, v) ? h : g(d, v) ? d : v;
     }).map((l) => parseFloat(l.toFixed(3)));
   }
-  function o() {
+  function i() {
     if (n <= s + r) return [c.max];
-    if (i === "keepSnaps") return u;
+    if (o === "keepSnaps") return u;
     const {
       min: l,
       max: p
@@ -477,81 +477,81 @@ function Jt(s, n, e, i, r) {
     scrollContainLimit: m
   };
 }
-function en(s, n, e) {
-  const i = n[0], r = e ? i - s : Z(n);
+function tn(s, n, e) {
+  const o = n[0], r = e ? o - s : J(n);
   return {
-    limit: ce(r, i)
+    limit: de(r, o)
   };
 }
-function tn(s, n, e, i) {
+function nn(s, n, e, o) {
   const c = n.min + 0.1, u = n.max + 0.1, {
     reachedMin: m,
     reachedMax: f
-  } = ce(c, u);
-  function g(o) {
-    return o === 1 ? f(e.get()) : o === -1 ? m(e.get()) : !1;
+  } = de(c, u);
+  function g(i) {
+    return i === 1 ? f(e.get()) : i === -1 ? m(e.get()) : !1;
   }
-  function v(o) {
-    if (!g(o)) return;
-    const a = s * (o * -1);
-    i.forEach((l) => l.add(a));
+  function b(i) {
+    if (!g(i)) return;
+    const a = s * (i * -1);
+    o.forEach((l) => l.add(a));
   }
   return {
-    loop: v
+    loop: b
   };
 }
-function nn(s) {
+function on(s) {
   const {
     max: n,
     length: e
   } = s;
-  function i(c) {
+  function o(c) {
     const u = c - n;
     return e ? u / -e : 0;
   }
   return {
-    get: i
+    get: o
   };
 }
-function on(s, n, e, i, r) {
+function rn(s, n, e, o, r) {
   const {
     startEdge: c,
     endEdge: u
   } = s, {
     groupSlides: m
-  } = r, f = t().map(n.measure), g = o(), v = a();
+  } = r, f = t().map(n.measure), g = i(), b = a();
   function t() {
-    return m(i).map((p) => Z(p)[u] - p[0][c]).map(V);
+    return m(o).map((p) => J(p)[u] - p[0][c]).map($);
   }
-  function o() {
-    return i.map((p) => e[c] - p[c]).map((p) => -V(p));
+  function i() {
+    return o.map((p) => e[c] - p[c]).map((p) => -$(p));
   }
   function a() {
     return m(g).map((p) => p[0]).map((p, h) => p + f[h]);
   }
   return {
     snaps: g,
-    snapsAligned: v
+    snapsAligned: b
   };
 }
-function rn(s, n, e, i, r, c) {
+function sn(s, n, e, o, r, c) {
   const {
     groupSlides: u
   } = r, {
     min: m,
     max: f
-  } = i, g = v();
-  function v() {
-    const o = u(c), a = !s || n === "keepSnaps";
-    return e.length === 1 ? [c] : a ? o : o.slice(m, f).map((l, p, h) => {
-      const d = !p, _ = je(h, p);
+  } = o, g = b();
+  function b() {
+    const i = u(c), a = !s || n === "keepSnaps";
+    return e.length === 1 ? [c] : a ? i : i.slice(m, f).map((l, p, h) => {
+      const d = !p, v = Ue(h, p);
       if (d) {
-        const y = Z(h[0]) + 1;
-        return st(y);
+        const _ = J(h[0]) + 1;
+        return ct(_);
       }
-      if (_) {
-        const y = we(c) - Z(h)[0] + 1;
-        return st(y, Z(h)[0]);
+      if (v) {
+        const _ = Se(c) - J(h)[0] + 1;
+        return ct(_, J(h)[0]);
       }
       return l;
     });
@@ -560,20 +560,20 @@ function rn(s, n, e, i, r, c) {
     slideRegistry: g
   };
 }
-function sn(s, n, e, i, r) {
+function an(s, n, e, o, r) {
   const {
     reachedAny: c,
     removeOffset: u,
     constrain: m
-  } = i;
+  } = o;
   function f(l) {
-    return l.concat().sort((p, h) => V(p) - V(h))[0];
+    return l.concat().sort((p, h) => $(p) - $(h))[0];
   }
   function g(l) {
-    const p = s ? u(l) : m(l), h = n.map((_, y) => ({
-      diff: v(_ - p, 0),
-      index: y
-    })).sort((_, y) => V(_.diff) - V(y.diff)), {
+    const p = s ? u(l) : m(l), h = n.map((v, _) => ({
+      diff: b(v - p, 0),
+      index: _
+    })).sort((v, _) => $(v.diff) - $(_.diff)), {
       index: d
     } = h[0];
     return {
@@ -581,52 +581,52 @@ function sn(s, n, e, i, r) {
       distance: p
     };
   }
-  function v(l, p) {
+  function b(l, p) {
     const h = [l, l + e, l - e];
     if (!s) return l;
     if (!p) return f(h);
-    const d = h.filter((_) => Re(_) === p);
-    return d.length ? f(d) : Z(h) - e;
+    const d = h.filter((v) => ze(v) === p);
+    return d.length ? f(d) : J(h) - e;
   }
   function t(l, p) {
-    const h = n[l] - r.get(), d = v(h, p);
+    const h = n[l] - r.get(), d = b(h, p);
     return {
       index: l,
       distance: d
     };
   }
-  function o(l, p) {
+  function i(l, p) {
     const h = r.get() + l, {
       index: d,
-      distance: _
-    } = g(h), y = !s && c(h);
-    if (!p || y) return {
+      distance: v
+    } = g(h), _ = !s && c(h);
+    if (!p || _) return {
       index: d,
       distance: l
     };
-    const S = n[d] - _, M = l + v(S, 0);
+    const S = n[d] - v, M = l + b(S, 0);
     return {
       index: d,
       distance: M
     };
   }
   return {
-    byDistance: o,
+    byDistance: i,
     byIndex: t,
-    shortcut: v
+    shortcut: b
   };
 }
-function an(s, n, e, i, r, c, u) {
+function cn(s, n, e, o, r, c, u) {
   function m(t) {
-    const o = t.distance, a = t.index !== n.get();
-    c.add(o), o && (i.duration() ? s.start() : (s.update(), s.render(1), s.update())), a && (e.set(n.get()), n.set(t.index), u.emit("select"));
+    const i = t.distance, a = t.index !== n.get();
+    c.add(i), i && (o.duration() ? s.start() : (s.update(), s.render(1), s.update())), a && (e.set(n.get()), n.set(t.index), u.emit("select"));
   }
-  function f(t, o) {
-    const a = r.byDistance(t, o);
+  function f(t, i) {
+    const a = r.byDistance(t, i);
     m(a);
   }
-  function g(t, o) {
-    const a = n.clone().set(t), l = r.byIndex(a.get(), o);
+  function g(t, i) {
+    const a = n.clone().set(t), l = r.byIndex(a.get(), i);
     m(l);
   }
   return {
@@ -634,23 +634,23 @@ function an(s, n, e, i, r, c, u) {
     index: g
   };
 }
-function cn(s, n, e, i, r, c, u, m) {
+function ln(s, n, e, o, r, c, u, m) {
   const f = {
     passive: !0,
     capture: !0
   };
   let g = 0;
-  function v(a) {
+  function b(a) {
     if (!m) return;
     function l(p) {
       if ((/* @__PURE__ */ new Date()).getTime() - g > 10) return;
       u.emit("slideFocusStart"), s.scrollLeft = 0;
-      const _ = e.findIndex((y) => y.includes(p));
-      Ge(_) && (r.useDuration(0), i.index(_, 0), u.emit("slideFocus"));
+      const v = e.findIndex((_) => _.includes(p));
+      We(v) && (r.useDuration(0), o.index(v, 0), u.emit("slideFocus"));
     }
     c.add(document, "keydown", t, !1), n.forEach((p, h) => {
       c.add(p, "focus", (d) => {
-        (Le(m) || m(a, d)) && l(h);
+        (Me(m) || m(a, d)) && l(h);
       }, f);
     });
   }
@@ -658,15 +658,15 @@ function cn(s, n, e, i, r, c, u, m) {
     a.code === "Tab" && (g = (/* @__PURE__ */ new Date()).getTime());
   }
   return {
-    init: v
+    init: b
   };
 }
-function me(s) {
+function ve(s) {
   let n = s;
   function e() {
     return n;
   }
-  function i(f) {
+  function o(f) {
     n = u(f);
   }
   function r(f) {
@@ -676,43 +676,43 @@ function me(s) {
     n -= u(f);
   }
   function u(f) {
-    return Ge(f) ? f : f.get();
+    return We(f) ? f : f.get();
   }
   return {
     get: e,
-    set: i,
+    set: o,
     add: r,
     subtract: c
   };
 }
-function bt(s, n) {
-  const e = s.scroll === "x" ? u : m, i = n.style;
+function wt(s, n) {
+  const e = s.scroll === "x" ? u : m, o = n.style;
   let r = null, c = !1;
-  function u(o) {
-    return `translate3d(${o}px,0px,0px)`;
+  function u(i) {
+    return `translate3d(${i}px,0px,0px)`;
   }
-  function m(o) {
-    return `translate3d(0px,${o}px,0px)`;
+  function m(i) {
+    return `translate3d(0px,${i}px,0px)`;
   }
-  function f(o) {
+  function f(i) {
     if (c) return;
-    const a = Gt(s.direction(o));
-    a !== r && (i.transform = e(a), r = a);
+    const a = jt(s.direction(i));
+    a !== r && (o.transform = e(a), r = a);
   }
-  function g(o) {
-    c = !o;
+  function g(i) {
+    c = !i;
   }
-  function v() {
-    c || (i.transform = "", n.getAttribute("style") || n.removeAttribute("style"));
+  function b() {
+    c || (o.transform = "", n.getAttribute("style") || n.removeAttribute("style"));
   }
   return {
-    clear: v,
+    clear: b,
     to: f,
     toggleActive: g
   };
 }
-function ln(s, n, e, i, r, c, u, m, f) {
-  const v = _e(r), t = _e(r).reverse(), o = d().concat(_());
+function un(s, n, e, o, r, c, u, m, f) {
+  const b = ye(r), t = ye(r).reverse(), i = d().concat(v());
   function a(A, L) {
     return A.reduce((w, H) => w - r[H], L);
   }
@@ -721,20 +721,20 @@ function ln(s, n, e, i, r, c, u, m, f) {
   }
   function p(A) {
     return c.map((L, w) => ({
-      start: L - i[w] + 0.5 + A,
+      start: L - o[w] + 0.5 + A,
       end: L + n - 0.5 + A
     }));
   }
   function h(A, L, w) {
     const H = p(L);
-    return A.map((P) => {
-      const G = w ? 0 : -e, z = w ? e : 0, b = w ? "end" : "start", T = H[P][b];
+    return A.map((O) => {
+      const R = w ? 0 : -e, z = w ? e : 0, y = w ? "end" : "start", T = H[O][y];
       return {
-        index: P,
+        index: O,
         loopPoint: T,
-        slideLocation: me(-1),
-        translate: bt(s, f[P]),
-        target: () => m.get() > T ? G : z
+        slideLocation: ve(-1),
+        translate: wt(s, f[O]),
+        target: () => m.get() > T ? R : z
       };
     });
   }
@@ -742,64 +742,64 @@ function ln(s, n, e, i, r, c, u, m, f) {
     const A = u[0], L = l(t, A);
     return h(L, e, !1);
   }
-  function _() {
-    const A = n - u[0] - 1, L = l(v, A);
+  function v() {
+    const A = n - u[0] - 1, L = l(b, A);
     return h(L, -e, !0);
   }
-  function y() {
-    return o.every(({
+  function _() {
+    return i.every(({
       index: A
     }) => {
-      const L = v.filter((w) => w !== A);
+      const L = b.filter((w) => w !== A);
       return a(L, n) <= 0.1;
     });
   }
   function S() {
-    o.forEach((A) => {
+    i.forEach((A) => {
       const {
         target: L,
         translate: w,
         slideLocation: H
-      } = A, P = L();
-      P !== H.get() && (w.to(P), H.set(P));
+      } = A, O = L();
+      O !== H.get() && (w.to(O), H.set(O));
     });
   }
   function M() {
-    o.forEach((A) => A.translate.clear());
+    i.forEach((A) => A.translate.clear());
   }
   return {
-    canLoop: y,
+    canLoop: _,
     clear: M,
     loop: S,
-    loopPoints: o
+    loopPoints: i
   };
 }
-function un(s, n, e) {
-  let i, r = !1;
+function dn(s, n, e) {
+  let o, r = !1;
   function c(f) {
     if (!e) return;
-    function g(v) {
-      for (const t of v)
+    function g(b) {
+      for (const t of b)
         if (t.type === "childList") {
           f.reInit(), n.emit("slidesChanged");
           break;
         }
     }
-    i = new MutationObserver((v) => {
-      r || (Le(e) || e(f, v)) && g(v);
-    }), i.observe(s, {
+    o = new MutationObserver((b) => {
+      r || (Me(e) || e(f, b)) && g(b);
+    }), o.observe(s, {
       childList: !0
     });
   }
   function u() {
-    i && i.disconnect(), r = !0;
+    o && o.disconnect(), r = !0;
   }
   return {
     init: c,
     destroy: u
   };
 }
-function dn(s, n, e, i) {
+function fn(s, n, e, o) {
   const r = {};
   let c = null, u = null, m, f = !1;
   function g() {
@@ -810,21 +810,21 @@ function dn(s, n, e, i) {
       }), c = null, u = null, e.emit("slidesInView"));
     }, {
       root: s.parentElement,
-      threshold: i
+      threshold: o
     }), n.forEach((l) => m.observe(l));
   }
-  function v() {
+  function b() {
     m && m.disconnect(), f = !0;
   }
   function t(l) {
-    return ve(r).reduce((p, h) => {
+    return we(r).reduce((p, h) => {
       const d = parseInt(h), {
-        isIntersecting: _
+        isIntersecting: v
       } = r[d];
-      return (l && _ || !l && !_) && p.push(d), p;
+      return (l && v || !l && !v) && p.push(d), p;
     }, []);
   }
-  function o(l = !0) {
+  function i(l = !0) {
     if (l && c) return c;
     if (!l && u) return u;
     const p = t(l);
@@ -832,181 +832,181 @@ function dn(s, n, e, i) {
   }
   return {
     init: g,
-    destroy: v,
-    get: o
+    destroy: b,
+    get: i
   };
 }
-function fn(s, n, e, i, r, c) {
+function pn(s, n, e, o, r, c) {
   const {
     measureSize: u,
     startEdge: m,
     endEdge: f
-  } = s, g = e[0] && r, v = l(), t = p(), o = e.map(u), a = h();
+  } = s, g = e[0] && r, b = l(), t = p(), i = e.map(u), a = h();
   function l() {
     if (!g) return 0;
-    const _ = e[0];
-    return V(n[m] - _[m]);
+    const v = e[0];
+    return $(n[m] - v[m]);
   }
   function p() {
     if (!g) return 0;
-    const _ = c.getComputedStyle(Z(i));
-    return parseFloat(_.getPropertyValue(`margin-${f}`));
+    const v = c.getComputedStyle(J(o));
+    return parseFloat(v.getPropertyValue(`margin-${f}`));
   }
   function h() {
-    return e.map((_, y, S) => {
-      const M = !y, x = je(S, y);
-      return M ? o[y] + v : x ? o[y] + t : S[y + 1][m] - _[m];
-    }).map(V);
+    return e.map((v, _, S) => {
+      const M = !_, x = Ue(S, _);
+      return M ? i[_] + b : x ? i[_] + t : S[_ + 1][m] - v[m];
+    }).map($);
   }
   return {
-    slideSizes: o,
+    slideSizes: i,
     slideSizesWithGaps: a,
-    startGap: v,
+    startGap: b,
     endGap: t
   };
 }
-function pn(s, n, e, i, r, c, u, m, f) {
+function hn(s, n, e, o, r, c, u, m, f) {
   const {
     startEdge: g,
-    endEdge: v,
+    endEdge: b,
     direction: t
-  } = s, o = Ge(e);
-  function a(d, _) {
-    return _e(d).filter((y) => y % _ === 0).map((y) => d.slice(y, y + _));
+  } = s, i = We(e);
+  function a(d, v) {
+    return ye(d).filter((_) => _ % v === 0).map((_) => d.slice(_, _ + v));
   }
   function l(d) {
-    return d.length ? _e(d).reduce((_, y, S) => {
-      const M = Z(_) || 0, x = M === 0, A = y === we(d), L = r[g] - c[M][g], w = r[g] - c[y][v], H = !i && x ? t(u) : 0, P = !i && A ? t(m) : 0, G = V(w - P - (L + H));
-      return S && G > n + f && _.push(y), A && _.push(d.length), _;
-    }, []).map((_, y, S) => {
-      const M = Math.max(S[y - 1] || 0);
-      return d.slice(M, _);
+    return d.length ? ye(d).reduce((v, _, S) => {
+      const M = J(v) || 0, x = M === 0, A = _ === Se(d), L = r[g] - c[M][g], w = r[g] - c[_][b], H = !o && x ? t(u) : 0, O = !o && A ? t(m) : 0, R = $(w - O - (L + H));
+      return S && R > n + f && v.push(_), A && v.push(d.length), v;
+    }, []).map((v, _, S) => {
+      const M = Math.max(S[_ - 1] || 0);
+      return d.slice(M, v);
     }) : [];
   }
   function p(d) {
-    return o ? a(d, e) : l(d);
+    return i ? a(d, e) : l(d);
   }
   return {
     groupSlides: p
   };
 }
-function hn(s, n, e, i, r, c, u) {
+function mn(s, n, e, o, r, c, u) {
   const {
     align: m,
     axis: f,
     direction: g,
-    startIndex: v,
+    startIndex: b,
     loop: t,
-    duration: o,
+    duration: i,
     dragFree: a,
     dragThreshold: l,
     inViewThreshold: p,
     slidesToScroll: h,
     skipSnaps: d,
-    containScroll: _,
-    watchResize: y,
+    containScroll: v,
+    watchResize: _,
     watchSlides: S,
     watchDrag: M,
     watchFocus: x
-  } = c, A = 2, L = Yt(), w = L.measure(n), H = e.map(L.measure), P = Wt(f, g), G = P.measureSize(w), z = Xt(G), b = Rt(m, G), T = !t && !!_, E = t || !!_, {
-    slideSizes: O,
-    slideSizesWithGaps: I,
-    startGap: C,
-    endGap: F
-  } = fn(P, w, H, e, E, r), q = pn(P, G, h, t, w, H, C, F, A), {
-    snaps: $,
-    snapsAligned: j
-  } = on(P, b, w, H, q), W = -Z($) + Z(I), {
+  } = c, A = 2, L = Xt(), w = L.measure(n), H = e.map(L.measure), O = zt(f, g), R = O.measureSize(w), z = Qt(R), y = Gt(m, R), T = !t && !!v, E = t || !!v, {
+    slideSizes: C,
+    slideSizesWithGaps: P,
+    startGap: F,
+    endGap: q
+  } = pn(O, w, H, e, E, r), B = hn(O, R, h, t, w, H, F, q, A), {
+    snaps: V,
+    snapsAligned: G
+  } = rn(O, y, w, H, B), W = -J(V) + J(P), {
     snapsContained: ee,
-    scrollContainLimit: fe
-  } = Jt(G, W, j, _, A), X = T ? ee : j, {
+    scrollContainLimit: he
+  } = en(R, W, G, v, A), X = T ? ee : G, {
     limit: U
-  } = en(W, X, t), te = yt(we(X), v, t), Q = te.clone(), N = _e(e), k = ({
-    dragHandler: ue,
-    scrollBody: Oe,
-    scrollBounds: Ce,
+  } = tn(W, X, t), te = yt(Se(X), b, t), Q = te.clone(), N = ye(e), k = ({
+    dragHandler: fe,
+    scrollBody: Fe,
+    scrollBounds: qe,
     options: {
-      loop: ke
+      loop: Ae
     }
   }) => {
-    ke || Ce.constrain(ue.pointerDown()), Oe.seek();
-  }, B = ({
-    scrollBody: ue,
-    translate: Oe,
-    location: Ce,
-    offsetLocation: ke,
-    previousLocation: Ct,
-    scrollLooper: Ft,
-    slideLooper: Dt,
-    dragHandler: qt,
-    animation: Ht,
-    eventHandler: Je,
-    scrollBounds: Bt,
+    Ae || qe.constrain(fe.pointerDown()), Fe.seek();
+  }, D = ({
+    scrollBody: fe,
+    translate: Fe,
+    location: qe,
+    offsetLocation: Ae,
+    previousLocation: Ft,
+    scrollLooper: qt,
+    slideLooper: Bt,
+    dragHandler: Ht,
+    animation: Dt,
+    eventHandler: tt,
+    scrollBounds: Nt,
     options: {
-      loop: et
+      loop: nt
     }
-  }, tt) => {
-    const nt = ue.settled(), Nt = !Bt.shouldConstrain(), ot = et ? nt : nt && Nt, it = ot && !qt.pointerDown();
-    it && Ht.stop();
-    const Vt = Ce.get() * tt + Ct.get() * (1 - tt);
-    ke.set(Vt), et && (Ft.loop(ue.direction()), Dt.loop()), Oe.to(ke.get()), it && Je.emit("settle"), ot || Je.emit("scroll");
-  }, R = jt(i, r, () => k(Pe), (ue) => B(Pe, ue)), Y = 0.68, J = X[te.get()], ne = me(J), re = me(J), oe = me(J), se = me(J), pe = Zt(ne, oe, re, se, o, Y), Ee = sn(t, X, W, U, se), Ie = an(R, te, Q, pe, Ee, se, u), Qe = nn(U), Ze = ye(), Pt = dn(n, e, u, p), {
-    slideRegistry: Ke
-  } = rn(T, _, X, fe, q, N), Ot = cn(s, e, Ke, Ie, pe, Ze, u, x), Pe = {
-    ownerDocument: i,
+  }, ot) => {
+    const it = fe.settled(), $t = !Nt.shouldConstrain(), rt = nt ? it : it && $t, st = rt && !Ht.pointerDown();
+    st && Dt.stop();
+    const Vt = qe.get() * ot + Ft.get() * (1 - ot);
+    Ae.set(Vt), nt && (qt.loop(fe.direction()), Bt.loop()), Fe.to(Ae.get()), st && tt.emit("settle"), rt || tt.emit("scroll");
+  }, j = Wt(o, r, () => k(Ce), (fe) => D(Ce, fe)), Y = 0.68, Z = X[te.get()], ne = ve(Z), ce = ve(Z), se = ve(Z), le = ve(Z), me = Kt(ne, se, ce, le, i, Y), Pe = an(t, X, W, U, le), Oe = cn(j, te, Q, me, Pe, le, u), Ke = on(U), Ze = ke(), Ot = fn(n, e, u, p), {
+    slideRegistry: et
+  } = sn(T, v, X, he, B, N), Ct = ln(s, e, et, Oe, me, Ze, u, x), Ce = {
+    ownerDocument: o,
     ownerWindow: r,
     eventHandler: u,
     containerRect: w,
     slideRects: H,
-    animation: R,
-    axis: P,
-    dragHandler: zt(P, s, i, r, se, Ut(P, r), ne, R, Ie, pe, Ee, te, u, z, a, l, d, Y, M),
+    animation: j,
+    axis: O,
+    dragHandler: Ut(O, s, o, r, le, Yt(O, r), ne, j, Oe, me, Pe, te, u, z, a, l, d, Y, M),
     eventStore: Ze,
     percentOfView: z,
     index: te,
     indexPrevious: Q,
     limit: U,
     location: ne,
-    offsetLocation: oe,
-    previousLocation: re,
+    offsetLocation: se,
+    previousLocation: ce,
     options: c,
-    resizeHandler: Qt(n, u, r, e, P, y, L),
-    scrollBody: pe,
-    scrollBounds: Kt(U, oe, se, pe, z),
-    scrollLooper: tn(W, U, oe, [ne, oe, re, se]),
-    scrollProgress: Qe,
-    scrollSnapList: X.map(Qe.get),
+    resizeHandler: Jt(n, u, r, e, O, _, L),
+    scrollBody: me,
+    scrollBounds: Zt(U, se, le, me, z),
+    scrollLooper: nn(W, U, se, [ne, se, ce, le]),
+    scrollProgress: Ke,
+    scrollSnapList: X.map(Ke.get),
     scrollSnaps: X,
-    scrollTarget: Ee,
-    scrollTo: Ie,
-    slideLooper: ln(P, G, W, O, I, $, X, oe, e),
-    slideFocus: Ot,
-    slidesHandler: un(n, u, S),
-    slidesInView: Pt,
+    scrollTarget: Pe,
+    scrollTo: Oe,
+    slideLooper: un(O, R, W, C, P, V, X, se, e),
+    slideFocus: Ct,
+    slidesHandler: dn(n, u, S),
+    slidesInView: Ot,
     slideIndexes: N,
-    slideRegistry: Ke,
-    slidesToScroll: q,
-    target: se,
-    translate: bt(P, n)
+    slideRegistry: et,
+    slidesToScroll: B,
+    target: le,
+    translate: wt(O, n)
   };
-  return Pe;
+  return Ce;
 }
-function mn() {
+function gn() {
   let s = {}, n;
   function e(g) {
     n = g;
   }
-  function i(g) {
+  function o(g) {
     return s[g] || [];
   }
   function r(g) {
-    return i(g).forEach((v) => v(n, g)), f;
+    return o(g).forEach((b) => b(n, g)), f;
   }
-  function c(g, v) {
-    return s[g] = i(g).concat([v]), f;
+  function c(g, b) {
+    return s[g] = o(g).concat([b]), f;
   }
-  function u(g, v) {
-    return s[g] = i(g).filter((t) => t !== v), f;
+  function u(g, b) {
+    return s[g] = o(g).filter((t) => t !== b), f;
   }
   function m() {
     s = {};
@@ -1020,7 +1020,7 @@ function mn() {
   };
   return f;
 }
-const gn = {
+const vn = {
   align: "center",
   axis: "x",
   container: null,
@@ -1042,24 +1042,24 @@ const gn = {
   watchSlides: !0,
   watchFocus: !0
 };
-function _n(s) {
+function bn(s) {
   function n(c, u) {
-    return vt(c, u || {});
+    return _t(c, u || {});
   }
   function e(c) {
-    const u = c.breakpoints || {}, m = ve(u).filter((f) => s.matchMedia(f).matches).map((f) => u[f]).reduce((f, g) => n(f, g), {});
+    const u = c.breakpoints || {}, m = we(u).filter((f) => s.matchMedia(f).matches).map((f) => u[f]).reduce((f, g) => n(f, g), {});
     return n(c, m);
   }
-  function i(c) {
-    return c.map((u) => ve(u.breakpoints || {})).reduce((u, m) => u.concat(m), []).map(s.matchMedia);
+  function o(c) {
+    return c.map((u) => we(u.breakpoints || {})).reduce((u, m) => u.concat(m), []).map(s.matchMedia);
   }
   return {
     mergeOptions: n,
     optionsAtMedia: e,
-    optionsMediaQueries: i
+    optionsMediaQueries: o
   };
 }
-function vn(s) {
+function _n(s) {
   let n = [];
   function e(c, u) {
     return n = u.filter(({
@@ -1068,91 +1068,91 @@ function vn(s) {
       [f.name]: f
     }), {});
   }
-  function i() {
+  function o() {
     n = n.filter((c) => c.destroy());
   }
   return {
     init: e,
-    destroy: i
+    destroy: o
   };
 }
-function We(s, n, e) {
-  const i = s.ownerDocument, r = i.defaultView, c = _n(r), u = vn(c), m = ye(), f = mn(), {
+function Ye(s, n, e) {
+  const o = s.ownerDocument, r = o.defaultView, c = bn(r), u = _n(c), m = ke(), f = gn(), {
     mergeOptions: g,
-    optionsAtMedia: v,
+    optionsAtMedia: b,
     optionsMediaQueries: t
   } = c, {
-    on: o,
+    on: i,
     off: a,
     emit: l
-  } = f, p = P;
-  let h = !1, d, _ = g(gn, We.globalOptions), y = g(_), S = [], M, x, A;
+  } = f, p = O;
+  let h = !1, d, v = g(vn, Ye.globalOptions), _ = g(v), S = [], M, x, A;
   function L() {
     const {
       container: N,
       slides: k
-    } = y;
-    x = (He(N) ? s.querySelector(N) : N) || s.children[0];
-    const R = He(k) ? x.querySelectorAll(k) : k;
-    A = [].slice.call(R || x.children);
+    } = _;
+    x = (Ne(N) ? s.querySelector(N) : N) || s.children[0];
+    const j = Ne(k) ? x.querySelectorAll(k) : k;
+    A = [].slice.call(j || x.children);
   }
   function w(N) {
-    const k = hn(s, x, A, i, r, N, f);
+    const k = mn(s, x, A, o, r, N, f);
     if (N.loop && !k.slideLooper.canLoop()) {
-      const B = Object.assign({}, N, {
+      const D = Object.assign({}, N, {
         loop: !1
       });
-      return w(B);
+      return w(D);
     }
     return k;
   }
   function H(N, k) {
-    h || (_ = g(_, N), y = v(_), S = k || S, L(), d = w(y), t([_, ...S.map(({
-      options: B
-    }) => B)]).forEach((B) => m.add(B, "change", P)), y.active && (d.translate.to(d.location.get()), d.animation.init(), d.slidesInView.init(), d.slideFocus.init(Q), d.eventHandler.init(Q), d.resizeHandler.init(Q), d.slidesHandler.init(Q), d.options.loop && d.slideLooper.loop(), x.offsetParent && A.length && d.dragHandler.init(Q), M = u.init(Q, S)));
+    h || (v = g(v, N), _ = b(v), S = k || S, L(), d = w(_), t([v, ...S.map(({
+      options: D
+    }) => D)]).forEach((D) => m.add(D, "change", O)), _.active && (d.translate.to(d.location.get()), d.animation.init(), d.slidesInView.init(), d.slideFocus.init(Q), d.eventHandler.init(Q), d.resizeHandler.init(Q), d.slidesHandler.init(Q), d.options.loop && d.slideLooper.loop(), x.offsetParent && A.length && d.dragHandler.init(Q), M = u.init(Q, S)));
   }
-  function P(N, k) {
-    const B = q();
-    G(), H(g({
-      startIndex: B
+  function O(N, k) {
+    const D = B();
+    R(), H(g({
+      startIndex: D
     }, N), k), f.emit("reInit");
   }
-  function G() {
+  function R() {
     d.dragHandler.destroy(), d.eventStore.clear(), d.translate.clear(), d.slideLooper.clear(), d.resizeHandler.destroy(), d.slidesHandler.destroy(), d.slidesInView.destroy(), d.animation.destroy(), u.destroy(), m.clear();
   }
   function z() {
-    h || (h = !0, m.clear(), G(), f.emit("destroy"), f.clear());
+    h || (h = !0, m.clear(), R(), f.emit("destroy"), f.clear());
   }
-  function b(N, k, B) {
-    !y.active || h || (d.scrollBody.useBaseFriction().useDuration(k === !0 ? 0 : y.duration), d.scrollTo.index(N, B || 0));
+  function y(N, k, D) {
+    !_.active || h || (d.scrollBody.useBaseFriction().useDuration(k === !0 ? 0 : _.duration), d.scrollTo.index(N, D || 0));
   }
   function T(N) {
     const k = d.index.add(1).get();
-    b(k, N, -1);
+    y(k, N, -1);
   }
   function E(N) {
     const k = d.index.add(-1).get();
-    b(k, N, 1);
-  }
-  function O() {
-    return d.index.add(1).get() !== q();
-  }
-  function I() {
-    return d.index.add(-1).get() !== q();
+    y(k, N, 1);
   }
   function C() {
-    return d.scrollSnapList;
+    return d.index.add(1).get() !== B();
+  }
+  function P() {
+    return d.index.add(-1).get() !== B();
   }
   function F() {
-    return d.scrollProgress.get(d.offsetLocation.get());
+    return d.scrollSnapList;
   }
   function q() {
+    return d.scrollProgress.get(d.offsetLocation.get());
+  }
+  function B() {
     return d.index.get();
   }
-  function $() {
+  function V() {
     return d.indexPrevious.get();
   }
-  function j() {
+  function G() {
     return d.slidesInView.get();
   }
   function W() {
@@ -1161,7 +1161,7 @@ function We(s, n, e) {
   function ee() {
     return M;
   }
-  function fe() {
+  function he() {
     return d;
   }
   function X() {
@@ -1174,31 +1174,31 @@ function We(s, n, e) {
     return A;
   }
   const Q = {
-    canScrollNext: O,
-    canScrollPrev: I,
+    canScrollNext: C,
+    canScrollPrev: P,
     containerNode: U,
-    internalEngine: fe,
+    internalEngine: he,
     destroy: z,
     off: a,
-    on: o,
+    on: i,
     emit: l,
     plugins: ee,
-    previousScrollSnap: $,
+    previousScrollSnap: V,
     reInit: p,
     rootNode: X,
     scrollNext: T,
     scrollPrev: E,
-    scrollProgress: F,
-    scrollSnapList: C,
-    scrollTo: b,
-    selectedScrollSnap: q,
+    scrollProgress: q,
+    scrollSnapList: F,
+    scrollTo: y,
+    selectedScrollSnap: B,
     slideNodes: te,
-    slidesInView: j,
+    slidesInView: G,
     slidesNotInView: W
   };
   return H(n, e), setTimeout(() => f.emit("init"), 0), Q;
 }
-We.globalOptions = void 0;
+Ye.globalOptions = void 0;
 const yn = {
   active: !0,
   breakpoints: {},
@@ -1211,48 +1211,48 @@ const yn = {
   stopOnLastSnap: !1,
   rootNode: null
 };
-function bn(s, n) {
+function wn(s, n) {
   const e = s.scrollSnapList();
   return typeof n == "number" ? e.map(() => n) : n(e, s);
 }
-function wn(s, n) {
+function kn(s, n) {
   const e = s.rootNode();
   return n && n(e) || e;
 }
-function ze(s = {}) {
-  let n, e, i, r, c = null, u = 0, m = !1, f = !1, g = !1, v = !1;
-  function t(b, T) {
-    e = b;
+function Xe(s = {}) {
+  let n, e, o, r, c = null, u = 0, m = !1, f = !1, g = !1, b = !1;
+  function t(y, T) {
+    e = y;
     const {
       mergeOptions: E,
-      optionsAtMedia: O
-    } = T, I = E(yn, ze.globalOptions), C = E(I, s);
-    if (n = O(C), e.scrollSnapList().length <= 1) return;
-    v = n.jump, i = !1, r = bn(e, n.delay);
+      optionsAtMedia: C
+    } = T, P = E(yn, Xe.globalOptions), F = E(P, s);
+    if (n = C(F), e.scrollSnapList().length <= 1) return;
+    b = n.jump, o = !1, r = wn(e, n.delay);
     const {
-      eventStore: F,
-      ownerDocument: q
-    } = e.internalEngine(), $ = !!e.internalEngine().options.watchDrag, j = wn(e, n.rootNode);
-    F.add(q, "visibilitychange", d), $ && e.on("pointerDown", y), $ && !n.stopOnInteraction && e.on("pointerUp", S), n.stopOnMouseEnter && F.add(j, "mouseenter", M), n.stopOnMouseEnter && !n.stopOnInteraction && F.add(j, "mouseleave", x), n.stopOnFocusIn && e.on("slideFocusStart", h), n.stopOnFocusIn && !n.stopOnInteraction && F.add(e.containerNode(), "focusout", p), n.playOnInit && p();
+      eventStore: q,
+      ownerDocument: B
+    } = e.internalEngine(), V = !!e.internalEngine().options.watchDrag, G = kn(e, n.rootNode);
+    q.add(B, "visibilitychange", d), V && e.on("pointerDown", _), V && !n.stopOnInteraction && e.on("pointerUp", S), n.stopOnMouseEnter && q.add(G, "mouseenter", M), n.stopOnMouseEnter && !n.stopOnInteraction && q.add(G, "mouseleave", x), n.stopOnFocusIn && e.on("slideFocusStart", h), n.stopOnFocusIn && !n.stopOnInteraction && q.add(e.containerNode(), "focusout", p), n.playOnInit && p();
   }
-  function o() {
-    e.off("pointerDown", y).off("pointerUp", S).off("slideFocusStart", h), h(), i = !0, m = !1;
+  function i() {
+    e.off("pointerDown", _).off("pointerUp", S).off("slideFocusStart", h), h(), o = !0, m = !1;
   }
   function a() {
     const {
-      ownerWindow: b
+      ownerWindow: y
     } = e.internalEngine();
-    b.clearTimeout(u), u = b.setTimeout(P, r[e.selectedScrollSnap()]), c = (/* @__PURE__ */ new Date()).getTime(), e.emit("autoplay:timerset");
+    y.clearTimeout(u), u = y.setTimeout(O, r[e.selectedScrollSnap()]), c = (/* @__PURE__ */ new Date()).getTime(), e.emit("autoplay:timerset");
   }
   function l() {
     const {
-      ownerWindow: b
+      ownerWindow: y
     } = e.internalEngine();
-    b.clearTimeout(u), u = 0, c = null, e.emit("autoplay:timerstopped");
+    y.clearTimeout(u), u = 0, c = null, e.emit("autoplay:timerstopped");
   }
   function p() {
-    if (!i) {
-      if (_()) {
+    if (!o) {
+      if (v()) {
         g = !0;
         return;
       }
@@ -1260,20 +1260,20 @@ function ze(s = {}) {
     }
   }
   function h() {
-    i || (m && e.emit("autoplay:stop"), l(), m = !1);
+    o || (m && e.emit("autoplay:stop"), l(), m = !1);
   }
   function d() {
-    if (_())
+    if (v())
       return g = m, h();
     g && p();
   }
-  function _() {
+  function v() {
     const {
-      ownerDocument: b
+      ownerDocument: y
     } = e.internalEngine();
-    return b.visibilityState === "hidden";
+    return y.visibilityState === "hidden";
   }
-  function y() {
+  function _() {
     f || h();
   }
   function S() {
@@ -1285,8 +1285,8 @@ function ze(s = {}) {
   function x() {
     f = !1, p();
   }
-  function A(b) {
-    typeof b < "u" && (v = b), p();
+  function A(y) {
+    typeof y < "u" && (b = y), p();
   }
   function L() {
     m && h();
@@ -1297,161 +1297,161 @@ function ze(s = {}) {
   function H() {
     return m;
   }
-  function P() {
+  function O() {
     const {
-      index: b
-    } = e.internalEngine(), T = b.clone().add(1).get(), E = e.scrollSnapList().length - 1, O = n.stopOnLastSnap && T === E;
-    if (e.canScrollNext() ? e.scrollNext(v) : e.scrollTo(0, v), e.emit("autoplay:select"), O) return h();
+      index: y
+    } = e.internalEngine(), T = y.clone().add(1).get(), E = e.scrollSnapList().length - 1, C = n.stopOnLastSnap && T === E;
+    if (e.canScrollNext() ? e.scrollNext(b) : e.scrollTo(0, b), e.emit("autoplay:select"), C) return h();
     p();
   }
-  function G() {
+  function R() {
     if (!c) return null;
-    const b = r[e.selectedScrollSnap()], T = (/* @__PURE__ */ new Date()).getTime() - c;
-    return b - T;
+    const y = r[e.selectedScrollSnap()], T = (/* @__PURE__ */ new Date()).getTime() - c;
+    return y - T;
   }
   return {
     name: "autoplay",
     options: s,
     init: t,
-    destroy: o,
+    destroy: i,
     play: A,
     stop: L,
     reset: w,
     isPlaying: H,
-    timeUntilNext: G
+    timeUntilNext: R
   };
 }
-ze.globalOptions = void 0;
-function at(s, n, e) {
+Xe.globalOptions = void 0;
+function lt(s, n, e) {
   return Math.min(Math.max(s, n), e);
 }
-function Fe(s) {
+function Be(s) {
   return typeof s == "number" && !isNaN(s);
 }
-function wt(s = {}) {
-  let r, c = [], u, m = 0, f = 0, g = 0, v = !1, t, o;
-  function a(b) {
-    r = b;
+function kt(s = {}) {
+  let r, c = [], u, m = 0, f = 0, g = 0, b = !1, t, i;
+  function a(y) {
+    r = y;
     const T = r.selectedScrollSnap(), {
       scrollBody: E,
-      containerRect: O,
-      axis: I
-    } = r.internalEngine(), C = I.measureSize(O);
-    u = at(C * 0.75, 200, 500), v = !1, c = r.scrollSnapList().map((F, q) => q === T ? 1 : 0), t = E.settled, o = r.scrollProgress, E.settled = P, r.scrollProgress = G, r.on("select", _).on("slideFocus", p).on("pointerDown", d).on("pointerUp", h), S(), p();
+      containerRect: C,
+      axis: P
+    } = r.internalEngine(), F = P.measureSize(C);
+    u = lt(F * 0.75, 200, 500), b = !1, c = r.scrollSnapList().map((q, B) => B === T ? 1 : 0), t = E.settled, i = r.scrollProgress, E.settled = O, r.scrollProgress = R, r.on("select", v).on("slideFocus", p).on("pointerDown", d).on("pointerUp", h), S(), p();
   }
   function l() {
     const {
-      scrollBody: b
+      scrollBody: y
     } = r.internalEngine();
-    b.settled = t, r.scrollProgress = o, r.off("select", _).off("slideFocus", p).off("pointerDown", d).off("pointerUp", h), r.slideNodes().forEach((T) => {
+    y.settled = t, r.scrollProgress = i, r.off("select", v).off("slideFocus", p).off("pointerDown", d).off("pointerUp", h), r.slideNodes().forEach((T) => {
       const E = T.style;
       E.opacity = "", E.transform = "", E.pointerEvents = "", T.getAttribute("style") || T.removeAttribute("style");
     });
   }
   function p() {
-    const b = r.selectedScrollSnap();
-    x(b, 1);
+    const y = r.selectedScrollSnap();
+    x(y, 1);
   }
   function h() {
-    v = !1;
+    b = !1;
   }
   function d() {
-    v = !1, m = 0, f = 0;
+    b = !1, m = 0, f = 0;
   }
-  function _() {
-    const b = r.internalEngine().scrollBody.duration();
-    f = b ? 0 : 1, v = !0, b || p();
+  function v() {
+    const y = r.internalEngine().scrollBody.duration();
+    f = y ? 0 : 1, b = !0, y || p();
   }
-  function y(b) {
+  function _(y) {
     const {
       axis: T
     } = r.internalEngine();
-    return `translate${T.scroll.toUpperCase()}(${T.direction(b)}px)`;
+    return `translate${T.scroll.toUpperCase()}(${T.direction(y)}px)`;
   }
   function S() {
     const {
-      translate: b,
+      translate: y,
       slideLooper: T
     } = r.internalEngine();
-    b.clear(), b.toggleActive(!1), T.loopPoints.forEach(({
+    y.clear(), y.toggleActive(!1), T.loopPoints.forEach(({
       translate: E
     }) => {
       E.clear(), E.toggleActive(!1);
     });
   }
-  function M(b) {
+  function M(y) {
     const {
       scrollSnaps: T,
       location: E,
-      target: O
+      target: C
     } = r.internalEngine();
-    !Fe(b) || c[b] < 0.5 || (E.set(T[b]), O.set(E));
+    !Be(y) || c[y] < 0.5 || (E.set(T[y]), C.set(E));
   }
-  function x(b, T) {
-    r.scrollSnapList().forEach((O, I) => {
-      const C = Math.abs(T), F = c[I], q = I === b, $ = q ? F + C : F - C, j = at($, 0, 1);
-      c[I] = j;
-      const W = q && v, ee = r.previousScrollSnap();
-      W && (c[ee] = 1 - j), q && L(b, j), A(I);
+  function x(y, T) {
+    r.scrollSnapList().forEach((C, P) => {
+      const F = Math.abs(T), q = c[P], B = P === y, V = B ? q + F : q - F, G = lt(V, 0, 1);
+      c[P] = G;
+      const W = B && b, ee = r.previousScrollSnap();
+      W && (c[ee] = 1 - G), B && L(y, G), A(P);
     });
   }
-  function A(b) {
-    const T = r.internalEngine().slideRegistry[b], {
+  function A(y) {
+    const T = r.internalEngine().slideRegistry[y], {
       scrollSnaps: E,
-      containerRect: O
-    } = r.internalEngine(), I = c[b];
-    T.forEach((C) => {
-      const F = r.slideNodes()[C].style, q = parseFloat(I.toFixed(2)), $ = q > 0, j = $ ? E[b] : O.width + 2, W = y(j);
-      $ && (F.transform = W), F.opacity = q.toString(), F.pointerEvents = I > 0.5 ? "auto" : "none", $ || (F.transform = W);
+      containerRect: C
+    } = r.internalEngine(), P = c[y];
+    T.forEach((F) => {
+      const q = r.slideNodes()[F].style, B = parseFloat(P.toFixed(2)), V = B > 0, G = V ? E[y] : C.width + 2, W = _(G);
+      V && (q.transform = W), q.opacity = B.toString(), q.pointerEvents = P > 0.5 ? "auto" : "none", V || (q.transform = W);
     });
   }
-  function L(b, T) {
+  function L(y, T) {
     const {
       index: E,
-      dragHandler: O,
-      scrollSnaps: I
-    } = r.internalEngine(), C = O.pointerDown(), F = 1 / (I.length - 1);
-    let q = b, $ = C ? r.selectedScrollSnap() : r.previousScrollSnap();
-    if (C && q === $) {
+      dragHandler: C,
+      scrollSnaps: P
+    } = r.internalEngine(), F = C.pointerDown(), q = 1 / (P.length - 1);
+    let B = y, V = F ? r.selectedScrollSnap() : r.previousScrollSnap();
+    if (F && B === V) {
       const ee = Math.sign(m) * -1;
-      q = $, $ = E.clone().set($).add(ee).get();
+      B = V, V = E.clone().set(V).add(ee).get();
     }
-    const j = $ * F, W = (q - $) * F;
-    g = j + W * T;
+    const G = V * q, W = (B - V) * q;
+    g = G + W * T;
   }
   function w() {
     const {
-      dragHandler: b,
+      dragHandler: y,
       index: T,
       scrollBody: E
-    } = r.internalEngine(), O = r.selectedScrollSnap();
-    if (!b.pointerDown()) return O;
-    const I = Math.sign(E.velocity()), C = Math.sign(m), F = T.clone().set(O).add(I * -1).get();
-    return !I || !C ? null : C === I ? F : O;
+    } = r.internalEngine(), C = r.selectedScrollSnap();
+    if (!y.pointerDown()) return C;
+    const P = Math.sign(E.velocity()), F = Math.sign(m), q = T.clone().set(C).add(P * -1).get();
+    return !P || !F ? null : F === P ? q : C;
   }
-  function H(b) {
+  function H(y) {
     const {
       dragHandler: T,
       scrollBody: E
-    } = b.internalEngine(), O = T.pointerDown(), I = E.velocity(), C = E.duration(), F = w(), q = !Fe(F);
-    if (O) {
-      if (!I) return;
-      m += I, f = Math.abs(I / u), M(F);
+    } = y.internalEngine(), C = T.pointerDown(), P = E.velocity(), F = E.duration(), q = w(), B = !Be(q);
+    if (C) {
+      if (!P) return;
+      m += P, f = Math.abs(P / u), M(q);
     }
-    if (!O) {
-      if (!C || q) return;
-      f += (1 - c[F]) / C, f *= 0.68;
+    if (!C) {
+      if (!F || B) return;
+      f += (1 - c[q]) / F, f *= 0.68;
     }
-    q || x(F, f);
+    B || x(q, f);
   }
-  function P() {
+  function O() {
     const {
-      target: b,
+      target: y,
       location: T
-    } = r.internalEngine(), E = b.get() - T.get(), O = Math.abs(E) >= 1, I = w(), C = !Fe(I);
-    return H(r), C || O ? !1 : c[I] > 0.999;
+    } = r.internalEngine(), E = y.get() - T.get(), C = Math.abs(E) >= 1, P = w(), F = !Be(P);
+    return H(r), F || C ? !1 : c[P] > 0.999;
   }
-  function G() {
+  function R() {
     return g;
   }
   return {
@@ -1461,10 +1461,10 @@ function wt(s = {}) {
     destroy: l
   };
 }
-wt.globalOptions = void 0;
-class kn {
-  constructor(n, e, i) {
-    this.config = n, this.onFallback = i, this.settings = e, this.mode = e.backgroundMode, this.isMobile = matchMedia(`(max-width: ${n.mobile.breakpoint - 1}px)`).matches, this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, this.root.id = "ff-media-background", this.root.setAttribute("aria-hidden", "true"), this.viewport.className = "ff-wallpaper-viewport", this.container.className = "ff-wallpaper-container", this.overlay.className = "ff-background-overlay", this.overlay.style.setProperty("--ff-overlay", String(e.overlayOpacity)), this.viewport.append(this.container), this.root.append(this.viewport, this.overlay), document.body.prepend(this.root), this.createSlides(), document.addEventListener("visibilitychange", this.onVisibility), window.addEventListener("scroll", this.onScroll, { passive: !0 }), window.addEventListener("resize", this.onScroll, { passive: !0 }), this.applyMode(this.allowedMode(this.mode)), this.updateRecede();
+kt.globalOptions = void 0;
+class Sn {
+  constructor(n, e, o) {
+    this.config = n, this.onFallback = o, this.settings = e, this.mode = e.backgroundMode, this.isMobile = matchMedia(`(max-width: ${n.mobile.breakpoint - 1}px)`).matches, this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, this.root.id = "ff-media-background", this.root.setAttribute("aria-hidden", "true"), this.viewport.className = "ff-wallpaper-viewport", this.container.className = "ff-wallpaper-container", this.overlay.className = "ff-background-overlay", this.overlay.style.setProperty("--ff-overlay", String(e.overlayOpacity)), this.viewport.append(this.container), this.root.append(this.viewport, this.overlay), document.body.prepend(this.root), this.createSlides(), document.addEventListener("visibilitychange", this.onVisibility), window.addEventListener("scroll", this.onScroll, { passive: !0 }), window.addEventListener("resize", this.onScroll, { passive: !0 }), this.applyMode(this.allowedMode(this.mode)), this.updateRecede();
   }
   root = document.createElement("div");
   viewport = document.createElement("div");
@@ -1494,7 +1494,7 @@ class kn {
     document.removeEventListener("visibilitychange", this.onVisibility), window.removeEventListener("scroll", this.onScroll), window.removeEventListener("resize", this.onScroll), this.recedeFrame !== void 0 && cancelAnimationFrame(this.recedeFrame), this.destroyVideo(), this.embla?.destroy(), this.root.remove();
   }
   allowedMode(n) {
-    return Sn(n, {
+    return An(n, {
       enabled: this.config.background.video.enabled,
       userEnabled: this.settings.video,
       mobileBlocked: this.isMobile && !this.config.mobile.video,
@@ -1509,8 +1509,8 @@ class kn {
       const m = document.createElement("img");
       m.src = c.src, m.alt = c.alt, m.decoding = "async", m.addEventListener("error", () => u.classList.add("is-failed"), { once: !0 }), u.append(m), this.container.append(u);
     }
-    const i = this.settings.carousel && !this.reducedMotion && (!this.isMobile || this.config.mobile.carousel), r = [wt()];
-    i ? (this.autoplay = ze({ delay: this.config.background.intervalMs, stopOnInteraction: !1 }), r.push(this.autoplay)) : this.autoplay = void 0, this.embla = We(this.viewport, { loop: !0 }, r);
+    const o = this.settings.carousel && !this.reducedMotion && (!this.isMobile || this.config.mobile.carousel), r = [kt()];
+    o ? (this.autoplay = Xe({ delay: this.config.background.intervalMs, stopOnInteraction: !1 }), r.push(this.autoplay)) : this.autoplay = void 0, this.embla = Ye(this.viewport, { loop: !0 }, r);
   }
   applyMode(n) {
     this.mode = n, this.root.dataset.mode = n, n === "video" ? this.createVideo() : this.destroyVideo();
@@ -1520,13 +1520,13 @@ class kn {
     const n = document.createElement("video");
     n.className = "ff-background-video", n.muted = !0, n.loop = !0, n.autoplay = !0, n.playsInline = !0, n.preload = "metadata", n.poster = this.config.background.video.poster;
     const e = this.config.background.video.sources.find(
-      (i) => i.src.toLowerCase().includes(".m3u8")
+      (o) => o.src.toLowerCase().includes(".m3u8")
     );
     if (e) this.attachHls(n, e.src);
     else
-      for (const i of this.config.background.video.sources) {
+      for (const o of this.config.background.video.sources) {
         const r = document.createElement("source");
-        r.src = i.src, r.type = i.type, n.append(r);
+        r.src = o.src, r.type = o.type, n.append(r);
       }
     n.addEventListener("playing", () => this.clearTimer(), { once: !0 }), n.addEventListener("error", () => this.fallbackToWallpaper(), { once: !0 }), this.loadTimer = window.setTimeout(
       () => this.fallbackToWallpaper(),
@@ -1538,10 +1538,10 @@ class kn {
       n.src = e;
       return;
     }
-    const { default: i } = await import("./hls-DoAwJBhU.js");
-    if (!i.isSupported() || this.video !== n) return this.fallbackToWallpaper();
-    const r = new i({ enableWorker: !0 });
-    r.loadSource(e), r.attachMedia(n), r.on(i.Events.ERROR, (c, u) => {
+    const { default: o } = await import("./hls-DoAwJBhU.js");
+    if (!o.isSupported() || this.video !== n) return this.fallbackToWallpaper();
+    const r = new o({ enableWorker: !0 });
+    r.loadSource(e), r.attachMedia(n), r.on(o.Events.ERROR, (c, u) => {
       u.fatal && this.fallbackToWallpaper();
     }), this.hls = r;
   }
@@ -1561,46 +1561,47 @@ class kn {
   }
   // Set on the stage root rather than :root so a scroll frame only restyles the stage.
   updateRecede() {
-    const n = document.querySelector("#page-header, #home_top"), e = An(window.scrollY, n?.offsetHeight || window.innerHeight);
+    const n = document.querySelector("#page-header, #home_top"), e = Tn(window.scrollY, n?.offsetHeight || window.innerHeight);
     e !== this.recede && (this.recede = e, this.root.style.setProperty("--recede", String(e)));
   }
   handleVisibility() {
     document.hidden ? this.autoplay?.stop() : this.autoplay?.play(), this.video && (document.hidden ? this.video.pause() : this.mode === "video" && this.video.play().catch(() => this.fallbackToWallpaper()));
   }
 }
-function Sn(s, n) {
+function An(s, n) {
   return s === "video" && (!n.enabled || !n.userEnabled || n.mobileBlocked || n.reducedMotion) ? "wallpaper" : s;
 }
-function An(s, n) {
+function Tn(s, n) {
   const e = Math.min(Math.max(s / Math.max(n, 1), 0), 1);
   return Math.round(e * 100) / 100;
 }
-const kt = "blog-experience:v1", St = "blog-music:v1", At = "blog-locale:v1";
-function Tn(s) {
+const St = "blog-experience:v1", At = "blog-music:v1", Tt = "blog-locale:v1";
+function xn(s) {
   try {
-    const n = JSON.parse(localStorage.getItem(kt) ?? "null");
+    const n = JSON.parse(localStorage.getItem(St) ?? "null");
     return !n || n.schema !== 1 ? s : {
       ...s,
       ...n,
       schema: 1,
-      overlayOpacity: Tt(Number(n.overlayOpacity ?? s.overlayOpacity), 0, 0.85)
+      minimal: !!(n.minimal ?? s.minimal ?? !1),
+      overlayOpacity: xt(Number(n.overlayOpacity ?? s.overlayOpacity), 0, 0.85)
     };
   } catch {
     return s;
   }
 }
-function xn(s) {
+function Ln(s) {
   try {
-    localStorage.setItem(kt, JSON.stringify(s));
+    localStorage.setItem(St, JSON.stringify(s));
   } catch {
   }
 }
-function Ln(s, n) {
+function Mn(s, n) {
   try {
-    const e = JSON.parse(localStorage.getItem(St) ?? "null");
+    const e = JSON.parse(localStorage.getItem(At) ?? "null");
     return {
       trackId: e?.trackId,
-      volume: Tt(Number(e?.volume ?? s), 0, 1),
+      volume: xt(Number(e?.volume ?? s), 0, 1),
       order: e?.order ?? n,
       seek: Math.max(0, Number(e?.seek ?? 0))
     };
@@ -1608,36 +1609,36 @@ function Ln(s, n) {
     return { volume: s, order: n, seek: 0 };
   }
 }
-function Mn(s) {
+function En(s) {
   try {
-    localStorage.setItem(St, JSON.stringify(s));
+    localStorage.setItem(At, JSON.stringify(s));
   } catch {
   }
 }
-function En() {
+function In() {
   try {
-    return localStorage.getItem(At) ?? void 0;
+    return localStorage.getItem(Tt) ?? void 0;
   } catch {
     return;
   }
 }
-function In(s) {
+function Pn(s) {
   try {
-    localStorage.setItem(At, s);
+    localStorage.setItem(Tt, s);
   } catch {
   }
 }
-function Tt(s, n, e) {
+function xt(s, n, e) {
   return Math.min(e, Math.max(n, s));
 }
-const Pn = "takina-live2d-position-v1";
-function On() {
+const On = "takina-live2d-position-v1";
+function Cn() {
   try {
-    localStorage.removeItem(Pn);
+    localStorage.removeItem(On);
   } catch {
   }
 }
-const Me = "en", de = {
+const Ee = "en", pe = {
   "media.play": "Play",
   "media.pause": "Pause",
   "media.openPlayer": "Open music player",
@@ -1653,12 +1654,16 @@ const Me = "en", de = {
   "bento.featured.cta": "Read the architecture",
   "bento.bio.eyebrow": "About Me",
   "bento.bio.name": "Takina",
-  "bento.bio.tagline": "Developer · Tinkerer",
-  "bento.bio.description": "Writing down things I've built, broken, and figured out along the way.",
+  "bento.bio.tagline": "CS Undergrad @ BJTU · Java / Linux / AI Infra",
+  "bento.bio.description": "Writing Java backends, Linux tools, self-hosted services, and LLM eval harnesses.",
   "bento.bio.focusLabel": "Interests",
-  "bento.bio.focus.distributedSystems": "Systems & Infra",
-  "bento.bio.focus.frontendCraft": "Web & UI",
-  "bento.bio.focus.webPerformance": "Self-Hosting",
+  "bento.bio.focus.distributedSystems": "Java / Spring",
+  "bento.bio.focus.frontendCraft": "AI Infra & Eval",
+  "bento.bio.focus.webPerformance": "Linux & Self-Hosting",
+  "bento.bio.linksLabel": "Profile links",
+  "bento.bio.github": "GitHub",
+  "bento.bio.projects": "Projects",
+  "bento.bio.about": "About",
   "bento.audio.eyebrow": "Now Playing",
   "bento.audio.idleTitle": "Ambient soundtrack",
   "bento.audio.playing": "Playing",
@@ -1702,6 +1707,7 @@ const Me = "en", de = {
   "music.order.random": "random",
   "settings.trigger": "Visual & Motion Settings",
   "settings.title": "Atmosphere & Motion",
+  "settings.minimal": "Minimal Reading Mode",
   "settings.video": "Background Video",
   "settings.carousel": "Wallpaper Carousel",
   "settings.effects": "Ambient Effects",
@@ -1722,6 +1728,7 @@ const Me = "en", de = {
   "nav.archives": "Archives",
   "nav.categories": "Categories",
   "nav.tags": "Tags",
+  "nav.projects": "Projects",
   "nav.community": "Community",
   "nav.links": "Links",
   "nav.profile": "Profile",
@@ -1731,6 +1738,11 @@ const Me = "en", de = {
   "nav.backToTop": "Back to top",
   "nav.randomPost": "Random post",
   "nav.search": "Search",
+  "nav.langToggle": "中文",
+  "nav.switchLang": "Switch language to Chinese",
+  "nav.rss": "Atom / RSS Feed",
+  "nav.minimalOn": "Enable Minimal Reading Mode",
+  "nav.minimalOff": "Exit Minimal Reading Mode",
   "sidebar.function": "Function",
   "sidebar.displayMode": "Display mode",
   "sidebar.tags": "Tags",
@@ -1749,8 +1761,8 @@ const Me = "en", de = {
   "aside.greeting.longTimeNoSee": "Long time no see, {name}",
   "aside.greeting.welcomeBack": "Welcome back, {name}",
   "aside.avatarAlt": "Avatar",
-  "aside.bioDescription": "A personal space for code, anime, and daily life.",
-  "aside.bioTagline": "Building tools, breaking things, and taking notes.",
+  "aside.bioDescription": "Writing Java backends, Linux tools, and self-hosted build notes.",
+  "aside.bioTagline": "CS undergrad at BJTU · Java / Linux / AI Infra",
   "aside.recentPosts": "Recent posts",
   "aside.postsCount": "Posts:",
   "aside.runtime": "Runtime:",
@@ -1763,9 +1775,13 @@ const Me = "en", de = {
   "time.monthsAgo": "{count} months ago",
   "post.new": "New",
   "post.unread": "Unread",
+  "post.toc": "Contents",
+  "post.words": "{count} words",
+  "post.readingTime": "{minutes} min read",
   "footer.navigation": "Navigation",
   "footer.resources": "Resources",
   "footer.archives": "Archives",
+  "footer.projects": "Projects",
   "footer.tags": "Tags",
   "footer.about": "About",
   "footer.credits": "Credits",
@@ -1781,22 +1797,22 @@ const Me = "en", de = {
   "visits.local": "Local previews are not counted. Visit counts appear on the public domain.",
   "visits.unavailable": "Visit counts are temporarily unavailable.",
   "pages.comments": "Comment on the server edition"
-}, Cn = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i, K = /* @__PURE__ */ new Map([[Me, { label: "English", messages: {} }]]), Ne = /* @__PURE__ */ new Set(), Ve = /* @__PURE__ */ new Set();
-let ae = Me, ct = 0;
-function Ue(s) {
+}, Fn = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i, K = /* @__PURE__ */ new Map([[Ee, { label: "English", messages: {} }]]), Ve = /* @__PURE__ */ new Set(), Re = /* @__PURE__ */ new Set();
+let ue = Ee, ut = 0;
+function Qe(s) {
   const n = s.trim().replace(/_/g, "-");
-  if (!Cn.test(n)) throw new TypeError(`Invalid locale code: "${s}"`);
-  return n.split("-").map((e, i) => i === 0 ? e.toLowerCase() : e.length === 2 ? e.toUpperCase() : e.length === 4 ? e[0].toUpperCase() + e.slice(1).toLowerCase() : e.toLowerCase()).join("-");
+  if (!Fn.test(n)) throw new TypeError(`Invalid locale code: "${s}"`);
+  return n.split("-").map((e, o) => o === 0 ? e.toLowerCase() : e.length === 2 ? e.toUpperCase() : e.length === 4 ? e[0].toUpperCase() + e.slice(1).toLowerCase() : e.toLowerCase()).join("-");
 }
-function xt(s) {
+function Lt(s) {
   const n = {};
   if (!s || typeof s != "object") return n;
-  for (const [e, i] of Object.entries(s))
-    e in de && typeof i == "string" && (n[e] = i);
+  for (const [e, o] of Object.entries(s))
+    e in pe && typeof o == "string" && (n[e] = o);
   return n;
 }
-function Lt() {
-  Ve.forEach((s) => {
+function Mt() {
+  Re.forEach((s) => {
     try {
       s();
     } catch (n) {
@@ -1804,110 +1820,110 @@ function Lt() {
     }
   });
 }
-function Mt() {
-  Ne.forEach((s) => {
+function Et() {
+  Ve.forEach((s) => {
     try {
-      s(ae);
+      s(ue);
     } catch (n) {
       console.error(n);
     }
   });
 }
-function lt(s, n, e = {}) {
-  const i = Ue(s), r = K.get(i);
-  K.set(i, {
+function dt(s, n, e = {}) {
+  const o = Qe(s), r = K.get(o);
+  K.set(o, {
     ...r,
-    label: n || r?.label || i,
-    messages: { ...r?.messages, ...xt(e) }
-  }), Lt(), Xe().includes(i) && Mt();
+    label: n || r?.label || o,
+    messages: { ...r?.messages, ...Lt(e) }
+  }), Mt(), Je().includes(o) && Et();
 }
-function Fn(s) {
-  const n = Ue(s.code), e = K.get(n);
+function qn(s) {
+  const n = Qe(s.code), e = K.get(n);
   K.set(n, {
     ...e,
     label: s.label || e?.label || n,
     messages: e?.messages ?? {},
     load: () => Nn(s.url)
-  }), Lt();
+  }), Mt();
 }
-function Et() {
+function It() {
   return [...K].map(([s, n]) => ({ code: s, label: n.label }));
 }
-function be() {
-  return ae;
+function oe() {
+  return ue;
 }
-function Ye(s) {
-  return Te(s, !0);
+function Ie(s) {
+  return be(s, !0);
 }
-async function Te(s, n) {
-  const e = qn(s);
+async function be(s, n) {
+  const e = je(s);
   if (!e) return !1;
-  const i = ++ct;
+  const o = ++ut;
   let r = !1;
-  const [c, ...u] = Xe(e).map((f) => Dn(f)), m = Promise.all(u.map((f) => f.catch(() => !1)));
+  const [c, ...u] = Je(e).map((f) => Bn(f)), m = Promise.all(u.map((f) => f.catch(() => !1)));
   try {
     r = await c;
   } catch (f) {
-    return console.warn(`Locale "${e}" could not be loaded, keeping "${ae}".`, f), !1;
+    return console.warn(`Locale "${e}" could not be loaded, keeping "${ue}".`, f), !1;
   }
-  return r = (await m).includes(!0) || r, i !== ct ? !1 : (n && In(e), e === ae && !r || (ae = e, Mt()), !0);
+  return r = (await m).includes(!0) || r, o !== ut ? !1 : (n && Pn(e), typeof document < "u" && (document.documentElement.lang = e), e === ue && !r || (ue = e, Et()), !0);
 }
-function Dn(s) {
+function Bn(s) {
   const n = K.get(s);
   return n?.load ? (n.pending ??= n.load().then((e) => {
-    const i = e && typeof e == "object" && "messages" in e ? e.messages : e, r = K.get(s);
-    return r.pack = xt(i), delete r.load, delete r.pending, !0;
+    const o = e && typeof e == "object" && "messages" in e ? e.messages : e, r = K.get(s);
+    return r.pack = Lt(o), delete r.load, delete r.pending, !0;
   }, (e) => {
     throw delete K.get(s)?.pending, e;
   }), n.pending) : Promise.resolve(!1);
 }
-function Xe(s = ae) {
-  return [.../* @__PURE__ */ new Set([s, It(s), Me])];
+function Je(s = ue) {
+  return [.../* @__PURE__ */ new Set([s, Pt(s), Ee])];
 }
-function qn(s) {
+function je(s) {
   let n;
   try {
-    n = Ue(s);
+    n = Qe(s);
   } catch {
     return;
   }
   if (K.has(n)) return n;
-  const e = It(n);
+  const e = Pt(n);
   return K.has(e) ? e : void 0;
 }
-function It(s) {
+function Pt(s) {
   return s.split("-")[0];
 }
-function le(s) {
-  return Ne.add(s), () => Ne.delete(s);
-}
-function Hn(s) {
+function re(s) {
   return Ve.add(s), () => Ve.delete(s);
 }
-function ut(s, n) {
-  return n ? s.replace(/\{(\w+)\}/g, (e, i) => Object.hasOwn(n, i) ? String(n[i]) : e) : s;
+function Hn(s) {
+  return Re.add(s), () => Re.delete(s);
 }
-function D(s, n) {
-  for (const e of Xe()) {
-    const i = K.get(e), r = i?.messages[s] ?? i?.pack?.[s];
-    if (r !== void 0) return ut(r, n);
+function ft(s, n) {
+  return n ? s.replace(/\{(\w+)\}/g, (e, o) => Object.hasOwn(n, o) ? String(n[o]) : e) : s;
+}
+function I(s, n) {
+  for (const e of Je()) {
+    const o = K.get(e), r = o?.messages[s] ?? o?.pack?.[s];
+    if (r !== void 0) return ft(r, n);
   }
-  return ut(de[s] ?? s, n);
+  return ft(pe[s] ?? s, n);
 }
 function ie(s) {
-  s.setAttribute("lang", ae);
+  s.setAttribute("lang", ue);
   const n = [s, ...s.querySelectorAll("[data-i18n], [data-i18n-attr]")];
   for (const e of n) {
     if (!(e instanceof HTMLElement || e instanceof SVGElement)) continue;
-    const i = Bn(e.dataset.i18nParams), r = e.dataset.i18n;
-    r && r in de && (e.textContent = D(r, i));
+    const o = Dn(e.dataset.i18nParams), r = e.dataset.i18n;
+    r && r in pe && (e.textContent = I(r, o));
     for (const c of e.dataset.i18nAttr?.split(";") ?? []) {
       const [u, m] = c.split(":").map((f) => f.trim());
-      u && m && m in de && e.setAttribute(u, D(m, i));
+      u && m && m in pe && e.setAttribute(u, I(m, o));
     }
   }
 }
-function Bn(s) {
+function Dn(s) {
   if (s)
     try {
       return JSON.parse(s);
@@ -1923,35 +1939,59 @@ async function Nn(s) {
   if (!n.ok) throw new Error(`Locale request failed: ${n.status}`);
   return n.json();
 }
+function $n() {
+  if (typeof navigator > "u" || /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly/i.test(navigator.userAgent ?? ""))
+    return;
+  const s = navigator.languages?.length ? navigator.languages : navigator.language ? [navigator.language] : [];
+  for (const n of s) {
+    const e = je(n);
+    if (e) return e;
+    if (/^zh\b/i.test(n)) {
+      const o = je("zh-CN");
+      if (o) return o;
+    }
+  }
+}
 async function Vn(s = {}) {
   const n = typeof window > "u" ? void 0 : window.__NOVA_LOCALES__;
-  for (const [i, r] of Object.entries(n ?? {}))
+  for (const [o, r] of Object.entries(n ?? {}))
     try {
-      lt(i, r.label, r.messages);
+      dt(o, r.label, r.messages);
     } catch (c) {
       console.warn("Ignoring invalid injected locale pack.", c);
     }
-  for (const i of s.locales ?? [])
+  for (const o of s.locales ?? [])
     try {
-      Fn(i);
+      qn(o);
     } catch (r) {
       console.warn("Ignoring invalid locale pack entry.", r);
     }
-  typeof window < "u" && (window.__NOVA_I18N__ = { registerLocale: lt, setLocale: Ye, getLocale: be, listLocales: Et, t: D });
-  const e = En();
-  e && await Te(e, !1) || s.defaultLocale && await Te(s.defaultLocale, !1) || await Te(Me, !1);
+  typeof window < "u" && (window.__NOVA_I18N__ = { registerLocale: dt, setLocale: Ie, getLocale: oe, listLocales: It, t: I });
+  const e = In();
+  if (!(e && await be(e, !1))) {
+    if (s.defaultLocale === "auto") {
+      const o = $n();
+      if (o && await be(o, !1)) return;
+    } else if (s.defaultLocale && await be(s.defaultLocale, !1)) return;
+    await be(Ee, !1);
+  }
 }
-const $n = 3, Se = [14, 12, 15, 11, 9, 10, 8, 9, 7, 8, 6, 7, 6, 5, 6];
-function dt(s, n, e) {
-  const i = Math.max(...s), r = Math.min(...s), c = n / (s.length - 1);
-  return s.map((u, m) => {
-    const f = e - (i - u) / (i - r || 1) * (e - 8) - 4;
-    return `${m ? "L" : "M"}${(m * c).toFixed(1)} ${f.toFixed(1)}`;
-  }).join(" ");
+const Rn = 3;
+function Te(s) {
+  return oe().toLowerCase().startsWith("zh") ? s["zh-CN"] : s.en;
 }
-class Gn {
-  constructor(n, e) {
-    this.homePath = n, this.music = e;
+function ae(s) {
+  return s.replace(/[&<>"']/g, (n) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[n]);
+}
+class jn {
+  constructor(n, e, o) {
+    this.homePath = n, this.music = e, this.projects = o;
   }
   root;
   unsubscribeMusic;
@@ -1972,53 +2012,54 @@ class Gn {
   destroy() {
     this.unmount();
   }
+  /** Re-read post metadata from #recent-posts after ThemeTranslator updates relative dates. */
+  refreshPosts() {
+    const n = this.root?.querySelector(".ff-bento-posts");
+    n && (n.replaceChildren(), this.renderPosts(n), ie(n));
+  }
   isHome() {
     return (window.location.pathname.replace(/\/+$/, "") || "/") === (this.homePath.replace(/\/+$/, "") || "/");
   }
+  resolveUrl(n) {
+    if (/^https?:\/\//i.test(n)) return n;
+    const e = this.homePath.replace(/\/+$/, "");
+    return e ? n.startsWith(`${e}/`) || n === e ? n : `${e}${n.startsWith("/") ? n : `/${n}`}` : n.startsWith("/") ? n : `/${n}`;
+  }
+  featuredProject() {
+    const n = this.projects?.items ?? [];
+    return n.find((e) => e.featured) ?? n[0];
+  }
   mount(n) {
     const e = document.createElement("section");
-    e.className = "ff-bento", e.setAttribute("aria-label", "Highlights"), e.dataset.i18nAttr = "aria-label:bento.label";
-    const i = { from: Se[0], to: Se.at(-1) };
+    e.className = "ff-bento", e.dataset.i18nAttr = "aria-label:bento.label";
+    const o = this.featuredProject(), r = this.resolveUrl(o?.url ?? "/blog/posts/speedtest-architecture/"), c = /^https?:\/\//i.test(r) ? ' target="_blank" rel="noopener noreferrer"' : "", m = (o?.tags?.length ? o.tags : ["WebWorker", "HAProxy TLS", "Redis"]).map((h) => `<li>${ae(h)}</li>`).join(""), f = this.resolveUrl("/blog/media/takina/avatar.png"), g = this.resolveUrl("/blog/archives/"), b = this.resolveUrl("/blog/projects/"), t = this.resolveUrl("/blog/about/"), i = this.projects?.profile?.github ?? "https://github.com/Tak1naa";
     e.innerHTML = `
       <article class="ff-bento-card ff-bento-featured">
         <header class="ff-bento-eyebrow"><span data-i18n="bento.featured.eyebrow"></span><span class="ff-bento-dot" aria-hidden="true"></span></header>
         <h2 class="ff-bento-title">
-          <a href="/blog/posts/speedtest-architecture/" data-i18n="bento.featured.title"></a>
+          <a href="${ae(r)}"${c} data-bento-featured="title" data-i18n="bento.featured.title"></a>
         </h2>
-        <p class="ff-bento-text" data-i18n="bento.featured.description"></p>
-        <ul class="ff-bento-badges" data-i18n-attr="aria-label:bento.featured.technologies">
-          <li>WebWorker</li><li>TLS</li><li>Redis</li>
-        </ul>
-        <figure class="ff-bento-graph">
-          <svg viewBox="0 0 240 64" preserveAspectRatio="none" role="img"
-            data-i18n-attr="aria-label:bento.featured.latencyChart" data-i18n-params='${JSON.stringify(i)}'>
-            <defs>
-              <linearGradient id="ff-bento-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0.32"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path class="ff-bento-graph-area" d="${dt(Se, 240, 64)} L240 64 L0 64 Z"/>
-            <path class="ff-bento-graph-line" d="${dt(Se, 240, 64)}"/>
-          </svg>
-          <figcaption>
-            <span><strong>${i.to}</strong> <span data-i18n="bento.featured.latencyUnit"></span></span>
-            <span><strong>940</strong> <span data-i18n="bento.featured.throughputUnit"></span></span>
-          </figcaption>
-        </figure>
-        <a class="ff-bento-link" href="/blog/posts/speedtest-architecture/"><span data-i18n="bento.featured.cta"></span> <span aria-hidden="true">→</span></a>
+        <p class="ff-bento-text" data-bento-featured="summary" data-i18n="bento.featured.description"></p>
+        <ul class="ff-bento-badges" data-i18n-attr="aria-label:bento.featured.technologies">${m}</ul>
+        <dl class="ff-bento-specs" data-bento-featured="metrics"></dl>
+        <a class="ff-bento-link" href="${ae(r)}"${c}><span data-bento-featured="cta" data-i18n="bento.featured.cta"></span> <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="ff-bento-card ff-bento-bio">
         <header class="ff-bento-eyebrow"><span data-i18n="bento.bio.eyebrow"></span></header>
         <div class="ff-bento-profile">
-          <img src="/blog/media/takina/avatar.png" alt="" width="48" height="48" loading="lazy">
+          <img src="${ae(f)}" alt="" width="48" height="48" loading="lazy">
           <div><h2 class="ff-bento-title" data-i18n="bento.bio.name"></h2><p class="ff-bento-muted" data-i18n="bento.bio.tagline"></p></div>
         </div>
         <p class="ff-bento-text" data-i18n="bento.bio.description"></p>
         <ul class="ff-bento-focus" data-i18n-attr="aria-label:bento.bio.focusLabel">
           <li data-i18n="bento.bio.focus.distributedSystems"></li><li data-i18n="bento.bio.focus.frontendCraft"></li><li data-i18n="bento.bio.focus.webPerformance"></li>
         </ul>
+        <nav class="ff-bento-profile-links" data-i18n-attr="aria-label:bento.bio.linksLabel">
+          <a href="${ae(i)}" target="_blank" rel="noopener noreferrer" data-i18n="bento.bio.github"></a>
+          <a href="${ae(b)}" data-i18n="bento.bio.projects"></a>
+          <a href="${ae(t)}" data-i18n="bento.bio.about"></a>
+        </nav>
       </article>
 
       <article class="ff-bento-card ff-bento-audio" data-state="idle">
@@ -2036,38 +2077,52 @@ class Gn {
       </article>
 
       <article class="ff-bento-card ff-bento-writing">
-        <header class="ff-bento-eyebrow"><span data-i18n="bento.writing.eyebrow"></span><a href="/blog/archives/" data-i18n="bento.writing.archive"></a></header>
+        <header class="ff-bento-eyebrow"><span data-i18n="bento.writing.eyebrow"></span><a href="${ae(g)}" data-i18n="bento.writing.archive"></a></header>
         <blockquote class="ff-bento-epigraph"><span data-i18n="bento.writing.epigraph"></span><cite data-i18n="bento.writing.epigraphAuthor"></cite></blockquote>
         <ol class="ff-bento-posts"></ol>
       </article>`, this.renderPosts(e.querySelector(".ff-bento-posts")), e.addEventListener("click", this.onClick);
-    const r = e.querySelector(".ff-bento-audio"), c = () => {
-      ie(e), this.renderMusic(r);
+    const a = e.querySelector(".ff-bento-audio"), l = () => {
+      ie(e), this.renderFeatured(e, o), this.renderMusic(a);
     };
-    c(), this.unsubscribeLocale = le(c), this.music ? this.unsubscribeMusic = this.music.subscribe((m) => {
-      this.snapshot = m, this.renderMusic(r);
-    }) : r.querySelectorAll("button").forEach((m) => {
-      m.disabled = !0;
+    l(), this.unsubscribeLocale = re(l), this.music ? this.unsubscribeMusic = this.music.subscribe((h) => {
+      this.snapshot = h, this.renderMusic(a);
+    }) : a.querySelectorAll("button").forEach((h) => {
+      h.disabled = !0;
     });
-    const u = n.querySelector(":scope > .ff-hero-copy");
-    u ? u.after(e) : n.prepend(e), this.root = e;
+    const p = n.querySelector(":scope > .ff-hero-copy");
+    p ? p.after(e) : n.prepend(e), this.root = e;
+  }
+  renderFeatured(n, e) {
+    const o = n.querySelector('[data-bento-featured="metrics"]');
+    if (!e) {
+      o && (o.hidden = !0);
+      return;
+    }
+    const r = n.querySelector('[data-bento-featured="title"]'), c = n.querySelector('[data-bento-featured="summary"]'), u = n.querySelector('[data-bento-featured="cta"]');
+    r && (r.textContent = Te(e.title)), c && (c.textContent = Te(e.summary)), u && (u.textContent = Te(e.cta)), o && (e.metrics?.length ? (o.hidden = !1, o.replaceChildren(...e.metrics.map((m) => {
+      const f = document.createElement("div"), g = document.createElement("dt");
+      g.textContent = Te(m.label);
+      const b = document.createElement("dd");
+      return b.textContent = m.value, f.append(b, g), f;
+    }))) : (o.hidden = !0, o.replaceChildren()));
   }
   /** Recent posts come from the rendered home list, so the grid never drifts from the content. */
   renderPosts(n) {
     const e = this.collectPosts();
     if (!e.length) {
-      const i = document.createElement("li"), r = document.createElement("a");
-      r.href = "/blog/archives/", r.dataset.i18n = "bento.writing.browseAll", i.append(r), n.append(i);
+      const o = document.createElement("li"), r = document.createElement("a");
+      r.href = this.resolveUrl("/blog/archives/"), r.dataset.i18n = "bento.writing.browseAll", o.append(r), n.append(o);
       return;
     }
-    for (const i of e) {
+    for (const o of e) {
       const r = document.createElement("li"), c = document.createElement("a");
-      c.href = i.href, c.textContent = i.title;
+      c.href = o.href, c.textContent = o.title;
       const u = document.createElement("span");
-      if (u.className = "ff-bento-meta", i.date) {
+      if (u.className = "ff-bento-meta", o.date) {
         const m = document.createElement("time");
-        m.textContent = i.date, i.datetime && (m.dateTime = i.datetime), u.append(m);
+        m.textContent = o.date, o.datetime && (m.dateTime = o.datetime), u.append(m);
       }
-      for (const m of i.tags.slice(0, 2)) {
+      for (const m of o.tags.slice(0, 2)) {
         const f = document.createElement("span");
         f.textContent = `#${m}`, u.append(f);
       }
@@ -2076,36 +2131,36 @@ class Gn {
   }
   collectPosts() {
     const n = document.querySelectorAll("#recent-posts .recent-post-item"), e = [];
-    for (const i of n) {
-      const r = i.querySelector("a.article-title");
+    for (const o of n) {
+      const r = o.querySelector("a.article-title");
       if (!r?.href) continue;
-      const c = i.querySelector(".post-meta-date time");
+      const c = o.querySelector(".post-meta-date time");
       if (e.push({
-        title: r.title || r.textContent?.trim() || D("bento.writing.untitled"),
+        title: r.title || r.textContent?.trim() || I("bento.writing.untitled"),
         href: r.getAttribute("href") ?? r.href,
         date: c?.textContent?.trim() || void 0,
         datetime: c?.getAttribute("datetime") ?? void 0,
-        tags: [...i.querySelectorAll(".article-meta__tags")].map((u) => u.textContent?.replace(/^#/, "").trim() ?? "").filter(Boolean)
-      }), e.length === $n) break;
+        tags: [...o.querySelectorAll(".article-meta__tags")].map((u) => u.textContent?.replace(/^#/, "").trim() ?? "").filter(Boolean)
+      }), e.length === Rn) break;
     }
     return e;
   }
   /** Before the player reports (or without one), the card shows its idle copy. */
   renderMusic(n) {
-    const e = this.snapshot, i = n.querySelector("[data-bento=title]"), r = n.querySelector("[data-bento=artists]"), c = n.querySelector("[data-bento=play]"), u = n.querySelector("[data-bento=open]");
+    const e = this.snapshot, o = n.querySelector("[data-bento=title]"), r = n.querySelector("[data-bento=artists]"), c = n.querySelector("[data-bento=play]"), u = n.querySelector("[data-bento=open]");
     if (!e) {
-      n.dataset.state = this.music ? "idle" : "offline", i.textContent = D("bento.audio.idleTitle"), r.textContent = D(this.music ? "bento.audio.paused" : "bento.audio.unavailable"), c.setAttribute("aria-label", D("media.play")), u.setAttribute("aria-label", D("media.openPlayer"));
+      n.dataset.state = this.music ? "idle" : "offline", o.textContent = I("bento.audio.idleTitle"), r.textContent = I(this.music ? "bento.audio.paused" : "bento.audio.unavailable"), c.setAttribute("aria-label", I("media.play")), u.setAttribute("aria-label", I("media.openPlayer"));
       return;
     }
-    n.dataset.state = e.playing ? "playing" : "idle", i.textContent = e.title, r.textContent = e.artists || D(e.playing ? "bento.audio.playing" : "bento.audio.paused"), c.textContent = e.playing ? "⏸" : "▶", c.setAttribute("aria-label", D(e.playing ? "media.pause" : "media.play")), u.setAttribute("aria-expanded", String(e.open)), u.setAttribute("aria-label", D(e.open ? "media.closePlayer" : "media.openPlayer"));
+    n.dataset.state = e.playing ? "playing" : "idle", o.textContent = e.title, r.textContent = e.artists || I(e.playing ? "bento.audio.playing" : "bento.audio.paused"), c.textContent = e.playing ? "⏸" : "▶", c.setAttribute("aria-label", I(e.playing ? "media.pause" : "media.play")), u.setAttribute("aria-expanded", String(e.open)), u.setAttribute("aria-label", I(e.open ? "media.closePlayer" : "media.openPlayer"));
   }
   onClick = (n) => {
     const e = n.target.closest("button[data-bento]");
     !e || e.disabled || !this.music || (e.dataset.bento === "play" && this.music.toggle(), e.dataset.bento === "open" && this.music.setOpen(!this.music.isOpen()));
   };
 }
-const Rn = 160, jn = 12;
-class Wn {
+const Gn = 160, Wn = 12;
+class zn {
   constructor(n, e) {
     this.actions = n, this.music = e, this.root.className = "ff-dock", this.root.dataset.i18nAttr = "aria-label:dock.label", this.root.innerHTML = `
       <div class="ff-dock-slot ff-dock-audio" data-slot="audio">
@@ -2125,8 +2180,8 @@ class Wn {
         <button type="button" data-dock="companion" data-i18n-attr="aria-label:dock.companion.label" aria-pressed="false">
           <img alt="" src="/blog/media/takina/avatar.png" width="28" height="28">
         </button>
-      </div>`, e || this.root.querySelector("[data-slot=audio]")?.remove(), document.body.append(this.root), this.root.addEventListener("click", this.onClick), this.root.addEventListener("transitionend", this.onTransitionEnd), document.addEventListener("keydown", this.onKeydown), window.addEventListener("scroll", this.onScroll, { passive: !0 }), window.addEventListener("resize", this.notifyMove, { passive: !0 }), this.themeObserver = new MutationObserver(() => this.syncTheme()), this.themeObserver.observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] }), ie(this.root), this.syncTheme(), this.unsubscribeLocale = le(() => this.renderLocale()), e && (e.setDocked(!0), this.unsubscribeMusic = e.subscribe((i) => {
-      this.snapshot = i, this.renderMusic();
+      </div>`, e || this.root.querySelector("[data-slot=audio]")?.remove(), document.body.append(this.root), this.root.addEventListener("click", this.onClick), this.root.addEventListener("transitionend", this.onTransitionEnd), document.addEventListener("keydown", this.onKeydown), window.addEventListener("scroll", this.onScroll, { passive: !0 }), window.addEventListener("resize", this.notifyMove, { passive: !0 }), this.themeObserver = new MutationObserver(() => this.syncTheme()), this.themeObserver.observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] }), ie(this.root), this.syncTheme(), this.unsubscribeLocale = re(() => this.renderLocale()), e && (e.setDocked(!0), this.unsubscribeMusic = e.subscribe((o) => {
+      this.snapshot = o, this.renderMusic();
     }));
   }
   root = document.createElement("nav");
@@ -2153,10 +2208,10 @@ class Wn {
     const e = this.button("background");
     if (e) {
       const r = n.backgroundMode === "video";
-      e.disabled = !n.videoAvailable, e.textContent = r ? "◉" : "▦", e.setAttribute("aria-pressed", String(r)), e.title = D(n.videoAvailable ? r ? "dock.background.video" : "dock.background.wallpaper" : "dock.background.unavailable");
+      e.disabled = !n.videoAvailable, e.textContent = r ? "◉" : "▦", e.setAttribute("aria-pressed", String(r)), e.title = I(n.videoAvailable ? r ? "dock.background.video" : "dock.background.wallpaper" : "dock.background.unavailable");
     }
-    const i = this.button("companion");
-    i && (i.closest(".ff-dock-slot").hidden = !n.companionAvailable, i.setAttribute("aria-pressed", String(n.companion)), i.title = D(n.companion ? "dock.companion.dismiss" : "dock.companion.call")), this.root.classList.toggle("has-companion", n.companionAvailable && n.companion), this.notifyMove();
+    const o = this.button("companion");
+    o && (o.closest(".ff-dock-slot").hidden = !n.companionAvailable, o.setAttribute("aria-pressed", String(n.companion)), o.title = I(n.companion ? "dock.companion.dismiss" : "dock.companion.call")), this.root.classList.toggle("has-companion", n.companionAvailable && n.companion), this.notifyMove();
   }
   /** PJAX lifecycle hook: re-attach if needed and reveal the dock on the new page. */
   refresh() {
@@ -2168,8 +2223,8 @@ class Wn {
   onClick = (n) => {
     const e = n.target.closest("[data-dock]");
     if (!e || e.disabled) return;
-    const i = e.dataset.dock;
-    i === "play" && this.music?.toggle(), i === "expand" && this.music?.setOpen(!this.music.isOpen()), i === "background" && this.actions.toggleBackground(), i === "theme" && this.toggleTheme(), i === "top" && this.toTop(), i === "companion" && this.actions.toggleCompanion();
+    const o = e.dataset.dock;
+    o === "play" && this.music?.toggle(), o === "expand" && this.music?.setOpen(!this.music.isOpen()), o === "background" && this.actions.toggleBackground(), o === "theme" && this.toggleTheme(), o === "top" && this.toTop(), o === "companion" && this.actions.toggleCompanion();
   };
   onKeydown = (n) => {
     n.key !== "Escape" || !this.music?.isOpen() || (this.music.setOpen(!1), this.button("expand")?.focus());
@@ -2179,8 +2234,8 @@ class Wn {
       this.scrollFrame = void 0;
       const n = window.scrollY, e = n - this.lastScrollY;
       this.lastScrollY = n, this.travel = Math.sign(e) === Math.sign(this.travel) ? this.travel + e : e;
-      const i = this.root.matches(":focus-within") || this.music?.isOpen();
-      n < Rn || i || this.travel < -6 ? this.setHidden(!1) : this.travel > jn && this.setHidden(!0);
+      const o = this.root.matches(":focus-within") || this.music?.isOpen();
+      n < Gn || o || this.travel < -6 ? this.setHidden(!1) : this.travel > Wn && this.setHidden(!0);
     }));
   };
   onTransitionEnd = (n) => {
@@ -2200,9 +2255,9 @@ class Wn {
     const n = this.snapshot;
     if (!n) return;
     const e = this.button("play");
-    e && (e.textContent = n.playing ? "⏸" : "▶", e.setAttribute("aria-label", D(n.playing ? "media.pause" : "media.play")));
-    const i = this.button("expand");
-    i && (i.setAttribute("aria-expanded", String(n.open)), i.setAttribute("aria-label", D(n.open ? "media.closePlayer" : "media.openPlayer")));
+    e && (e.textContent = n.playing ? "⏸" : "▶", e.setAttribute("aria-label", I(n.playing ? "media.pause" : "media.play")));
+    const o = this.button("expand");
+    o && (o.setAttribute("aria-expanded", String(n.open)), o.setAttribute("aria-label", I(n.open ? "media.closePlayer" : "media.openPlayer")));
     const r = this.root.querySelector(".ff-dock-marquee span"), c = n.artists ? `${n.title} · ${n.artists}` : n.title;
     r && r.textContent !== c && (r.textContent = c, this.updateMarquee()), this.root.classList.toggle("is-playing", n.playing), n.open && this.setHidden(!1);
   }
@@ -2210,8 +2265,8 @@ class Wn {
   updateMarquee() {
     const n = this.root.querySelector(".ff-dock-marquee"), e = n?.querySelector("span");
     if (!n || !e) return;
-    const i = e.scrollWidth - n.clientWidth;
-    n.classList.toggle("is-overflowing", i > 1), n.style.setProperty("--ff-marquee-distance", `${-Math.ceil(Math.max(0, i))}px`), n.style.setProperty("--ff-marquee-duration", `${Math.max(6, i / 18 + 4).toFixed(1)}s`);
+    const o = e.scrollWidth - n.clientWidth;
+    n.classList.toggle("is-overflowing", o > 1), n.style.setProperty("--ff-marquee-distance", `${-Math.ceil(Math.max(0, o))}px`), n.style.setProperty("--ff-marquee-duration", `${Math.max(6, o / 18 + 4).toFixed(1)}s`);
   }
   toggleTheme() {
     const n = window.Solitude;
@@ -2223,7 +2278,7 @@ class Wn {
   }
   syncTheme() {
     const n = document.documentElement.getAttribute("data-theme") === "dark", e = this.button("theme");
-    e && (e.textContent = n ? "☾" : "☀", e.setAttribute("aria-pressed", String(n)), e.title = D(n ? "dock.theme.toLight" : "dock.theme.toDark"));
+    e && (e.textContent = n ? "☾" : "☀", e.setAttribute("aria-pressed", String(n)), e.title = I(n ? "dock.theme.toLight" : "dock.theme.toDark"));
   }
   toTop() {
     window.scrollTo({ top: 0, behavior: this.reducedMotion.matches ? "auto" : "smooth" });
@@ -2232,7 +2287,7 @@ class Wn {
     return this.root.querySelector(`[data-dock=${n}]`);
   }
 }
-class zn {
+class Un {
   constructor(n) {
     this.config = n;
   }
@@ -2244,18 +2299,18 @@ class zn {
     return this.index += 1, e;
   }
 }
-function $e(s, n) {
+function Ge(s, n) {
   const e = s.querySelector(".ff-quote-source");
-  e && (e.textContent = D("quotes.source", { work: n.work, character: n.character }), e.href = n.originalSource ?? n.source, e.title = D("quotes.sourceTitle"), e.dataset.work = n.work, e.dataset.character = n.character);
+  e && (e.textContent = I("quotes.source", { work: n.work, character: n.character }), e.href = n.originalSource ?? n.source, e.title = I("quotes.sourceTitle"), e.dataset.work = n.work, e.dataset.character = n.character);
 }
-function Un(s = document) {
+function Yn(s = document) {
   s.querySelectorAll(".ff-quote-source[data-work]").forEach((n) => {
-    n.textContent = D("quotes.source", { work: n.dataset.work ?? "", character: n.dataset.character ?? "" }), n.title = D("quotes.sourceTitle");
+    n.textContent = I("quotes.source", { work: n.dataset.work ?? "", character: n.dataset.character ?? "" }), n.title = I("quotes.sourceTitle");
   });
 }
-class Yn {
+class Xn {
   constructor(n) {
-    this.config = n, this.quotes = new zn(n.site);
+    this.config = n, this.quotes = new Un(n.site);
   }
   canvas;
   worker;
@@ -2268,7 +2323,13 @@ class Yn {
     this.config.effects.enabled && (this.config.effects.sakura && this.startSakura(), document.addEventListener("visibilitychange", this.visibilityHandler), this.refreshPage());
   }
   refreshPage() {
-    this.stopTypewriter(), this.config.effects.typewriter && this.isHome() && this.startTypewriter();
+    this.stopTypewriter(), this.syncSakuraForRoute(), this.config.effects.typewriter && this.isHome() && this.startTypewriter();
+  }
+  /** Keep ambient sakura off article prose so technical reading stays distraction-free. */
+  syncSakuraForRoute() {
+    if (!this.canvas) return;
+    const n = !!document.getElementById("post");
+    this.canvas.hidden = n, this.setPaused(document.hidden || n);
   }
   stop() {
     document.removeEventListener("visibilitychange", this.visibilityHandler), this.stopTypewriter(), this.worker?.terminate(), this.worker = void 0, this.canvas?.remove(), this.canvas = void 0, this.fallbackFrame !== void 0 && cancelAnimationFrame(this.fallbackFrame), this.fallbackFrame = void 0;
@@ -2277,12 +2338,12 @@ class Yn {
     if (this.canvas) return;
     const n = document.createElement("canvas");
     if (n.className = "ff-sakura-canvas", n.setAttribute("aria-hidden", "true"), document.body.append(n), this.canvas = n, "transferControlToOffscreen" in n) {
-      const e = n.transferControlToOffscreen(), i = new Worker(new URL(
+      const e = n.transferControlToOffscreen(), o = new Worker(new URL(
         /* @vite-ignore */
         "/blog/custom/assets/sakura.worker-BZc_27Px.js",
         import.meta.url
       ), { type: "module" });
-      i.postMessage(
+      o.postMessage(
         {
           type: "init",
           canvas: e,
@@ -2292,28 +2353,28 @@ class Yn {
           count: this.config.effects.maxParticles
         },
         [e]
-      ), this.worker = i;
+      ), this.worker = o;
     } else this.startSakuraFallback(n);
   }
   startTypewriter() {
     const n = document.querySelector(".ff-hero-copy .ff-quote-zh"), e = document.querySelector(".ff-hero-copy .ff-quote-ja");
     if (!n || !e) return;
     n.classList.add("ff-typing-subtitle");
-    let i = 0, r = !1;
+    let o = 0, r = !1;
     const c = this.config.site.subtitle[0];
     if (!c) return;
     let u = c;
-    $e(n.parentElement, u);
+    Ge(n.parentElement, u);
     const m = ++this.quoteGeneration, f = () => {
       if (m !== this.quoteGeneration || !n.isConnected) return;
-      const g = Array.from(u.text), v = Array.from(u.ja ?? "");
-      i += r ? -1 : 1, n.textContent = g.slice(0, Math.max(0, i)).join(""), e.textContent = v.slice(0, Math.max(0, i)).join("");
+      const g = Array.from(u.text), b = Array.from(u.ja ?? "");
+      o += r ? -1 : 1, n.textContent = g.slice(0, Math.max(0, o)).join(""), e.textContent = b.slice(0, Math.max(0, o)).join("");
       let t = r ? 50 : 90;
-      if (!r && i >= Math.max(g.length, v.length))
+      if (!r && o >= Math.max(g.length, b.length))
         r = !0, t = 5e3;
-      else if (r && i <= 0) {
-        r = !1, this.quotes.next().then((o) => {
-          m === this.quoteGeneration && (u = o, $e(n.parentElement, u), this.typingTimer = window.setTimeout(f, 350));
+      else if (r && o <= 0) {
+        r = !1, this.quotes.next().then((i) => {
+          m === this.quoteGeneration && (u = i, Ge(n.parentElement, u), this.typingTimer = window.setTimeout(f, 350));
         });
         return;
       }
@@ -2336,8 +2397,8 @@ class Yn {
   startSakuraFallback(n) {
     const e = n.getContext("2d");
     if (!e) return;
-    const i = Math.min(window.devicePixelRatio, 2);
-    n.width = window.innerWidth * i, n.height = window.innerHeight * i, e.setTransform(i, 0, 0, i, 0, 0);
+    const o = Math.min(window.devicePixelRatio, 2);
+    n.width = window.innerWidth * o, n.height = window.innerHeight * o, e.setTransform(o, 0, 0, o, 0, 0);
     const r = Array.from({ length: Math.min(this.config.effects.maxParticles, 24) }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
@@ -2356,7 +2417,38 @@ class Yn {
     this.fallbackFrame = requestAnimationFrame(u);
   }
 }
-var he = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, De = {};
+class Qn {
+  constructor(n) {
+    this.config = n, this.themeObserver = new MutationObserver(() => this.syncIframe()), this.themeObserver.observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] }), this.unsubscribeLocale = re(() => this.syncIframe()), this.refresh();
+  }
+  themeObserver;
+  unsubscribeLocale;
+  refresh() {
+    const n = this.config;
+    if (!n?.enabled || !n.repo || !n.repoId || !n.categoryId) return;
+    const e = document.getElementById("ff-giscus-mount");
+    if (!e || e.querySelector("script, iframe.giscus-frame")) return;
+    const o = document.createElement("script");
+    o.src = "https://giscus.app/client.js", o.async = !0, o.crossOrigin = "anonymous", o.dataset.repo = n.repo, o.dataset.repoId = n.repoId, o.dataset.category = n.category, o.dataset.categoryId = n.categoryId, o.dataset.mapping = n.mapping, o.dataset.strict = n.strict, o.dataset.reactionsEnabled = n.reactionsEnabled, o.dataset.emitMetadata = n.emitMetadata, o.dataset.inputPosition = n.inputPosition, o.dataset.theme = this.currentTheme(), o.dataset.lang = this.currentLang(), o.dataset.loading = "lazy", e.append(o);
+  }
+  destroy() {
+    this.themeObserver.disconnect(), this.unsubscribeLocale();
+  }
+  currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+  }
+  currentLang() {
+    return oe().toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+  }
+  syncIframe() {
+    const n = document.querySelector("iframe.giscus-frame");
+    n?.contentWindow && n.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: this.currentTheme(), lang: this.currentLang() } } },
+      "https://giscus.app"
+    );
+  }
+}
+var ge = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, He = {};
 /*!
  *  howler.js v2.2.4
  *  howlerjs.com
@@ -2366,9 +2458,9 @@ var he = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : t
  *
  *  MIT License
  */
-var ft;
-function Xn() {
-  return ft || (ft = 1, function(s) {
+var pt;
+function Jn() {
+  return pt || (pt = 1, function(s) {
     (function() {
       var n = function() {
         this.init();
@@ -2388,42 +2480,42 @@ function Xn() {
          * @return {Howler/Float}     Returns self or current volume.
          */
         volume: function(t) {
-          var o = this || e;
-          if (t = parseFloat(t), o.ctx || v(), typeof t < "u" && t >= 0 && t <= 1) {
-            if (o._volume = t, o._muted)
-              return o;
-            o.usingWebAudio && o.masterGain.gain.setValueAtTime(t, e.ctx.currentTime);
-            for (var a = 0; a < o._howls.length; a++)
-              if (!o._howls[a]._webAudio)
-                for (var l = o._howls[a]._getSoundIds(), p = 0; p < l.length; p++) {
-                  var h = o._howls[a]._soundById(l[p]);
+          var i = this || e;
+          if (t = parseFloat(t), i.ctx || b(), typeof t < "u" && t >= 0 && t <= 1) {
+            if (i._volume = t, i._muted)
+              return i;
+            i.usingWebAudio && i.masterGain.gain.setValueAtTime(t, e.ctx.currentTime);
+            for (var a = 0; a < i._howls.length; a++)
+              if (!i._howls[a]._webAudio)
+                for (var l = i._howls[a]._getSoundIds(), p = 0; p < l.length; p++) {
+                  var h = i._howls[a]._soundById(l[p]);
                   h && h._node && (h._node.volume = h._volume * t);
                 }
-            return o;
+            return i;
           }
-          return o._volume;
+          return i._volume;
         },
         /**
          * Handle muting and unmuting globally.
          * @param  {Boolean} muted Is muted or not.
          */
         mute: function(t) {
-          var o = this || e;
-          o.ctx || v(), o._muted = t, o.usingWebAudio && o.masterGain.gain.setValueAtTime(t ? 0 : o._volume, e.ctx.currentTime);
-          for (var a = 0; a < o._howls.length; a++)
-            if (!o._howls[a]._webAudio)
-              for (var l = o._howls[a]._getSoundIds(), p = 0; p < l.length; p++) {
-                var h = o._howls[a]._soundById(l[p]);
+          var i = this || e;
+          i.ctx || b(), i._muted = t, i.usingWebAudio && i.masterGain.gain.setValueAtTime(t ? 0 : i._volume, e.ctx.currentTime);
+          for (var a = 0; a < i._howls.length; a++)
+            if (!i._howls[a]._webAudio)
+              for (var l = i._howls[a]._getSoundIds(), p = 0; p < l.length; p++) {
+                var h = i._howls[a]._soundById(l[p]);
                 h && h._node && (h._node.muted = t ? !0 : h._muted);
               }
-          return o;
+          return i;
         },
         /**
          * Handle stopping all sounds globally.
          */
         stop: function() {
-          for (var t = this || e, o = 0; o < t._howls.length; o++)
-            t._howls[o].stop();
+          for (var t = this || e, i = 0; i < t._howls.length; i++)
+            t._howls[i].stop();
           return t;
         },
         /**
@@ -2431,9 +2523,9 @@ function Xn() {
          * @return {Howler}
          */
         unload: function() {
-          for (var t = this || e, o = t._howls.length - 1; o >= 0; o--)
-            t._howls[o].unload();
-          return t.usingWebAudio && t.ctx && typeof t.ctx.close < "u" && (t.ctx.close(), t.ctx = null, v()), t;
+          for (var t = this || e, i = t._howls.length - 1; i >= 0; i--)
+            t._howls[i].unload();
+          return t.usingWebAudio && t.ctx && typeof t.ctx.close < "u" && (t.ctx.close(), t.ctx = null, b()), t;
         },
         /**
          * Check for codec support of specific extension.
@@ -2452,16 +2544,16 @@ function Xn() {
           if (t.state = t.ctx && t.ctx.state || "suspended", t._autoSuspend(), !t.usingWebAudio)
             if (typeof Audio < "u")
               try {
-                var o = new Audio();
-                typeof o.oncanplaythrough > "u" && (t._canPlayEvent = "canplay");
+                var i = new Audio();
+                typeof i.oncanplaythrough > "u" && (t._canPlayEvent = "canplay");
               } catch {
                 t.noAudio = !0;
               }
             else
               t.noAudio = !0;
           try {
-            var o = new Audio();
-            o.muted && (t.noAudio = !0);
+            var i = new Audio();
+            i.muted && (t.noAudio = !0);
           } catch {
           }
           return t.noAudio || t._setupCodecs(), t;
@@ -2471,31 +2563,31 @@ function Xn() {
          * @return {Howler}
          */
         _setupCodecs: function() {
-          var t = this || e, o = null;
+          var t = this || e, i = null;
           try {
-            o = typeof Audio < "u" ? new Audio() : null;
+            i = typeof Audio < "u" ? new Audio() : null;
           } catch {
             return t;
           }
-          if (!o || typeof o.canPlayType != "function")
+          if (!i || typeof i.canPlayType != "function")
             return t;
-          var a = o.canPlayType("audio/mpeg;").replace(/^no$/, ""), l = t._navigator ? t._navigator.userAgent : "", p = l.match(/OPR\/(\d+)/g), h = p && parseInt(p[0].split("/")[1], 10) < 33, d = l.indexOf("Safari") !== -1 && l.indexOf("Chrome") === -1, _ = l.match(/Version\/(.*?) /), y = d && _ && parseInt(_[1], 10) < 15;
+          var a = i.canPlayType("audio/mpeg;").replace(/^no$/, ""), l = t._navigator ? t._navigator.userAgent : "", p = l.match(/OPR\/(\d+)/g), h = p && parseInt(p[0].split("/")[1], 10) < 33, d = l.indexOf("Safari") !== -1 && l.indexOf("Chrome") === -1, v = l.match(/Version\/(.*?) /), _ = d && v && parseInt(v[1], 10) < 15;
           return t._codecs = {
-            mp3: !!(!h && (a || o.canPlayType("audio/mp3;").replace(/^no$/, ""))),
+            mp3: !!(!h && (a || i.canPlayType("audio/mp3;").replace(/^no$/, ""))),
             mpeg: !!a,
-            opus: !!o.canPlayType('audio/ogg; codecs="opus"').replace(/^no$/, ""),
-            ogg: !!o.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/, ""),
-            oga: !!o.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/, ""),
-            wav: !!(o.canPlayType('audio/wav; codecs="1"') || o.canPlayType("audio/wav")).replace(/^no$/, ""),
-            aac: !!o.canPlayType("audio/aac;").replace(/^no$/, ""),
-            caf: !!o.canPlayType("audio/x-caf;").replace(/^no$/, ""),
-            m4a: !!(o.canPlayType("audio/x-m4a;") || o.canPlayType("audio/m4a;") || o.canPlayType("audio/aac;")).replace(/^no$/, ""),
-            m4b: !!(o.canPlayType("audio/x-m4b;") || o.canPlayType("audio/m4b;") || o.canPlayType("audio/aac;")).replace(/^no$/, ""),
-            mp4: !!(o.canPlayType("audio/x-mp4;") || o.canPlayType("audio/mp4;") || o.canPlayType("audio/aac;")).replace(/^no$/, ""),
-            weba: !!(!y && o.canPlayType('audio/webm; codecs="vorbis"').replace(/^no$/, "")),
-            webm: !!(!y && o.canPlayType('audio/webm; codecs="vorbis"').replace(/^no$/, "")),
-            dolby: !!o.canPlayType('audio/mp4; codecs="ec-3"').replace(/^no$/, ""),
-            flac: !!(o.canPlayType("audio/x-flac;") || o.canPlayType("audio/flac;")).replace(/^no$/, "")
+            opus: !!i.canPlayType('audio/ogg; codecs="opus"').replace(/^no$/, ""),
+            ogg: !!i.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/, ""),
+            oga: !!i.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/, ""),
+            wav: !!(i.canPlayType('audio/wav; codecs="1"') || i.canPlayType("audio/wav")).replace(/^no$/, ""),
+            aac: !!i.canPlayType("audio/aac;").replace(/^no$/, ""),
+            caf: !!i.canPlayType("audio/x-caf;").replace(/^no$/, ""),
+            m4a: !!(i.canPlayType("audio/x-m4a;") || i.canPlayType("audio/m4a;") || i.canPlayType("audio/aac;")).replace(/^no$/, ""),
+            m4b: !!(i.canPlayType("audio/x-m4b;") || i.canPlayType("audio/m4b;") || i.canPlayType("audio/aac;")).replace(/^no$/, ""),
+            mp4: !!(i.canPlayType("audio/x-mp4;") || i.canPlayType("audio/mp4;") || i.canPlayType("audio/aac;")).replace(/^no$/, ""),
+            weba: !!(!_ && i.canPlayType('audio/webm; codecs="vorbis"').replace(/^no$/, "")),
+            webm: !!(!_ && i.canPlayType('audio/webm; codecs="vorbis"').replace(/^no$/, "")),
+            dolby: !!i.canPlayType('audio/mp4; codecs="ec-3"').replace(/^no$/, ""),
+            flac: !!(i.canPlayType("audio/x-flac;") || i.canPlayType("audio/flac;")).replace(/^no$/, "")
           }, t;
         },
         /**
@@ -2508,7 +2600,7 @@ function Xn() {
           var t = this || e;
           if (!(t._audioUnlocked || !t.ctx)) {
             t._audioUnlocked = !1, t.autoUnlock = !1, !t._mobileUnloaded && t.ctx.sampleRate !== 44100 && (t._mobileUnloaded = !0, t.unload()), t._scratchBuffer = t.ctx.createBuffer(1, 1, 22050);
-            var o = function(a) {
+            var i = function(a) {
               for (; t._html5AudioPool.length < t.html5PoolSize; )
                 try {
                   var l = new Audio();
@@ -2520,18 +2612,18 @@ function Xn() {
               for (var p = 0; p < t._howls.length; p++)
                 if (!t._howls[p]._webAudio)
                   for (var h = t._howls[p]._getSoundIds(), d = 0; d < h.length; d++) {
-                    var _ = t._howls[p]._soundById(h[d]);
-                    _ && _._node && !_._node._unlocked && (_._node._unlocked = !0, _._node.load());
+                    var v = t._howls[p]._soundById(h[d]);
+                    v && v._node && !v._node._unlocked && (v._node._unlocked = !0, v._node.load());
                   }
               t._autoResume();
-              var y = t.ctx.createBufferSource();
-              y.buffer = t._scratchBuffer, y.connect(t.ctx.destination), typeof y.start > "u" ? y.noteOn(0) : y.start(0), typeof t.ctx.resume == "function" && t.ctx.resume(), y.onended = function() {
-                y.disconnect(0), t._audioUnlocked = !0, document.removeEventListener("touchstart", o, !0), document.removeEventListener("touchend", o, !0), document.removeEventListener("click", o, !0), document.removeEventListener("keydown", o, !0);
+              var _ = t.ctx.createBufferSource();
+              _.buffer = t._scratchBuffer, _.connect(t.ctx.destination), typeof _.start > "u" ? _.noteOn(0) : _.start(0), typeof t.ctx.resume == "function" && t.ctx.resume(), _.onended = function() {
+                _.disconnect(0), t._audioUnlocked = !0, document.removeEventListener("touchstart", i, !0), document.removeEventListener("touchend", i, !0), document.removeEventListener("click", i, !0), document.removeEventListener("keydown", i, !0);
                 for (var S = 0; S < t._howls.length; S++)
                   t._howls[S]._emit("unlock");
               };
             };
-            return document.addEventListener("touchstart", o, !0), document.addEventListener("touchend", o, !0), document.addEventListener("click", o, !0), document.addEventListener("keydown", o, !0), t;
+            return document.addEventListener("touchstart", i, !0), document.addEventListener("touchend", i, !0), document.addEventListener("click", i, !0), document.addEventListener("keydown", i, !0), t;
           }
         },
         /**
@@ -2543,8 +2635,8 @@ function Xn() {
           var t = this || e;
           if (t._html5AudioPool.length)
             return t._html5AudioPool.pop();
-          var o = new Audio().play();
-          return o && typeof Promise < "u" && (o instanceof Promise || typeof o.then == "function") && o.catch(function() {
+          var i = new Audio().play();
+          return i && typeof Promise < "u" && (i instanceof Promise || typeof i.then == "function") && i.catch(function() {
             console.warn("HTML5 Audio pool exhausted, returning potentially locked audio object.");
           }), new Audio();
         },
@@ -2553,8 +2645,8 @@ function Xn() {
          * @return {Howler}
          */
         _releaseHtml5Audio: function(t) {
-          var o = this || e;
-          return t._unlocked && o._html5AudioPool.push(t), o;
+          var i = this || e;
+          return t._unlocked && i._html5AudioPool.push(t), i;
         },
         /**
          * Automatically suspend the Web Audio AudioContext after no sound has played for 30 seconds.
@@ -2564,10 +2656,10 @@ function Xn() {
         _autoSuspend: function() {
           var t = this;
           if (!(!t.autoSuspend || !t.ctx || typeof t.ctx.suspend > "u" || !e.usingWebAudio)) {
-            for (var o = 0; o < t._howls.length; o++)
-              if (t._howls[o]._webAudio) {
-                for (var a = 0; a < t._howls[o]._sounds.length; a++)
-                  if (!t._howls[o]._sounds[a]._paused)
+            for (var i = 0; i < t._howls.length; i++)
+              if (t._howls[i]._webAudio) {
+                for (var a = 0; a < t._howls[i]._sounds.length; a++)
+                  if (!t._howls[i]._sounds[a]._paused)
                     return t;
               }
             return t._suspendTimer && clearTimeout(t._suspendTimer), t._suspendTimer = setTimeout(function() {
@@ -2590,44 +2682,44 @@ function Xn() {
           if (!(!t.ctx || typeof t.ctx.resume > "u" || !e.usingWebAudio))
             return t.state === "running" && t.ctx.state !== "interrupted" && t._suspendTimer ? (clearTimeout(t._suspendTimer), t._suspendTimer = null) : t.state === "suspended" || t.state === "running" && t.ctx.state === "interrupted" ? (t.ctx.resume().then(function() {
               t.state = "running";
-              for (var o = 0; o < t._howls.length; o++)
-                t._howls[o]._emit("resume");
+              for (var i = 0; i < t._howls.length; i++)
+                t._howls[i]._emit("resume");
             }), t._suspendTimer && (clearTimeout(t._suspendTimer), t._suspendTimer = null)) : t.state === "suspending" && (t._resumeAfterSuspend = !0), t;
         }
       };
-      var e = new n(), i = function(t) {
-        var o = this;
+      var e = new n(), o = function(t) {
+        var i = this;
         if (!t.src || t.src.length === 0) {
           console.error("An array of source files must be passed with any new Howl.");
           return;
         }
-        o.init(t);
+        i.init(t);
       };
-      i.prototype = {
+      o.prototype = {
         /**
          * Initialize a new Howl group object.
          * @param  {Object} o Passed in properties for this group.
          * @return {Howl}
          */
         init: function(t) {
-          var o = this;
-          return e.ctx || v(), o._autoplay = t.autoplay || !1, o._format = typeof t.format != "string" ? t.format : [t.format], o._html5 = t.html5 || !1, o._muted = t.mute || !1, o._loop = t.loop || !1, o._pool = t.pool || 5, o._preload = typeof t.preload == "boolean" || t.preload === "metadata" ? t.preload : !0, o._rate = t.rate || 1, o._sprite = t.sprite || {}, o._src = typeof t.src != "string" ? t.src : [t.src], o._volume = t.volume !== void 0 ? t.volume : 1, o._xhr = {
+          var i = this;
+          return e.ctx || b(), i._autoplay = t.autoplay || !1, i._format = typeof t.format != "string" ? t.format : [t.format], i._html5 = t.html5 || !1, i._muted = t.mute || !1, i._loop = t.loop || !1, i._pool = t.pool || 5, i._preload = typeof t.preload == "boolean" || t.preload === "metadata" ? t.preload : !0, i._rate = t.rate || 1, i._sprite = t.sprite || {}, i._src = typeof t.src != "string" ? t.src : [t.src], i._volume = t.volume !== void 0 ? t.volume : 1, i._xhr = {
             method: t.xhr && t.xhr.method ? t.xhr.method : "GET",
             headers: t.xhr && t.xhr.headers ? t.xhr.headers : null,
             withCredentials: t.xhr && t.xhr.withCredentials ? t.xhr.withCredentials : !1
-          }, o._duration = 0, o._state = "unloaded", o._sounds = [], o._endTimers = {}, o._queue = [], o._playLock = !1, o._onend = t.onend ? [{ fn: t.onend }] : [], o._onfade = t.onfade ? [{ fn: t.onfade }] : [], o._onload = t.onload ? [{ fn: t.onload }] : [], o._onloaderror = t.onloaderror ? [{ fn: t.onloaderror }] : [], o._onplayerror = t.onplayerror ? [{ fn: t.onplayerror }] : [], o._onpause = t.onpause ? [{ fn: t.onpause }] : [], o._onplay = t.onplay ? [{ fn: t.onplay }] : [], o._onstop = t.onstop ? [{ fn: t.onstop }] : [], o._onmute = t.onmute ? [{ fn: t.onmute }] : [], o._onvolume = t.onvolume ? [{ fn: t.onvolume }] : [], o._onrate = t.onrate ? [{ fn: t.onrate }] : [], o._onseek = t.onseek ? [{ fn: t.onseek }] : [], o._onunlock = t.onunlock ? [{ fn: t.onunlock }] : [], o._onresume = [], o._webAudio = e.usingWebAudio && !o._html5, typeof e.ctx < "u" && e.ctx && e.autoUnlock && e._unlockAudio(), e._howls.push(o), o._autoplay && o._queue.push({
+          }, i._duration = 0, i._state = "unloaded", i._sounds = [], i._endTimers = {}, i._queue = [], i._playLock = !1, i._onend = t.onend ? [{ fn: t.onend }] : [], i._onfade = t.onfade ? [{ fn: t.onfade }] : [], i._onload = t.onload ? [{ fn: t.onload }] : [], i._onloaderror = t.onloaderror ? [{ fn: t.onloaderror }] : [], i._onplayerror = t.onplayerror ? [{ fn: t.onplayerror }] : [], i._onpause = t.onpause ? [{ fn: t.onpause }] : [], i._onplay = t.onplay ? [{ fn: t.onplay }] : [], i._onstop = t.onstop ? [{ fn: t.onstop }] : [], i._onmute = t.onmute ? [{ fn: t.onmute }] : [], i._onvolume = t.onvolume ? [{ fn: t.onvolume }] : [], i._onrate = t.onrate ? [{ fn: t.onrate }] : [], i._onseek = t.onseek ? [{ fn: t.onseek }] : [], i._onunlock = t.onunlock ? [{ fn: t.onunlock }] : [], i._onresume = [], i._webAudio = e.usingWebAudio && !i._html5, typeof e.ctx < "u" && e.ctx && e.autoUnlock && e._unlockAudio(), e._howls.push(i), i._autoplay && i._queue.push({
             event: "play",
             action: function() {
-              o.play();
+              i.play();
             }
-          }), o._preload && o._preload !== "none" && o.load(), o;
+          }), i._preload && i._preload !== "none" && i.load(), i;
         },
         /**
          * Load the audio file.
          * @return {Howler}
          */
         load: function() {
-          var t = this, o = null;
+          var t = this, i = null;
           if (e.noAudio) {
             t._emit("loaderror", null, "No audio support.");
             return;
@@ -2645,15 +2737,15 @@ function Xn() {
               l = /^data:audio\/([^;,]+);/i.exec(p), l || (l = /\.([^.]+)$/.exec(p.split("?", 1)[0])), l && (l = l[1].toLowerCase());
             }
             if (l || console.warn('No file extension was found. Consider using the "format" property or specify an extension.'), l && e.codecs(l)) {
-              o = t._src[a];
+              i = t._src[a];
               break;
             }
           }
-          if (!o) {
+          if (!i) {
             t._emit("loaderror", null, "No codec support for selected audio sources.");
             return;
           }
-          return t._src = o, t._state = "loading", window.location.protocol === "https:" && o.slice(0, 5) === "http:" && (t._html5 = !0, t._webAudio = !1), new r(t), t._webAudio && u(t), t;
+          return t._src = i, t._state = "loading", window.location.protocol === "https:" && i.slice(0, 5) === "http:" && (t._html5 = !0, t._webAudio = !1), new r(t), t._webAudio && u(t), t;
         },
         /**
          * Play a sound or resume previous playback.
@@ -2661,7 +2753,7 @@ function Xn() {
          * @param  {Boolean} internal Internal Use: true prevents event firing.
          * @return {Number}          Sound ID.
          */
-        play: function(t, o) {
+        play: function(t, i) {
           var a = this, l = null;
           if (typeof t == "number")
             l = t, t = null;
@@ -2679,23 +2771,23 @@ function Xn() {
             return null;
           if (l && !t && (t = d._sprite || "__default"), a._state !== "loaded") {
             d._sprite = t, d._ended = !1;
-            var _ = d._id;
+            var v = d._id;
             return a._queue.push({
               event: "play",
               action: function() {
-                a.play(_);
+                a.play(v);
               }
-            }), _;
+            }), v;
           }
           if (l && !d._paused)
-            return o || a._loadQueue("play"), d._id;
+            return i || a._loadQueue("play"), d._id;
           a._webAudio && e._autoResume();
-          var y = Math.max(0, d._seek > 0 ? d._seek : a._sprite[t][0] / 1e3), S = Math.max(0, (a._sprite[t][0] + a._sprite[t][1]) / 1e3 - y), M = S * 1e3 / Math.abs(d._rate), x = a._sprite[t][0] / 1e3, A = (a._sprite[t][0] + a._sprite[t][1]) / 1e3;
+          var _ = Math.max(0, d._seek > 0 ? d._seek : a._sprite[t][0] / 1e3), S = Math.max(0, (a._sprite[t][0] + a._sprite[t][1]) / 1e3 - _), M = S * 1e3 / Math.abs(d._rate), x = a._sprite[t][0] / 1e3, A = (a._sprite[t][0] + a._sprite[t][1]) / 1e3;
           d._sprite = t, d._ended = !1;
           var L = function() {
-            d._paused = !1, d._seek = y, d._start = x, d._stop = A, d._loop = !!(d._loop || a._sprite[t][2]);
+            d._paused = !1, d._seek = _, d._start = x, d._stop = A, d._loop = !!(d._loop || a._sprite[t][2]);
           };
-          if (y >= A) {
+          if (_ >= A) {
             a._ended(d);
             return;
           }
@@ -2703,22 +2795,22 @@ function Xn() {
           if (a._webAudio) {
             var H = function() {
               a._playLock = !1, L(), a._refreshBuffer(d);
-              var b = d._muted || a._muted ? 0 : d._volume;
-              w.gain.setValueAtTime(b, e.ctx.currentTime), d._playStart = e.ctx.currentTime, typeof w.bufferSource.start > "u" ? d._loop ? w.bufferSource.noteGrainOn(0, y, 86400) : w.bufferSource.noteGrainOn(0, y, S) : d._loop ? w.bufferSource.start(0, y, 86400) : w.bufferSource.start(0, y, S), M !== 1 / 0 && (a._endTimers[d._id] = setTimeout(a._ended.bind(a, d), M)), o || setTimeout(function() {
+              var y = d._muted || a._muted ? 0 : d._volume;
+              w.gain.setValueAtTime(y, e.ctx.currentTime), d._playStart = e.ctx.currentTime, typeof w.bufferSource.start > "u" ? d._loop ? w.bufferSource.noteGrainOn(0, _, 86400) : w.bufferSource.noteGrainOn(0, _, S) : d._loop ? w.bufferSource.start(0, _, 86400) : w.bufferSource.start(0, _, S), M !== 1 / 0 && (a._endTimers[d._id] = setTimeout(a._ended.bind(a, d), M)), i || setTimeout(function() {
                 a._emit("play", d._id), a._loadQueue();
               }, 0);
             };
             e.state === "running" && e.ctx.state !== "interrupted" ? H() : (a._playLock = !0, a.once("resume", H), a._clearTimer(d._id));
           } else {
-            var P = function() {
-              w.currentTime = y, w.muted = d._muted || a._muted || e._muted || w.muted, w.volume = d._volume * e.volume(), w.playbackRate = d._rate;
+            var O = function() {
+              w.currentTime = _, w.muted = d._muted || a._muted || e._muted || w.muted, w.volume = d._volume * e.volume(), w.playbackRate = d._rate;
               try {
-                var b = w.play();
-                if (b && typeof Promise < "u" && (b instanceof Promise || typeof b.then == "function") ? (a._playLock = !0, L(), b.then(function() {
-                  a._playLock = !1, w._unlocked = !0, o ? a._loadQueue() : a._emit("play", d._id);
+                var y = w.play();
+                if (y && typeof Promise < "u" && (y instanceof Promise || typeof y.then == "function") ? (a._playLock = !0, L(), y.then(function() {
+                  a._playLock = !1, w._unlocked = !0, i ? a._loadQueue() : a._emit("play", d._id);
                 }).catch(function() {
                   a._playLock = !1, a._emit("playerror", d._id, "Playback was unable to start. This is most commonly an issue on mobile devices and Chrome where playback was not within a user interaction."), d._ended = !0, d._paused = !0;
-                })) : o || (a._playLock = !1, L(), a._emit("play", d._id)), w.playbackRate = d._rate, w.paused) {
+                })) : i || (a._playLock = !1, L(), a._emit("play", d._id)), w.playbackRate = d._rate, w.paused) {
                   a._emit("playerror", d._id, "Playback was unable to start. This is most commonly an issue on mobile devices and Chrome where playback was not within a user interaction.");
                   return;
                 }
@@ -2730,13 +2822,13 @@ function Xn() {
               }
             };
             w.src === "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" && (w.src = a._src, w.load());
-            var G = window && window.ejecta || !w.readyState && e._navigator.isCocoonJS;
-            if (w.readyState >= 3 || G)
-              P();
+            var R = window && window.ejecta || !w.readyState && e._navigator.isCocoonJS;
+            if (w.readyState >= 3 || R)
+              O();
             else {
               a._playLock = !0, a._state = "loading";
               var z = function() {
-                a._state = "loaded", P(), w.removeEventListener(e._canPlayEvent, z, !1);
+                a._state = "loaded", O(), w.removeEventListener(e._canPlayEvent, z, !1);
               };
               w.addEventListener(e._canPlayEvent, z, !1), a._clearTimer(d._id);
             }
@@ -2749,26 +2841,26 @@ function Xn() {
          * @return {Howl}
          */
         pause: function(t) {
-          var o = this;
-          if (o._state !== "loaded" || o._playLock)
-            return o._queue.push({
+          var i = this;
+          if (i._state !== "loaded" || i._playLock)
+            return i._queue.push({
               event: "pause",
               action: function() {
-                o.pause(t);
+                i.pause(t);
               }
-            }), o;
-          for (var a = o._getSoundIds(t), l = 0; l < a.length; l++) {
-            o._clearTimer(a[l]);
-            var p = o._soundById(a[l]);
-            if (p && !p._paused && (p._seek = o.seek(a[l]), p._rateSeek = 0, p._paused = !0, o._stopFade(a[l]), p._node))
-              if (o._webAudio) {
+            }), i;
+          for (var a = i._getSoundIds(t), l = 0; l < a.length; l++) {
+            i._clearTimer(a[l]);
+            var p = i._soundById(a[l]);
+            if (p && !p._paused && (p._seek = i.seek(a[l]), p._rateSeek = 0, p._paused = !0, i._stopFade(a[l]), p._node))
+              if (i._webAudio) {
                 if (!p._node.bufferSource)
                   continue;
-                typeof p._node.bufferSource.stop > "u" ? p._node.bufferSource.noteOff(0) : p._node.bufferSource.stop(0), o._cleanBuffer(p._node);
+                typeof p._node.bufferSource.stop > "u" ? p._node.bufferSource.noteOff(0) : p._node.bufferSource.stop(0), i._cleanBuffer(p._node);
               } else (!isNaN(p._node.duration) || p._node.duration === 1 / 0) && p._node.pause();
-            arguments[1] || o._emit("pause", p ? p._id : null);
+            arguments[1] || i._emit("pause", p ? p._id : null);
           }
-          return o;
+          return i;
         },
         /**
          * Stop playback and reset to start.
@@ -2776,7 +2868,7 @@ function Xn() {
          * @param  {Boolean} internal Internal Use: true prevents event firing.
          * @return {Howl}
          */
-        stop: function(t, o) {
+        stop: function(t, i) {
           var a = this;
           if (a._state !== "loaded" || a._playLock)
             return a._queue.push({
@@ -2788,7 +2880,7 @@ function Xn() {
           for (var l = a._getSoundIds(t), p = 0; p < l.length; p++) {
             a._clearTimer(l[p]);
             var h = a._soundById(l[p]);
-            h && (h._seek = h._start || 0, h._rateSeek = 0, h._paused = !0, h._ended = !0, a._stopFade(l[p]), h._node && (a._webAudio ? h._node.bufferSource && (typeof h._node.bufferSource.stop > "u" ? h._node.bufferSource.noteOff(0) : h._node.bufferSource.stop(0), a._cleanBuffer(h._node)) : (!isNaN(h._node.duration) || h._node.duration === 1 / 0) && (h._node.currentTime = h._start || 0, h._node.pause(), h._node.duration === 1 / 0 && a._clearSound(h._node))), o || a._emit("stop", h._id));
+            h && (h._seek = h._start || 0, h._rateSeek = 0, h._paused = !0, h._ended = !0, a._stopFade(l[p]), h._node && (a._webAudio ? h._node.bufferSource && (typeof h._node.bufferSource.stop > "u" ? h._node.bufferSource.noteOff(0) : h._node.bufferSource.stop(0), a._cleanBuffer(h._node)) : (!isNaN(h._node.duration) || h._node.duration === 1 / 0) && (h._node.currentTime = h._start || 0, h._node.pause(), h._node.duration === 1 / 0 && a._clearSound(h._node))), i || a._emit("stop", h._id));
           }
           return a;
         },
@@ -2798,21 +2890,21 @@ function Xn() {
          * @param  {Number} id    The sound ID to update (omit to mute/unmute all).
          * @return {Howl}
          */
-        mute: function(t, o) {
+        mute: function(t, i) {
           var a = this;
           if (a._state !== "loaded" || a._playLock)
             return a._queue.push({
               event: "mute",
               action: function() {
-                a.mute(t, o);
+                a.mute(t, i);
               }
             }), a;
-          if (typeof o > "u")
+          if (typeof i > "u")
             if (typeof t == "boolean")
               a._muted = t;
             else
               return a._muted;
-          for (var l = a._getSoundIds(o), p = 0; p < l.length; p++) {
+          for (var l = a._getSoundIds(i), p = 0; p < l.length; p++) {
             var h = a._soundById(l[p]);
             h && (h._muted = t, h._interval && a._stopFade(h._id), a._webAudio && h._node ? h._node.gain.setValueAtTime(t ? 0 : h._volume, e.ctx.currentTime) : h._node && (h._node.muted = e._muted ? !0 : t), a._emit("mute", h._id));
           }
@@ -2827,25 +2919,25 @@ function Xn() {
          * @return {Howl/Number} Returns self or current volume.
          */
         volume: function() {
-          var t = this, o = arguments, a, l;
-          if (o.length === 0)
+          var t = this, i = arguments, a, l;
+          if (i.length === 0)
             return t._volume;
-          if (o.length === 1 || o.length === 2 && typeof o[1] > "u") {
-            var p = t._getSoundIds(), h = p.indexOf(o[0]);
-            h >= 0 ? l = parseInt(o[0], 10) : a = parseFloat(o[0]);
-          } else o.length >= 2 && (a = parseFloat(o[0]), l = parseInt(o[1], 10));
+          if (i.length === 1 || i.length === 2 && typeof i[1] > "u") {
+            var p = t._getSoundIds(), h = p.indexOf(i[0]);
+            h >= 0 ? l = parseInt(i[0], 10) : a = parseFloat(i[0]);
+          } else i.length >= 2 && (a = parseFloat(i[0]), l = parseInt(i[1], 10));
           var d;
           if (typeof a < "u" && a >= 0 && a <= 1) {
             if (t._state !== "loaded" || t._playLock)
               return t._queue.push({
                 event: "volume",
                 action: function() {
-                  t.volume.apply(t, o);
+                  t.volume.apply(t, i);
                 }
               }), t;
             typeof l > "u" && (t._volume = a), l = t._getSoundIds(l);
-            for (var _ = 0; _ < l.length; _++)
-              d = t._soundById(l[_]), d && (d._volume = a, o[2] || t._stopFade(l[_]), t._webAudio && d._node && !d._muted ? d._node.gain.setValueAtTime(a, e.ctx.currentTime) : d._node && !d._muted && (d._node.volume = a * e.volume()), t._emit("volume", d._id));
+            for (var v = 0; v < l.length; v++)
+              d = t._soundById(l[v]), d && (d._volume = a, i[2] || t._stopFade(l[v]), t._webAudio && d._node && !d._muted ? d._node.gain.setValueAtTime(a, e.ctx.currentTime) : d._node && !d._muted && (d._node.volume = a * e.volume()), t._emit("volume", d._id));
           } else
             return d = l ? t._soundById(l) : t._sounds[0], d ? d._volume : 0;
           return t;
@@ -2858,24 +2950,24 @@ function Xn() {
          * @param  {Number} id   The sound id (omit to fade all sounds).
          * @return {Howl}
          */
-        fade: function(t, o, a, l) {
+        fade: function(t, i, a, l) {
           var p = this;
           if (p._state !== "loaded" || p._playLock)
             return p._queue.push({
               event: "fade",
               action: function() {
-                p.fade(t, o, a, l);
+                p.fade(t, i, a, l);
               }
             }), p;
-          t = Math.min(Math.max(0, parseFloat(t)), 1), o = Math.min(Math.max(0, parseFloat(o)), 1), a = parseFloat(a), p.volume(t, l);
+          t = Math.min(Math.max(0, parseFloat(t)), 1), i = Math.min(Math.max(0, parseFloat(i)), 1), a = parseFloat(a), p.volume(t, l);
           for (var h = p._getSoundIds(l), d = 0; d < h.length; d++) {
-            var _ = p._soundById(h[d]);
-            if (_) {
-              if (l || p._stopFade(h[d]), p._webAudio && !_._muted) {
-                var y = e.ctx.currentTime, S = y + a / 1e3;
-                _._volume = t, _._node.gain.setValueAtTime(t, y), _._node.gain.linearRampToValueAtTime(o, S);
+            var v = p._soundById(h[d]);
+            if (v) {
+              if (l || p._stopFade(h[d]), p._webAudio && !v._muted) {
+                var _ = e.ctx.currentTime, S = _ + a / 1e3;
+                v._volume = t, v._node.gain.setValueAtTime(t, _), v._node.gain.linearRampToValueAtTime(i, S);
               }
-              p._startFadeInterval(_, t, o, a, h[d], typeof l > "u");
+              p._startFadeInterval(v, t, i, a, h[d], typeof l > "u");
             }
           }
           return p;
@@ -2889,11 +2981,11 @@ function Xn() {
          * @param  {Number} id   The sound id to fade.
          * @param  {Boolean} isGroup   If true, set the volume on the group.
          */
-        _startFadeInterval: function(t, o, a, l, p, h) {
-          var d = this, _ = o, y = a - o, S = Math.abs(y / 0.01), M = Math.max(4, S > 0 ? l / S : l), x = Date.now();
+        _startFadeInterval: function(t, i, a, l, p, h) {
+          var d = this, v = i, _ = a - i, S = Math.abs(_ / 0.01), M = Math.max(4, S > 0 ? l / S : l), x = Date.now();
           t._fadeTo = a, t._interval = setInterval(function() {
             var A = (Date.now() - x) / l;
-            x = Date.now(), _ += y * A, _ = Math.round(_ * 100) / 100, y < 0 ? _ = Math.max(a, _) : _ = Math.min(a, _), d._webAudio ? t._volume = _ : d.volume(_, t._id, !0), h && (d._volume = _), (a < o && _ <= a || a > o && _ >= a) && (clearInterval(t._interval), t._interval = null, t._fadeTo = null, d.volume(a, t._id), d._emit("fade", t._id));
+            x = Date.now(), v += _ * A, v = Math.round(v * 100) / 100, _ < 0 ? v = Math.max(a, v) : v = Math.min(a, v), d._webAudio ? t._volume = v : d.volume(v, t._id, !0), h && (d._volume = v), (a < i && v <= a || a > i && v >= a) && (clearInterval(t._interval), t._interval = null, t._fadeTo = null, d.volume(a, t._id), d._emit("fade", t._id));
           }, M);
         },
         /**
@@ -2903,8 +2995,8 @@ function Xn() {
          * @return {Howl}
          */
         _stopFade: function(t) {
-          var o = this, a = o._soundById(t);
-          return a && a._interval && (o._webAudio && a._node.gain.cancelScheduledValues(e.ctx.currentTime), clearInterval(a._interval), a._interval = null, o.volume(a._fadeTo, t), a._fadeTo = null, o._emit("fade", t)), o;
+          var i = this, a = i._soundById(t);
+          return a && a._interval && (i._webAudio && a._node.gain.cancelScheduledValues(e.ctx.currentTime), clearInterval(a._interval), a._interval = null, i.volume(a._fadeTo, t), a._fadeTo = null, i._emit("fade", t)), i;
         },
         /**
          * Get/set the loop parameter on a sound. This method can optionally take 0, 1 or 2 arguments.
@@ -2915,15 +3007,15 @@ function Xn() {
          * @return {Howl/Boolean} Returns self or current loop value.
          */
         loop: function() {
-          var t = this, o = arguments, a, l, p;
-          if (o.length === 0)
+          var t = this, i = arguments, a, l, p;
+          if (i.length === 0)
             return t._loop;
-          if (o.length === 1)
-            if (typeof o[0] == "boolean")
-              a = o[0], t._loop = a;
+          if (i.length === 1)
+            if (typeof i[0] == "boolean")
+              a = i[0], t._loop = a;
             else
-              return p = t._soundById(parseInt(o[0], 10)), p ? p._loop : !1;
-          else o.length === 2 && (a = o[0], l = parseInt(o[1], 10));
+              return p = t._soundById(parseInt(i[0], 10)), p ? p._loop : !1;
+          else i.length === 2 && (a = i[0], l = parseInt(i[1], 10));
           for (var h = t._getSoundIds(l), d = 0; d < h.length; d++)
             p = t._soundById(h[d]), p && (p._loop = a, t._webAudio && p._node && p._node.bufferSource && (p._node.bufferSource.loop = a, a && (p._node.bufferSource.loopStart = p._start || 0, p._node.bufferSource.loopEnd = p._stop, t.playing(h[d]) && (t.pause(h[d], !0), t.play(h[d], !0)))));
           return t;
@@ -2937,28 +3029,28 @@ function Xn() {
          * @return {Howl/Number} Returns self or the current playback rate.
          */
         rate: function() {
-          var t = this, o = arguments, a, l;
-          if (o.length === 0)
+          var t = this, i = arguments, a, l;
+          if (i.length === 0)
             l = t._sounds[0]._id;
-          else if (o.length === 1) {
-            var p = t._getSoundIds(), h = p.indexOf(o[0]);
-            h >= 0 ? l = parseInt(o[0], 10) : a = parseFloat(o[0]);
-          } else o.length === 2 && (a = parseFloat(o[0]), l = parseInt(o[1], 10));
+          else if (i.length === 1) {
+            var p = t._getSoundIds(), h = p.indexOf(i[0]);
+            h >= 0 ? l = parseInt(i[0], 10) : a = parseFloat(i[0]);
+          } else i.length === 2 && (a = parseFloat(i[0]), l = parseInt(i[1], 10));
           var d;
           if (typeof a == "number") {
             if (t._state !== "loaded" || t._playLock)
               return t._queue.push({
                 event: "rate",
                 action: function() {
-                  t.rate.apply(t, o);
+                  t.rate.apply(t, i);
                 }
               }), t;
             typeof l > "u" && (t._rate = a), l = t._getSoundIds(l);
-            for (var _ = 0; _ < l.length; _++)
-              if (d = t._soundById(l[_]), d) {
-                t.playing(l[_]) && (d._rateSeek = t.seek(l[_]), d._playStart = t._webAudio ? e.ctx.currentTime : d._playStart), d._rate = a, t._webAudio && d._node && d._node.bufferSource ? d._node.bufferSource.playbackRate.setValueAtTime(a, e.ctx.currentTime) : d._node && (d._node.playbackRate = a);
-                var y = t.seek(l[_]), S = (t._sprite[d._sprite][0] + t._sprite[d._sprite][1]) / 1e3 - y, M = S * 1e3 / Math.abs(d._rate);
-                (t._endTimers[l[_]] || !d._paused) && (t._clearTimer(l[_]), t._endTimers[l[_]] = setTimeout(t._ended.bind(t, d), M)), t._emit("rate", d._id);
+            for (var v = 0; v < l.length; v++)
+              if (d = t._soundById(l[v]), d) {
+                t.playing(l[v]) && (d._rateSeek = t.seek(l[v]), d._playStart = t._webAudio ? e.ctx.currentTime : d._playStart), d._rate = a, t._webAudio && d._node && d._node.bufferSource ? d._node.bufferSource.playbackRate.setValueAtTime(a, e.ctx.currentTime) : d._node && (d._node.playbackRate = a);
+                var _ = t.seek(l[v]), S = (t._sprite[d._sprite][0] + t._sprite[d._sprite][1]) / 1e3 - _, M = S * 1e3 / Math.abs(d._rate);
+                (t._endTimers[l[v]] || !d._paused) && (t._clearTimer(l[v]), t._endTimers[l[v]] = setTimeout(t._ended.bind(t, d), M)), t._emit("rate", d._id);
               }
           } else
             return d = t._soundById(l), d ? d._rate : t._rate;
@@ -2973,37 +3065,37 @@ function Xn() {
          * @return {Howl/Number} Returns self or the current seek position.
          */
         seek: function() {
-          var t = this, o = arguments, a, l;
-          if (o.length === 0)
+          var t = this, i = arguments, a, l;
+          if (i.length === 0)
             t._sounds.length && (l = t._sounds[0]._id);
-          else if (o.length === 1) {
-            var p = t._getSoundIds(), h = p.indexOf(o[0]);
-            h >= 0 ? l = parseInt(o[0], 10) : t._sounds.length && (l = t._sounds[0]._id, a = parseFloat(o[0]));
-          } else o.length === 2 && (a = parseFloat(o[0]), l = parseInt(o[1], 10));
+          else if (i.length === 1) {
+            var p = t._getSoundIds(), h = p.indexOf(i[0]);
+            h >= 0 ? l = parseInt(i[0], 10) : t._sounds.length && (l = t._sounds[0]._id, a = parseFloat(i[0]));
+          } else i.length === 2 && (a = parseFloat(i[0]), l = parseInt(i[1], 10));
           if (typeof l > "u")
             return 0;
           if (typeof a == "number" && (t._state !== "loaded" || t._playLock))
             return t._queue.push({
               event: "seek",
               action: function() {
-                t.seek.apply(t, o);
+                t.seek.apply(t, i);
               }
             }), t;
           var d = t._soundById(l);
           if (d)
             if (typeof a == "number" && a >= 0) {
-              var _ = t.playing(l);
-              _ && t.pause(l, !0), d._seek = a, d._ended = !1, t._clearTimer(l), !t._webAudio && d._node && !isNaN(d._node.duration) && (d._node.currentTime = a);
-              var y = function() {
-                _ && t.play(l, !0), t._emit("seek", l);
+              var v = t.playing(l);
+              v && t.pause(l, !0), d._seek = a, d._ended = !1, t._clearTimer(l), !t._webAudio && d._node && !isNaN(d._node.duration) && (d._node.currentTime = a);
+              var _ = function() {
+                v && t.play(l, !0), t._emit("seek", l);
               };
-              if (_ && !t._webAudio) {
+              if (v && !t._webAudio) {
                 var S = function() {
-                  t._playLock ? setTimeout(S, 0) : y();
+                  t._playLock ? setTimeout(S, 0) : _();
                 };
                 setTimeout(S, 0);
               } else
-                y();
+                _();
             } else if (t._webAudio) {
               var M = t.playing(l) ? e.ctx.currentTime - d._playStart : 0, x = d._rateSeek ? d._rateSeek - d._seek : 0;
               return d._seek + (x + M * Math.abs(d._rate));
@@ -3017,13 +3109,13 @@ function Xn() {
          * @return {Boolean} True if playing and false if not.
          */
         playing: function(t) {
-          var o = this;
+          var i = this;
           if (typeof t == "number") {
-            var a = o._soundById(t);
+            var a = i._soundById(t);
             return a ? !a._paused : !1;
           }
-          for (var l = 0; l < o._sounds.length; l++)
-            if (!o._sounds[l]._paused)
+          for (var l = 0; l < i._sounds.length; l++)
+            if (!i._sounds[l]._paused)
               return !0;
           return !1;
         },
@@ -3033,8 +3125,8 @@ function Xn() {
          * @return {Number} Audio duration in seconds.
          */
         duration: function(t) {
-          var o = this, a = o._duration, l = o._soundById(t);
-          return l && (a = o._sprite[l._sprite][1] / 1e3), a;
+          var i = this, a = i._duration, l = i._soundById(t);
+          return l && (a = i._sprite[l._sprite][1] / 1e3), a;
         },
         /**
          * Returns the current loaded state of this Howl.
@@ -3048,8 +3140,8 @@ function Xn() {
          * This will immediately stop all sound instances attached to this group.
          */
         unload: function() {
-          for (var t = this, o = t._sounds, a = 0; a < o.length; a++)
-            o[a]._paused || t.stop(o[a]._id), t._webAudio || (t._clearSound(o[a]._node), o[a]._node.removeEventListener("error", o[a]._errorFn, !1), o[a]._node.removeEventListener(e._canPlayEvent, o[a]._loadFn, !1), o[a]._node.removeEventListener("ended", o[a]._endFn, !1), e._releaseHtml5Audio(o[a]._node)), delete o[a]._node, t._clearTimer(o[a]._id);
+          for (var t = this, i = t._sounds, a = 0; a < i.length; a++)
+            i[a]._paused || t.stop(i[a]._id), t._webAudio || (t._clearSound(i[a]._node), i[a]._node.removeEventListener("error", i[a]._errorFn, !1), i[a]._node.removeEventListener(e._canPlayEvent, i[a]._loadFn, !1), i[a]._node.removeEventListener("ended", i[a]._endFn, !1), e._releaseHtml5Audio(i[a]._node)), delete i[a]._node, t._clearTimer(i[a]._id);
           var l = e._howls.indexOf(t);
           l >= 0 && e._howls.splice(l, 1);
           var p = !0;
@@ -3068,9 +3160,9 @@ function Xn() {
          * @param  {Number}   once  (INTERNAL) Marks event to fire only once.
          * @return {Howl}
          */
-        on: function(t, o, a, l) {
+        on: function(t, i, a, l) {
           var p = this, h = p["_on" + t];
-          return typeof o == "function" && h.push(l ? { id: a, fn: o, once: l } : { id: a, fn: o }), p;
+          return typeof i == "function" && h.push(l ? { id: a, fn: i, once: l } : { id: a, fn: i }), p;
         },
         /**
          * Remove a custom event. Call without parameters to remove all events.
@@ -3079,12 +3171,12 @@ function Xn() {
          * @param  {Number}   id    (optional) Only remove events for this sound.
          * @return {Howl}
          */
-        off: function(t, o, a) {
+        off: function(t, i, a) {
           var l = this, p = l["_on" + t], h = 0;
-          if (typeof o == "number" && (a = o, o = null), o || a)
+          if (typeof i == "number" && (a = i, i = null), i || a)
             for (h = 0; h < p.length; h++) {
               var d = a === p[h].id;
-              if (o === p[h].fn && d || !o && d) {
+              if (i === p[h].fn && d || !i && d) {
                 p.splice(h, 1);
                 break;
               }
@@ -3092,9 +3184,9 @@ function Xn() {
           else if (t)
             l["_on" + t] = [];
           else {
-            var _ = Object.keys(l);
-            for (h = 0; h < _.length; h++)
-              _[h].indexOf("_on") === 0 && Array.isArray(l[_[h]]) && (l[_[h]] = []);
+            var v = Object.keys(l);
+            for (h = 0; h < v.length; h++)
+              v[h].indexOf("_on") === 0 && Array.isArray(l[v[h]]) && (l[v[h]] = []);
           }
           return l;
         },
@@ -3105,9 +3197,9 @@ function Xn() {
          * @param  {Number}   id    (optional) Only listen to events for this sound.
          * @return {Howl}
          */
-        once: function(t, o, a) {
+        once: function(t, i, a) {
           var l = this;
-          return l.on(t, o, a, 1), l;
+          return l.on(t, i, a, 1), l;
         },
         /**
          * Emit all events of a specific type and pass the sound id.
@@ -3116,10 +3208,10 @@ function Xn() {
          * @param  {Number} msg   Message to go with event.
          * @return {Howl}
          */
-        _emit: function(t, o, a) {
+        _emit: function(t, i, a) {
           for (var l = this, p = l["_on" + t], h = p.length - 1; h >= 0; h--)
-            (!p[h].id || p[h].id === o || t === "load") && (setTimeout((function(d) {
-              d.call(this, o, a);
+            (!p[h].id || p[h].id === i || t === "load") && (setTimeout((function(d) {
+              d.call(this, i, a);
             }).bind(l, p[h].fn), 0), p[h].once && l.off(t, p[h].fn, p[h].id));
           return l._loadQueue(t), l;
         },
@@ -3130,12 +3222,12 @@ function Xn() {
          * @return {Howl}
          */
         _loadQueue: function(t) {
-          var o = this;
-          if (o._queue.length > 0) {
-            var a = o._queue[0];
-            a.event === t && (o._queue.shift(), o._loadQueue()), t || a.action();
+          var i = this;
+          if (i._queue.length > 0) {
+            var a = i._queue[0];
+            a.event === t && (i._queue.shift(), i._loadQueue()), t || a.action();
           }
-          return o;
+          return i;
         },
         /**
          * Fired when playback ends at the end of the duration.
@@ -3143,16 +3235,16 @@ function Xn() {
          * @return {Howl}
          */
         _ended: function(t) {
-          var o = this, a = t._sprite;
-          if (!o._webAudio && t._node && !t._node.paused && !t._node.ended && t._node.currentTime < t._stop)
-            return setTimeout(o._ended.bind(o, t), 100), o;
-          var l = !!(t._loop || o._sprite[a][2]);
-          if (o._emit("end", t._id), !o._webAudio && l && o.stop(t._id, !0).play(t._id), o._webAudio && l) {
-            o._emit("play", t._id), t._seek = t._start || 0, t._rateSeek = 0, t._playStart = e.ctx.currentTime;
+          var i = this, a = t._sprite;
+          if (!i._webAudio && t._node && !t._node.paused && !t._node.ended && t._node.currentTime < t._stop)
+            return setTimeout(i._ended.bind(i, t), 100), i;
+          var l = !!(t._loop || i._sprite[a][2]);
+          if (i._emit("end", t._id), !i._webAudio && l && i.stop(t._id, !0).play(t._id), i._webAudio && l) {
+            i._emit("play", t._id), t._seek = t._start || 0, t._rateSeek = 0, t._playStart = e.ctx.currentTime;
             var p = (t._stop - t._start) * 1e3 / Math.abs(t._rate);
-            o._endTimers[t._id] = setTimeout(o._ended.bind(o, t), p);
+            i._endTimers[t._id] = setTimeout(i._ended.bind(i, t), p);
           }
-          return o._webAudio && !l && (t._paused = !0, t._ended = !0, t._seek = t._start || 0, t._rateSeek = 0, o._clearTimer(t._id), o._cleanBuffer(t._node), e._autoSuspend()), !o._webAudio && !l && o.stop(t._id, !0), o;
+          return i._webAudio && !l && (t._paused = !0, t._ended = !0, t._seek = t._start || 0, t._rateSeek = 0, i._clearTimer(t._id), i._cleanBuffer(t._node), e._autoSuspend()), !i._webAudio && !l && i.stop(t._id, !0), i;
         },
         /**
          * Clear the end timer for a sound playback.
@@ -3160,17 +3252,17 @@ function Xn() {
          * @return {Howl}
          */
         _clearTimer: function(t) {
-          var o = this;
-          if (o._endTimers[t]) {
-            if (typeof o._endTimers[t] != "function")
-              clearTimeout(o._endTimers[t]);
+          var i = this;
+          if (i._endTimers[t]) {
+            if (typeof i._endTimers[t] != "function")
+              clearTimeout(i._endTimers[t]);
             else {
-              var a = o._soundById(t);
-              a && a._node && a._node.removeEventListener("ended", o._endTimers[t], !1);
+              var a = i._soundById(t);
+              a && a._node && a._node.removeEventListener("ended", i._endTimers[t], !1);
             }
-            delete o._endTimers[t];
+            delete i._endTimers[t];
           }
-          return o;
+          return i;
         },
         /**
          * Return the sound identified by this ID, or return null.
@@ -3178,9 +3270,9 @@ function Xn() {
          * @return {Object}    Sound object or null.
          */
         _soundById: function(t) {
-          for (var o = this, a = 0; a < o._sounds.length; a++)
-            if (t === o._sounds[a]._id)
-              return o._sounds[a];
+          for (var i = this, a = 0; a < i._sounds.length; a++)
+            if (t === i._sounds[a]._id)
+              return i._sounds[a];
           return null;
         },
         /**
@@ -3190,21 +3282,21 @@ function Xn() {
         _inactiveSound: function() {
           var t = this;
           t._drain();
-          for (var o = 0; o < t._sounds.length; o++)
-            if (t._sounds[o]._ended)
-              return t._sounds[o].reset();
+          for (var i = 0; i < t._sounds.length; i++)
+            if (t._sounds[i]._ended)
+              return t._sounds[i].reset();
           return new r(t);
         },
         /**
          * Drain excess inactive sounds from the pool.
          */
         _drain: function() {
-          var t = this, o = t._pool, a = 0, l = 0;
-          if (!(t._sounds.length < o)) {
+          var t = this, i = t._pool, a = 0, l = 0;
+          if (!(t._sounds.length < i)) {
             for (l = 0; l < t._sounds.length; l++)
               t._sounds[l]._ended && a++;
             for (l = t._sounds.length - 1; l >= 0; l--) {
-              if (a <= o)
+              if (a <= i)
                 return;
               t._sounds[l]._ended && (t._webAudio && t._sounds[l]._node && t._sounds[l]._node.disconnect(0), t._sounds.splice(l, 1), a--);
             }
@@ -3216,10 +3308,10 @@ function Xn() {
          * @return {Array}    Array of IDs.
          */
         _getSoundIds: function(t) {
-          var o = this;
+          var i = this;
           if (typeof t > "u") {
-            for (var a = [], l = 0; l < o._sounds.length; l++)
-              a.push(o._sounds[l]._id);
+            for (var a = [], l = 0; l < i._sounds.length; l++)
+              a.push(i._sounds[l]._id);
             return a;
           } else
             return [t];
@@ -3230,8 +3322,8 @@ function Xn() {
          * @return {Howl}
          */
         _refreshBuffer: function(t) {
-          var o = this;
-          return t._node.bufferSource = e.ctx.createBufferSource(), t._node.bufferSource.buffer = c[o._src], t._panner ? t._node.bufferSource.connect(t._panner) : t._node.bufferSource.connect(t._node), t._node.bufferSource.loop = t._loop, t._loop && (t._node.bufferSource.loopStart = t._start || 0, t._node.bufferSource.loopEnd = t._stop || 0), t._node.bufferSource.playbackRate.setValueAtTime(t._rate, e.ctx.currentTime), o;
+          var i = this;
+          return t._node.bufferSource = e.ctx.createBufferSource(), t._node.bufferSource.buffer = c[i._src], t._panner ? t._node.bufferSource.connect(t._panner) : t._node.bufferSource.connect(t._node), t._node.bufferSource.loop = t._loop, t._loop && (t._node.bufferSource.loopStart = t._start || 0, t._node.bufferSource.loopEnd = t._stop || 0), t._node.bufferSource.playbackRate.setValueAtTime(t._rate, e.ctx.currentTime), i;
         },
         /**
          * Prevent memory leaks by cleaning up the buffer source after playback.
@@ -3239,23 +3331,23 @@ function Xn() {
          * @return {Howl}
          */
         _cleanBuffer: function(t) {
-          var o = this, a = e._navigator && e._navigator.vendor.indexOf("Apple") >= 0;
+          var i = this, a = e._navigator && e._navigator.vendor.indexOf("Apple") >= 0;
           if (!t.bufferSource)
-            return o;
+            return i;
           if (e._scratchBuffer && t.bufferSource && (t.bufferSource.onended = null, t.bufferSource.disconnect(0), a))
             try {
               t.bufferSource.buffer = e._scratchBuffer;
             } catch {
             }
-          return t.bufferSource = null, o;
+          return t.bufferSource = null, i;
         },
         /**
          * Set the source to a 0-second silence to stop any downloading (except in IE).
          * @param  {Object} node Audio node to clear.
          */
         _clearSound: function(t) {
-          var o = /MSIE |Trident\//.test(e._navigator && e._navigator.userAgent);
-          o || (t.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+          var i = /MSIE |Trident\//.test(e._navigator && e._navigator.userAgent);
+          i || (t.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
         }
       };
       var r = function(t) {
@@ -3267,24 +3359,24 @@ function Xn() {
          * @return {Sound}
          */
         init: function() {
-          var t = this, o = t._parent;
-          return t._muted = o._muted, t._loop = o._loop, t._volume = o._volume, t._rate = o._rate, t._seek = 0, t._paused = !0, t._ended = !0, t._sprite = "__default", t._id = ++e._counter, o._sounds.push(t), t.create(), t;
+          var t = this, i = t._parent;
+          return t._muted = i._muted, t._loop = i._loop, t._volume = i._volume, t._rate = i._rate, t._seek = 0, t._paused = !0, t._ended = !0, t._sprite = "__default", t._id = ++e._counter, i._sounds.push(t), t.create(), t;
         },
         /**
          * Create and setup a new sound object, whether HTML5 Audio or Web Audio.
          * @return {Sound}
          */
         create: function() {
-          var t = this, o = t._parent, a = e._muted || t._muted || t._parent._muted ? 0 : t._volume;
-          return o._webAudio ? (t._node = typeof e.ctx.createGain > "u" ? e.ctx.createGainNode() : e.ctx.createGain(), t._node.gain.setValueAtTime(a, e.ctx.currentTime), t._node.paused = !0, t._node.connect(e.masterGain)) : e.noAudio || (t._node = e._obtainHtml5Audio(), t._errorFn = t._errorListener.bind(t), t._node.addEventListener("error", t._errorFn, !1), t._loadFn = t._loadListener.bind(t), t._node.addEventListener(e._canPlayEvent, t._loadFn, !1), t._endFn = t._endListener.bind(t), t._node.addEventListener("ended", t._endFn, !1), t._node.src = o._src, t._node.preload = o._preload === !0 ? "auto" : o._preload, t._node.volume = a * e.volume(), t._node.load()), t;
+          var t = this, i = t._parent, a = e._muted || t._muted || t._parent._muted ? 0 : t._volume;
+          return i._webAudio ? (t._node = typeof e.ctx.createGain > "u" ? e.ctx.createGainNode() : e.ctx.createGain(), t._node.gain.setValueAtTime(a, e.ctx.currentTime), t._node.paused = !0, t._node.connect(e.masterGain)) : e.noAudio || (t._node = e._obtainHtml5Audio(), t._errorFn = t._errorListener.bind(t), t._node.addEventListener("error", t._errorFn, !1), t._loadFn = t._loadListener.bind(t), t._node.addEventListener(e._canPlayEvent, t._loadFn, !1), t._endFn = t._endListener.bind(t), t._node.addEventListener("ended", t._endFn, !1), t._node.src = i._src, t._node.preload = i._preload === !0 ? "auto" : i._preload, t._node.volume = a * e.volume(), t._node.load()), t;
         },
         /**
          * Reset the parameters of this sound to the original state (for recycle).
          * @return {Sound}
          */
         reset: function() {
-          var t = this, o = t._parent;
-          return t._muted = o._muted, t._loop = o._loop, t._volume = o._volume, t._rate = o._rate, t._seek = 0, t._rateSeek = 0, t._paused = !0, t._ended = !0, t._sprite = "__default", t._id = ++e._counter, t;
+          var t = this, i = t._parent;
+          return t._muted = i._muted, t._loop = i._loop, t._volume = i._volume, t._rate = i._rate, t._seek = 0, t._rateSeek = 0, t._paused = !0, t._ended = !0, t._sprite = "__default", t._id = ++e._counter, t;
         },
         /**
          * HTML5 Audio error listener callback.
@@ -3297,30 +3389,30 @@ function Xn() {
          * HTML5 Audio canplaythrough listener callback.
          */
         _loadListener: function() {
-          var t = this, o = t._parent;
-          o._duration = Math.ceil(t._node.duration * 10) / 10, Object.keys(o._sprite).length === 0 && (o._sprite = { __default: [0, o._duration * 1e3] }), o._state !== "loaded" && (o._state = "loaded", o._emit("load"), o._loadQueue()), t._node.removeEventListener(e._canPlayEvent, t._loadFn, !1);
+          var t = this, i = t._parent;
+          i._duration = Math.ceil(t._node.duration * 10) / 10, Object.keys(i._sprite).length === 0 && (i._sprite = { __default: [0, i._duration * 1e3] }), i._state !== "loaded" && (i._state = "loaded", i._emit("load"), i._loadQueue()), t._node.removeEventListener(e._canPlayEvent, t._loadFn, !1);
         },
         /**
          * HTML5 Audio ended listener callback.
          */
         _endListener: function() {
-          var t = this, o = t._parent;
-          o._duration === 1 / 0 && (o._duration = Math.ceil(t._node.duration * 10) / 10, o._sprite.__default[1] === 1 / 0 && (o._sprite.__default[1] = o._duration * 1e3), o._ended(t)), t._node.removeEventListener("ended", t._endFn, !1);
+          var t = this, i = t._parent;
+          i._duration === 1 / 0 && (i._duration = Math.ceil(t._node.duration * 10) / 10, i._sprite.__default[1] === 1 / 0 && (i._sprite.__default[1] = i._duration * 1e3), i._ended(t)), t._node.removeEventListener("ended", t._endFn, !1);
         }
       };
       var c = {}, u = function(t) {
-        var o = t._src;
-        if (c[o]) {
-          t._duration = c[o].duration, g(t);
+        var i = t._src;
+        if (c[i]) {
+          t._duration = c[i].duration, g(t);
           return;
         }
-        if (/^data:[^;]+;base64,/.test(o)) {
-          for (var a = atob(o.split(",")[1]), l = new Uint8Array(a.length), p = 0; p < a.length; ++p)
+        if (/^data:[^;]+;base64,/.test(i)) {
+          for (var a = atob(i.split(",")[1]), l = new Uint8Array(a.length), p = 0; p < a.length; ++p)
             l[p] = a.charCodeAt(p);
           f(l.buffer, t);
         } else {
           var h = new XMLHttpRequest();
-          h.open(t._xhr.method, o, !0), h.withCredentials = t._xhr.withCredentials, h.responseType = "arraybuffer", t._xhr.headers && Object.keys(t._xhr.headers).forEach(function(d) {
+          h.open(t._xhr.method, i, !0), h.withCredentials = t._xhr.withCredentials, h.responseType = "arraybuffer", t._xhr.headers && Object.keys(t._xhr.headers).forEach(function(d) {
             h.setRequestHeader(d, t._xhr.headers[d]);
           }), h.onload = function() {
             var d = (h.status + "")[0];
@@ -3330,7 +3422,7 @@ function Xn() {
             }
             f(h.response, t);
           }, h.onerror = function() {
-            t._webAudio && (t._html5 = !0, t._webAudio = !1, t._sounds = [], delete c[o], t.load());
+            t._webAudio && (t._html5 = !0, t._webAudio = !1, t._sounds = [], delete c[i], t.load());
           }, m(h);
         }
       }, m = function(t) {
@@ -3339,16 +3431,16 @@ function Xn() {
         } catch {
           t.onerror();
         }
-      }, f = function(t, o) {
+      }, f = function(t, i) {
         var a = function() {
-          o._emit("loaderror", null, "Decoding audio data failed.");
+          i._emit("loaderror", null, "Decoding audio data failed.");
         }, l = function(p) {
-          p && o._sounds.length > 0 ? (c[o._src] = p, g(o, p)) : a();
+          p && i._sounds.length > 0 ? (c[i._src] = p, g(i, p)) : a();
         };
         typeof Promise < "u" && e.ctx.decodeAudioData.length === 1 ? e.ctx.decodeAudioData(t).then(l).catch(a) : e.ctx.decodeAudioData(t, l, a);
-      }, g = function(t, o) {
-        o && !t._duration && (t._duration = o.duration), Object.keys(t._sprite).length === 0 && (t._sprite = { __default: [0, t._duration * 1e3] }), t._state !== "loaded" && (t._state = "loaded", t._emit("load"), t._loadQueue());
-      }, v = function() {
+      }, g = function(t, i) {
+        i && !t._duration && (t._duration = i.duration), Object.keys(t._sprite).length === 0 && (t._sprite = { __default: [0, t._duration * 1e3] }), t._state !== "loaded" && (t._state = "loaded", t._emit("load"), t._loadQueue());
+      }, b = function() {
         if (e.usingWebAudio) {
           try {
             typeof AudioContext < "u" ? e.ctx = new AudioContext() : typeof webkitAudioContext < "u" ? e.ctx = new webkitAudioContext() : e.usingWebAudio = !1;
@@ -3356,7 +3448,7 @@ function Xn() {
             e.usingWebAudio = !1;
           }
           e.ctx || (e.usingWebAudio = !1);
-          var t = /iP(hone|od|ad)/.test(e._navigator && e._navigator.platform), o = e._navigator && e._navigator.appVersion.match(/OS (\d+)_(\d+)_?(\d+)?/), a = o ? parseInt(o[1], 10) : null;
+          var t = /iP(hone|od|ad)/.test(e._navigator && e._navigator.platform), i = e._navigator && e._navigator.appVersion.match(/OS (\d+)_(\d+)_?(\d+)?/), a = i ? parseInt(i[1], 10) : null;
           if (t && a && a < 9) {
             var l = /safari/.test(e._navigator && e._navigator.userAgent.toLowerCase());
             e._navigator && !l && (e.usingWebAudio = !1);
@@ -3364,7 +3456,7 @@ function Xn() {
           e.usingWebAudio && (e.masterGain = typeof e.ctx.createGain > "u" ? e.ctx.createGainNode() : e.ctx.createGain(), e.masterGain.gain.setValueAtTime(e._muted ? 0 : e._volume, e.ctx.currentTime), e.masterGain.connect(e.ctx.destination)), e._setup();
         }
       };
-      s.Howler = e, s.Howl = i, typeof he < "u" ? (he.HowlerGlobal = n, he.Howler = e, he.Howl = i, he.Sound = r) : typeof window < "u" && (window.HowlerGlobal = n, window.Howler = e, window.Howl = i, window.Sound = r);
+      s.Howler = e, s.Howl = o, typeof ge < "u" ? (ge.HowlerGlobal = n, ge.Howler = e, ge.Howl = o, ge.Sound = r) : typeof window < "u" && (window.HowlerGlobal = n, window.Howler = e, window.Howl = o, window.Sound = r);
     })();
     /*!
      *  Spatial Plugin - Adds support for stereo and 3D audio where Web Audio is supported.
@@ -3379,46 +3471,46 @@ function Xn() {
      */
     (function() {
       HowlerGlobal.prototype._pos = [0, 0, 0], HowlerGlobal.prototype._orientation = [0, 0, -1, 0, 1, 0], HowlerGlobal.prototype.stereo = function(e) {
-        var i = this;
-        if (!i.ctx || !i.ctx.listener)
-          return i;
-        for (var r = i._howls.length - 1; r >= 0; r--)
-          i._howls[r].stereo(e);
-        return i;
-      }, HowlerGlobal.prototype.pos = function(e, i, r) {
+        var o = this;
+        if (!o.ctx || !o.ctx.listener)
+          return o;
+        for (var r = o._howls.length - 1; r >= 0; r--)
+          o._howls[r].stereo(e);
+        return o;
+      }, HowlerGlobal.prototype.pos = function(e, o, r) {
         var c = this;
         if (!c.ctx || !c.ctx.listener)
           return c;
-        if (i = typeof i != "number" ? c._pos[1] : i, r = typeof r != "number" ? c._pos[2] : r, typeof e == "number")
-          c._pos = [e, i, r], typeof c.ctx.listener.positionX < "u" ? (c.ctx.listener.positionX.setTargetAtTime(c._pos[0], Howler.ctx.currentTime, 0.1), c.ctx.listener.positionY.setTargetAtTime(c._pos[1], Howler.ctx.currentTime, 0.1), c.ctx.listener.positionZ.setTargetAtTime(c._pos[2], Howler.ctx.currentTime, 0.1)) : c.ctx.listener.setPosition(c._pos[0], c._pos[1], c._pos[2]);
+        if (o = typeof o != "number" ? c._pos[1] : o, r = typeof r != "number" ? c._pos[2] : r, typeof e == "number")
+          c._pos = [e, o, r], typeof c.ctx.listener.positionX < "u" ? (c.ctx.listener.positionX.setTargetAtTime(c._pos[0], Howler.ctx.currentTime, 0.1), c.ctx.listener.positionY.setTargetAtTime(c._pos[1], Howler.ctx.currentTime, 0.1), c.ctx.listener.positionZ.setTargetAtTime(c._pos[2], Howler.ctx.currentTime, 0.1)) : c.ctx.listener.setPosition(c._pos[0], c._pos[1], c._pos[2]);
         else
           return c._pos;
         return c;
-      }, HowlerGlobal.prototype.orientation = function(e, i, r, c, u, m) {
+      }, HowlerGlobal.prototype.orientation = function(e, o, r, c, u, m) {
         var f = this;
         if (!f.ctx || !f.ctx.listener)
           return f;
         var g = f._orientation;
-        if (i = typeof i != "number" ? g[1] : i, r = typeof r != "number" ? g[2] : r, c = typeof c != "number" ? g[3] : c, u = typeof u != "number" ? g[4] : u, m = typeof m != "number" ? g[5] : m, typeof e == "number")
-          f._orientation = [e, i, r, c, u, m], typeof f.ctx.listener.forwardX < "u" ? (f.ctx.listener.forwardX.setTargetAtTime(e, Howler.ctx.currentTime, 0.1), f.ctx.listener.forwardY.setTargetAtTime(i, Howler.ctx.currentTime, 0.1), f.ctx.listener.forwardZ.setTargetAtTime(r, Howler.ctx.currentTime, 0.1), f.ctx.listener.upX.setTargetAtTime(c, Howler.ctx.currentTime, 0.1), f.ctx.listener.upY.setTargetAtTime(u, Howler.ctx.currentTime, 0.1), f.ctx.listener.upZ.setTargetAtTime(m, Howler.ctx.currentTime, 0.1)) : f.ctx.listener.setOrientation(e, i, r, c, u, m);
+        if (o = typeof o != "number" ? g[1] : o, r = typeof r != "number" ? g[2] : r, c = typeof c != "number" ? g[3] : c, u = typeof u != "number" ? g[4] : u, m = typeof m != "number" ? g[5] : m, typeof e == "number")
+          f._orientation = [e, o, r, c, u, m], typeof f.ctx.listener.forwardX < "u" ? (f.ctx.listener.forwardX.setTargetAtTime(e, Howler.ctx.currentTime, 0.1), f.ctx.listener.forwardY.setTargetAtTime(o, Howler.ctx.currentTime, 0.1), f.ctx.listener.forwardZ.setTargetAtTime(r, Howler.ctx.currentTime, 0.1), f.ctx.listener.upX.setTargetAtTime(c, Howler.ctx.currentTime, 0.1), f.ctx.listener.upY.setTargetAtTime(u, Howler.ctx.currentTime, 0.1), f.ctx.listener.upZ.setTargetAtTime(m, Howler.ctx.currentTime, 0.1)) : f.ctx.listener.setOrientation(e, o, r, c, u, m);
         else
           return g;
         return f;
       }, Howl.prototype.init = /* @__PURE__ */ function(e) {
-        return function(i) {
+        return function(o) {
           var r = this;
-          return r._orientation = i.orientation || [1, 0, 0], r._stereo = i.stereo || null, r._pos = i.pos || null, r._pannerAttr = {
-            coneInnerAngle: typeof i.coneInnerAngle < "u" ? i.coneInnerAngle : 360,
-            coneOuterAngle: typeof i.coneOuterAngle < "u" ? i.coneOuterAngle : 360,
-            coneOuterGain: typeof i.coneOuterGain < "u" ? i.coneOuterGain : 0,
-            distanceModel: typeof i.distanceModel < "u" ? i.distanceModel : "inverse",
-            maxDistance: typeof i.maxDistance < "u" ? i.maxDistance : 1e4,
-            panningModel: typeof i.panningModel < "u" ? i.panningModel : "HRTF",
-            refDistance: typeof i.refDistance < "u" ? i.refDistance : 1,
-            rolloffFactor: typeof i.rolloffFactor < "u" ? i.rolloffFactor : 1
-          }, r._onstereo = i.onstereo ? [{ fn: i.onstereo }] : [], r._onpos = i.onpos ? [{ fn: i.onpos }] : [], r._onorientation = i.onorientation ? [{ fn: i.onorientation }] : [], e.call(this, i);
+          return r._orientation = o.orientation || [1, 0, 0], r._stereo = o.stereo || null, r._pos = o.pos || null, r._pannerAttr = {
+            coneInnerAngle: typeof o.coneInnerAngle < "u" ? o.coneInnerAngle : 360,
+            coneOuterAngle: typeof o.coneOuterAngle < "u" ? o.coneOuterAngle : 360,
+            coneOuterGain: typeof o.coneOuterGain < "u" ? o.coneOuterGain : 0,
+            distanceModel: typeof o.distanceModel < "u" ? o.distanceModel : "inverse",
+            maxDistance: typeof o.maxDistance < "u" ? o.maxDistance : 1e4,
+            panningModel: typeof o.panningModel < "u" ? o.panningModel : "HRTF",
+            refDistance: typeof o.refDistance < "u" ? o.refDistance : 1,
+            rolloffFactor: typeof o.rolloffFactor < "u" ? o.rolloffFactor : 1
+          }, r._onstereo = o.onstereo ? [{ fn: o.onstereo }] : [], r._onpos = o.onpos ? [{ fn: o.onpos }] : [], r._onorientation = o.onorientation ? [{ fn: o.onorientation }] : [], e.call(this, o);
         };
-      }(Howl.prototype.init), Howl.prototype.stereo = function(e, i) {
+      }(Howl.prototype.init), Howl.prototype.stereo = function(e, o) {
         var r = this;
         if (!r._webAudio)
           return r;
@@ -3426,16 +3518,16 @@ function Xn() {
           return r._queue.push({
             event: "stereo",
             action: function() {
-              r.stereo(e, i);
+              r.stereo(e, o);
             }
           }), r;
         var c = typeof Howler.ctx.createStereoPanner > "u" ? "spatial" : "stereo";
-        if (typeof i > "u")
+        if (typeof o > "u")
           if (typeof e == "number")
             r._stereo = e, r._pos = [e, 0, 0];
           else
             return r._stereo;
-        for (var u = r._getSoundIds(i), m = 0; m < u.length; m++) {
+        for (var u = r._getSoundIds(o), m = 0; m < u.length; m++) {
           var f = r._soundById(u[m]);
           if (f)
             if (typeof e == "number")
@@ -3444,7 +3536,7 @@ function Xn() {
               return f._stereo;
         }
         return r;
-      }, Howl.prototype.pos = function(e, i, r, c) {
+      }, Howl.prototype.pos = function(e, o, r, c) {
         var u = this;
         if (!u._webAudio)
           return u;
@@ -3452,24 +3544,24 @@ function Xn() {
           return u._queue.push({
             event: "pos",
             action: function() {
-              u.pos(e, i, r, c);
+              u.pos(e, o, r, c);
             }
           }), u;
-        if (i = typeof i != "number" ? 0 : i, r = typeof r != "number" ? -0.5 : r, typeof c > "u")
+        if (o = typeof o != "number" ? 0 : o, r = typeof r != "number" ? -0.5 : r, typeof c > "u")
           if (typeof e == "number")
-            u._pos = [e, i, r];
+            u._pos = [e, o, r];
           else
             return u._pos;
         for (var m = u._getSoundIds(c), f = 0; f < m.length; f++) {
           var g = u._soundById(m[f]);
           if (g)
             if (typeof e == "number")
-              g._pos = [e, i, r], g._node && ((!g._panner || g._panner.pan) && n(g, "spatial"), typeof g._panner.positionX < "u" ? (g._panner.positionX.setValueAtTime(e, Howler.ctx.currentTime), g._panner.positionY.setValueAtTime(i, Howler.ctx.currentTime), g._panner.positionZ.setValueAtTime(r, Howler.ctx.currentTime)) : g._panner.setPosition(e, i, r)), u._emit("pos", g._id);
+              g._pos = [e, o, r], g._node && ((!g._panner || g._panner.pan) && n(g, "spatial"), typeof g._panner.positionX < "u" ? (g._panner.positionX.setValueAtTime(e, Howler.ctx.currentTime), g._panner.positionY.setValueAtTime(o, Howler.ctx.currentTime), g._panner.positionZ.setValueAtTime(r, Howler.ctx.currentTime)) : g._panner.setPosition(e, o, r)), u._emit("pos", g._id);
             else
               return g._pos;
         }
         return u;
-      }, Howl.prototype.orientation = function(e, i, r, c) {
+      }, Howl.prototype.orientation = function(e, o, r, c) {
         var u = this;
         if (!u._webAudio)
           return u;
@@ -3477,32 +3569,32 @@ function Xn() {
           return u._queue.push({
             event: "orientation",
             action: function() {
-              u.orientation(e, i, r, c);
+              u.orientation(e, o, r, c);
             }
           }), u;
-        if (i = typeof i != "number" ? u._orientation[1] : i, r = typeof r != "number" ? u._orientation[2] : r, typeof c > "u")
+        if (o = typeof o != "number" ? u._orientation[1] : o, r = typeof r != "number" ? u._orientation[2] : r, typeof c > "u")
           if (typeof e == "number")
-            u._orientation = [e, i, r];
+            u._orientation = [e, o, r];
           else
             return u._orientation;
         for (var m = u._getSoundIds(c), f = 0; f < m.length; f++) {
           var g = u._soundById(m[f]);
           if (g)
             if (typeof e == "number")
-              g._orientation = [e, i, r], g._node && (g._panner || (g._pos || (g._pos = u._pos || [0, 0, -0.5]), n(g, "spatial")), typeof g._panner.orientationX < "u" ? (g._panner.orientationX.setValueAtTime(e, Howler.ctx.currentTime), g._panner.orientationY.setValueAtTime(i, Howler.ctx.currentTime), g._panner.orientationZ.setValueAtTime(r, Howler.ctx.currentTime)) : g._panner.setOrientation(e, i, r)), u._emit("orientation", g._id);
+              g._orientation = [e, o, r], g._node && (g._panner || (g._pos || (g._pos = u._pos || [0, 0, -0.5]), n(g, "spatial")), typeof g._panner.orientationX < "u" ? (g._panner.orientationX.setValueAtTime(e, Howler.ctx.currentTime), g._panner.orientationY.setValueAtTime(o, Howler.ctx.currentTime), g._panner.orientationZ.setValueAtTime(r, Howler.ctx.currentTime)) : g._panner.setOrientation(e, o, r)), u._emit("orientation", g._id);
             else
               return g._orientation;
         }
         return u;
       }, Howl.prototype.pannerAttr = function() {
-        var e = this, i = arguments, r, c, u;
+        var e = this, o = arguments, r, c, u;
         if (!e._webAudio)
           return e;
-        if (i.length === 0)
+        if (o.length === 0)
           return e._pannerAttr;
-        if (i.length === 1)
-          if (typeof i[0] == "object")
-            r = i[0], typeof c > "u" && (r.pannerAttr || (r.pannerAttr = {
+        if (o.length === 1)
+          if (typeof o[0] == "object")
+            r = o[0], typeof c > "u" && (r.pannerAttr || (r.pannerAttr = {
               coneInnerAngle: r.coneInnerAngle,
               coneOuterAngle: r.coneOuterAngle,
               coneOuterGain: r.coneOuterGain,
@@ -3522,8 +3614,8 @@ function Xn() {
               panningModel: typeof r.pannerAttr.panningModel < "u" ? r.pannerAttr.panningModel : e._panningModel
             });
           else
-            return u = e._soundById(parseInt(i[0], 10)), u ? u._pannerAttr : e._pannerAttr;
-        else i.length === 2 && (r = i[0], c = parseInt(i[1], 10));
+            return u = e._soundById(parseInt(o[0], 10)), u ? u._pannerAttr : e._pannerAttr;
+        else o.length === 2 && (r = o[0], c = parseInt(o[1], 10));
         for (var m = e._getSoundIds(c), f = 0; f < m.length; f++)
           if (u = e._soundById(m[f]), u) {
             var g = u._pannerAttr;
@@ -3537,50 +3629,50 @@ function Xn() {
               rolloffFactor: typeof r.rolloffFactor < "u" ? r.rolloffFactor : g.rolloffFactor,
               panningModel: typeof r.panningModel < "u" ? r.panningModel : g.panningModel
             };
-            var v = u._panner;
-            v || (u._pos || (u._pos = e._pos || [0, 0, -0.5]), n(u, "spatial"), v = u._panner), v.coneInnerAngle = g.coneInnerAngle, v.coneOuterAngle = g.coneOuterAngle, v.coneOuterGain = g.coneOuterGain, v.distanceModel = g.distanceModel, v.maxDistance = g.maxDistance, v.refDistance = g.refDistance, v.rolloffFactor = g.rolloffFactor, v.panningModel = g.panningModel;
+            var b = u._panner;
+            b || (u._pos || (u._pos = e._pos || [0, 0, -0.5]), n(u, "spatial"), b = u._panner), b.coneInnerAngle = g.coneInnerAngle, b.coneOuterAngle = g.coneOuterAngle, b.coneOuterGain = g.coneOuterGain, b.distanceModel = g.distanceModel, b.maxDistance = g.maxDistance, b.refDistance = g.refDistance, b.rolloffFactor = g.rolloffFactor, b.panningModel = g.panningModel;
           }
         return e;
       }, Sound.prototype.init = /* @__PURE__ */ function(e) {
         return function() {
-          var i = this, r = i._parent;
-          i._orientation = r._orientation, i._stereo = r._stereo, i._pos = r._pos, i._pannerAttr = r._pannerAttr, e.call(this), i._stereo ? r.stereo(i._stereo) : i._pos && r.pos(i._pos[0], i._pos[1], i._pos[2], i._id);
+          var o = this, r = o._parent;
+          o._orientation = r._orientation, o._stereo = r._stereo, o._pos = r._pos, o._pannerAttr = r._pannerAttr, e.call(this), o._stereo ? r.stereo(o._stereo) : o._pos && r.pos(o._pos[0], o._pos[1], o._pos[2], o._id);
         };
       }(Sound.prototype.init), Sound.prototype.reset = /* @__PURE__ */ function(e) {
         return function() {
-          var i = this, r = i._parent;
-          return i._orientation = r._orientation, i._stereo = r._stereo, i._pos = r._pos, i._pannerAttr = r._pannerAttr, i._stereo ? r.stereo(i._stereo) : i._pos ? r.pos(i._pos[0], i._pos[1], i._pos[2], i._id) : i._panner && (i._panner.disconnect(0), i._panner = void 0, r._refreshBuffer(i)), e.call(this);
+          var o = this, r = o._parent;
+          return o._orientation = r._orientation, o._stereo = r._stereo, o._pos = r._pos, o._pannerAttr = r._pannerAttr, o._stereo ? r.stereo(o._stereo) : o._pos ? r.pos(o._pos[0], o._pos[1], o._pos[2], o._id) : o._panner && (o._panner.disconnect(0), o._panner = void 0, r._refreshBuffer(o)), e.call(this);
         };
       }(Sound.prototype.reset);
-      var n = function(e, i) {
-        i = i || "spatial", i === "spatial" ? (e._panner = Howler.ctx.createPanner(), e._panner.coneInnerAngle = e._pannerAttr.coneInnerAngle, e._panner.coneOuterAngle = e._pannerAttr.coneOuterAngle, e._panner.coneOuterGain = e._pannerAttr.coneOuterGain, e._panner.distanceModel = e._pannerAttr.distanceModel, e._panner.maxDistance = e._pannerAttr.maxDistance, e._panner.refDistance = e._pannerAttr.refDistance, e._panner.rolloffFactor = e._pannerAttr.rolloffFactor, e._panner.panningModel = e._pannerAttr.panningModel, typeof e._panner.positionX < "u" ? (e._panner.positionX.setValueAtTime(e._pos[0], Howler.ctx.currentTime), e._panner.positionY.setValueAtTime(e._pos[1], Howler.ctx.currentTime), e._panner.positionZ.setValueAtTime(e._pos[2], Howler.ctx.currentTime)) : e._panner.setPosition(e._pos[0], e._pos[1], e._pos[2]), typeof e._panner.orientationX < "u" ? (e._panner.orientationX.setValueAtTime(e._orientation[0], Howler.ctx.currentTime), e._panner.orientationY.setValueAtTime(e._orientation[1], Howler.ctx.currentTime), e._panner.orientationZ.setValueAtTime(e._orientation[2], Howler.ctx.currentTime)) : e._panner.setOrientation(e._orientation[0], e._orientation[1], e._orientation[2])) : (e._panner = Howler.ctx.createStereoPanner(), e._panner.pan.setValueAtTime(e._stereo, Howler.ctx.currentTime)), e._panner.connect(e._node), e._paused || e._parent.pause(e._id, !0).play(e._id, !0);
+      var n = function(e, o) {
+        o = o || "spatial", o === "spatial" ? (e._panner = Howler.ctx.createPanner(), e._panner.coneInnerAngle = e._pannerAttr.coneInnerAngle, e._panner.coneOuterAngle = e._pannerAttr.coneOuterAngle, e._panner.coneOuterGain = e._pannerAttr.coneOuterGain, e._panner.distanceModel = e._pannerAttr.distanceModel, e._panner.maxDistance = e._pannerAttr.maxDistance, e._panner.refDistance = e._pannerAttr.refDistance, e._panner.rolloffFactor = e._pannerAttr.rolloffFactor, e._panner.panningModel = e._pannerAttr.panningModel, typeof e._panner.positionX < "u" ? (e._panner.positionX.setValueAtTime(e._pos[0], Howler.ctx.currentTime), e._panner.positionY.setValueAtTime(e._pos[1], Howler.ctx.currentTime), e._panner.positionZ.setValueAtTime(e._pos[2], Howler.ctx.currentTime)) : e._panner.setPosition(e._pos[0], e._pos[1], e._pos[2]), typeof e._panner.orientationX < "u" ? (e._panner.orientationX.setValueAtTime(e._orientation[0], Howler.ctx.currentTime), e._panner.orientationY.setValueAtTime(e._orientation[1], Howler.ctx.currentTime), e._panner.orientationZ.setValueAtTime(e._orientation[2], Howler.ctx.currentTime)) : e._panner.setOrientation(e._orientation[0], e._orientation[1], e._orientation[2])) : (e._panner = Howler.ctx.createStereoPanner(), e._panner.pan.setValueAtTime(e._stereo, Howler.ctx.currentTime)), e._panner.connect(e._node), e._paused || e._parent.pause(e._id, !0).play(e._id, !0);
       };
     })();
-  }(De)), De;
+  }(He)), He;
 }
-var qe = Xn();
-const pt = /\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
-function Qn(s) {
+var De = Jn();
+const ht = /\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+function Kn(s) {
   const n = [];
   for (const e of s.split(/\r?\n/)) {
-    const i = [...e.matchAll(pt)], r = e.replace(pt, "").trim();
-    if (!(!r || i.length === 0))
-      for (const c of i) {
+    const o = [...e.matchAll(ht)], r = e.replace(ht, "").trim();
+    if (!(!r || o.length === 0))
+      for (const c of o) {
         const u = Number(c[1]), m = Number(c[2]), f = c[3] ?? "0", g = Number(f) / 10 ** f.length;
         n.push({ time: u * 60 + m + g, text: r });
       }
   }
-  return n.sort((e, i) => e.time - i.time);
+  return n.sort((e, o) => e.time - o.time);
 }
 function Zn(s, n) {
   let e = -1;
-  for (let i = 0; i < s.length && !((s[i]?.time ?? Number.POSITIVE_INFINITY) > n); i += 1)
-    e = i;
+  for (let o = 0; o < s.length && !((s[o]?.time ?? Number.POSITIVE_INFINITY) > n); o += 1)
+    e = o;
   return e;
 }
-class Kn {
+class eo {
   constructor(n) {
-    this.config = n, this.state = Ln(n.initialVolume, n.order), qe.Howler.volume(this.state.volume), this.root.id = "ff-music-player", this.root.className = "ff-music-player", this.root.dataset.i18nAttr = "aria-label:music.title", this.root.innerHTML = `
+    this.config = n, this.state = Mn(n.initialVolume, n.order), De.Howler.volume(this.state.volume), this.root.id = "ff-music-player", this.root.className = "ff-music-player", this.root.dataset.i18nAttr = "aria-label:music.title", this.root.innerHTML = `
       <button class="ff-music-cover" type="button" data-action="expand" data-i18n-attr="aria-label:music.togglePlaylist">
         <img data-i18n-attr="alt:music.coverAlt" src="/blog/media/takina/avatar.png">
       </button>
@@ -3596,7 +3688,7 @@ class Kn {
           <input class="ff-music-volume" type="range" min="0" max="100" data-i18n-attr="aria-label:music.volume">
         </div>
       </div>
-      <div class="ff-music-list" data-i18n-attr="aria-label:music.playlist"></div>`, this.renderLocale(), this.unsubscribeLocale = le(() => this.renderLocale()), document.body.append(this.root), this.alignToSidebar(), window.addEventListener("resize", this.onResize), this.bind(), this.loadPlaylist();
+      <div class="ff-music-list" data-i18n-attr="aria-label:music.playlist"></div>`, this.renderLocale(), this.unsubscribeLocale = re(() => this.renderLocale()), document.body.append(this.root), this.alignToSidebar(), window.addEventListener("resize", this.onResize), this.bind(), this.loadPlaylist();
   }
   root = document.createElement("section");
   tracks = [];
@@ -3645,8 +3737,8 @@ class Kn {
           signal: AbortSignal.timeout(6e3)
         });
         if (e.ok) {
-          const i = await e.json(), r = new Set(this.tracks.map((c) => `${c.source}:${c.id}`));
-          for (const c of i.tracks ?? []) {
+          const o = await e.json(), r = new Set(this.tracks.map((c) => `${c.source}:${c.id}`));
+          for (const c of o.tracks ?? []) {
             const u = `${c.source}:${c.id}`;
             r.has(u) || this.tracks.push(c);
           }
@@ -3659,15 +3751,15 @@ class Kn {
   }
   bind() {
     this.root.addEventListener("click", (e) => {
-      const i = e.target.closest("[data-action]");
-      if (!i) return;
-      const r = i.dataset.action;
-      r === "toggle" && this.toggle(), r === "previous" && this.previous(), r === "next" && this.next(!1), r === "order" && this.cycleOrder(), r === "expand" && this.setExpanded(!this.expanded), r === "select" && this.select(Number(i.dataset.index));
+      const o = e.target.closest("[data-action]");
+      if (!o) return;
+      const r = o.dataset.action;
+      r === "toggle" && this.toggle(), r === "previous" && this.previous(), r === "next" && this.next(!1), r === "order" && this.cycleOrder(), r === "expand" && this.setExpanded(!this.expanded), r === "select" && this.select(Number(o.dataset.index));
     }), this.root.querySelector(".ff-music-volume")?.addEventListener("input", (e) => {
-      this.state.volume = Number(e.target.value) / 100, qe.Howler.volume(this.state.volume), this.persist();
+      this.state.volume = Number(e.target.value) / 100, De.Howler.volume(this.state.volume), this.persist();
     }), this.root.querySelector(".ff-music-progress")?.addEventListener("change", (e) => {
-      const i = this.sound?.duration() ?? 0;
-      i > 0 && this.sound?.seek(Number(e.target.value) / 1e3 * i);
+      const o = this.sound?.duration() ?? 0;
+      o > 0 && this.sound?.seek(Number(e.target.value) / 1e3 * o);
     });
     const n = this.root.querySelector(".ff-music-volume");
     n && (n.value = String(Math.round(this.state.volume * 100))), this.installMediaSession();
@@ -3685,9 +3777,9 @@ class Kn {
     const e = this.tracks[this.currentIndex];
     if (!e) return;
     this.sound?.unload();
-    const i = e.source === "local" ? e.url : `${this.config.apiBase}/tracks/${encodeURIComponent(e.neteaseId)}/stream`;
-    this.sound = new qe.Howl({
-      src: [i],
+    const o = e.source === "local" ? e.url : `${this.config.apiBase}/tracks/${encodeURIComponent(e.neteaseId)}/stream`;
+    this.sound = new De.Howl({
+      src: [o],
       html5: !0,
       volume: this.state.volume,
       onplay: () => this.onPlay(),
@@ -3705,8 +3797,8 @@ class Kn {
       return;
     }
     try {
-      const i = await fetch(e, { signal: AbortSignal.timeout(5e3) }), r = i.headers.get("content-type")?.includes("json") ? (await i.json()).lyric ?? "" : await i.text();
-      this.lyrics = Qn(r);
+      const o = await fetch(e, { signal: AbortSignal.timeout(5e3) }), r = o.headers.get("content-type")?.includes("json") ? (await o.json()).lyric ?? "" : await o.text();
+      this.lyrics = Kn(r);
     } catch {
       this.lyrics = [];
     }
@@ -3718,8 +3810,8 @@ class Kn {
     this.root.classList.remove("is-playing"), this.renderToggle(!1), "mediaSession" in navigator && (navigator.mediaSession.playbackState = "paused"), this.persist(), this.emit();
   }
   tick = () => {
-    const n = Number(this.sound?.seek() ?? 0), e = this.sound?.duration() ?? 0, i = this.root.querySelector(".ff-music-progress");
-    i && e > 0 && (i.value = String(Math.round(n / e * 1e3))), this.renderLyric(n), this.sound?.playing() && (this.frame = requestAnimationFrame(this.tick));
+    const n = Number(this.sound?.seek() ?? 0), e = this.sound?.duration() ?? 0, o = this.root.querySelector(".ff-music-progress");
+    o && e > 0 && (o.value = String(Math.round(n / e * 1e3))), this.renderLyric(n), this.sound?.playing() && (this.frame = requestAnimationFrame(this.tick));
   };
   previous() {
     this.currentIndex = (this.currentIndex - 1 + this.tracks.length) % this.tracks.length, this.loadCurrent(!0);
@@ -3727,7 +3819,7 @@ class Kn {
   next(n) {
     if (!this.tracks.length) return;
     if (n && this.state.order === "single") return void this.loadCurrent(!0);
-    const e = Jn(this.currentIndex, this.tracks.length, this.state.order, n);
+    const e = to(this.currentIndex, this.tracks.length, this.state.order, n);
     if (e === -1) return this.onPause();
     this.currentIndex = e, this.loadCurrent(!0);
   }
@@ -3745,14 +3837,14 @@ class Kn {
   renderTrack() {
     const n = this.tracks[this.currentIndex];
     if (!n) return;
-    const e = this.root.querySelector(".ff-music-meta strong"), i = this.root.querySelector(".ff-music-meta span"), r = this.root.querySelector(".ff-music-cover img");
-    e && (delete e.dataset.i18n, e.textContent = n.title), i && (delete i.dataset.i18n, i.textContent = n.artists.join(" / ")), r && (r.src = n.cover ?? "/blog/media/takina/avatar.png"), this.state.trackId = n.id, this.persist(), this.emit();
+    const e = this.root.querySelector(".ff-music-meta strong"), o = this.root.querySelector(".ff-music-meta span"), r = this.root.querySelector(".ff-music-cover img");
+    e && (delete e.dataset.i18n, e.textContent = n.title), o && (delete o.dataset.i18n, o.textContent = n.artists.join(" / ")), r && (r.src = n.cover ?? "/blog/media/takina/avatar.png"), this.state.trackId = n.id, this.persist(), this.emit();
   }
   renderList() {
     const n = this.root.querySelector(".ff-music-list");
-    n && (n.replaceChildren(), this.tracks.forEach((e, i) => {
+    n && (n.replaceChildren(), this.tracks.forEach((e, o) => {
       const r = document.createElement("button");
-      r.type = "button", r.dataset.action = "select", r.dataset.index = String(i), r.textContent = `${e.title} · ${e.artists.join(" / ")}`, n.append(r);
+      r.type = "button", r.dataset.action = "select", r.dataset.index = String(o), r.textContent = `${e.title} · ${e.artists.join(" / ")}`, n.append(r);
     }));
   }
   setExpanded(n) {
@@ -3763,23 +3855,23 @@ class Kn {
   }
   renderToggle(n = this.sound?.playing() ?? !1) {
     const e = this.root.querySelector("[data-action=toggle]");
-    e && (e.textContent = n ? "⏸" : "▶", e.setAttribute("aria-label", D(n ? "media.pause" : "media.play")));
+    e && (e.textContent = n ? "⏸" : "▶", e.setAttribute("aria-label", I(n ? "media.pause" : "media.play")));
   }
   renderOrder() {
-    const n = this.root.querySelector("[data-action=order]"), e = D(`music.order.${this.state.order}`);
-    n && (n.title = D("music.order.current", { mode: e }));
+    const n = this.root.querySelector("[data-action=order]"), e = I(`music.order.${this.state.order}`);
+    n && (n.title = I("music.order.current", { mode: e }));
   }
   renderLyric(n) {
     const e = this.root.querySelector(".ff-music-lyric");
     if (!e) return;
     delete e.dataset.i18n;
-    const i = this.lyrics[Zn(this.lyrics, n)]?.text;
-    e.textContent = i ?? (this.lyrics.length ? "♪" : D("music.instrumental"));
+    const o = this.lyrics[Zn(this.lyrics, n)]?.text;
+    e.textContent = o ?? (this.lyrics.length ? "♪" : I("music.instrumental"));
   }
   snapshot() {
     const n = this.tracks[this.currentIndex];
     return {
-      title: n?.title ?? D("music.title"),
+      title: n?.title ?? I("music.title"),
       artists: n?.artists.join(" / ") ?? "",
       playing: this.sound?.playing() ?? !1,
       open: this.open
@@ -3790,7 +3882,7 @@ class Kn {
     this.listeners.forEach((e) => e(n));
   }
   persist() {
-    Mn({ ...this.state, seek: Number(this.sound?.seek() ?? 0) });
+    En({ ...this.state, seek: Number(this.sound?.seek() ?? 0) });
   }
   installMediaSession() {
     "mediaSession" in navigator && (navigator.mediaSession.setActionHandler("play", () => this.toggle()), navigator.mediaSession.setActionHandler("pause", () => this.toggle()), navigator.mediaSession.setActionHandler("previoustrack", () => this.previous()), navigator.mediaSession.setActionHandler("nexttrack", () => this.next(!1)));
@@ -3804,18 +3896,97 @@ class Kn {
     }));
   }
 }
-function Jn(s, n, e, i, r = Math.random) {
-  return n <= 0 ? -1 : e === "single" && i ? s : e === "random" ? Math.floor(r() * n) : s + 1 < n ? s + 1 : e === "list" && i ? -1 : 0;
+function to(s, n, e, o, r = Math.random) {
+  return n <= 0 ? -1 : e === "single" && o ? s : e === "random" ? Math.floor(r() * n) : s + 1 < n ? s + 1 : e === "list" && o ? -1 : 0;
 }
-class eo {
+const no = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4.5a15.5 15.5 0 0 1 15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>', oo = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', io = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', ro = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2V5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+class so {
+  constructor(n, e) {
+    this.homePath = n, this.handlers = e, this.root.className = "ff-nav-actions";
+    const o = `${this.homePath.replace(/\/+$/, "")}/feed.xml`;
+    this.root.innerHTML = `
+      <button type="button" class="ff-nav-btn ff-nav-lang" data-nav-action="lang"></button>
+      <a class="ff-nav-btn ff-nav-rss" data-nav-action="rss" href="${o}" target="_blank" rel="noopener noreferrer">${no}</a>
+      <button type="button" class="ff-nav-btn ff-nav-minimal" data-nav-action="minimal" aria-pressed="false">${ro}</button>
+      <button type="button" class="ff-nav-btn ff-nav-theme" data-nav-action="theme" aria-pressed="false"></button>`, this.root.addEventListener("click", this.onClick), this.themeObserver = new MutationObserver(() => this.syncTheme()), this.themeObserver.observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] }), this.unsubscribeLocale = re(() => this.render()), this.mount(), this.render();
+  }
+  root = document.createElement("div");
+  themeObserver;
+  unsubscribeLocale;
+  minimal = !1;
+  refresh() {
+    this.mount(), this.render();
+  }
+  syncMinimal(n) {
+    this.minimal = n;
+    const e = this.root.querySelector('[data-nav-action="minimal"]');
+    if (!e) return;
+    e.setAttribute("aria-pressed", String(n)), e.classList.toggle("is-active", n);
+    const o = I(n ? "nav.minimalOff" : "nav.minimalOn");
+    e.setAttribute("aria-label", o), e.title = o;
+  }
+  destroy() {
+    this.root.removeEventListener("click", this.onClick), this.themeObserver.disconnect(), this.unsubscribeLocale(), this.root.remove();
+  }
+  mount() {
+    const n = document.querySelector("#nav #nav-right");
+    if (!n || n.contains(this.root)) return;
+    const e = n.querySelector("#randomPost_button") ?? n.firstElementChild;
+    e ? n.insertBefore(this.root, e) : n.prepend(this.root);
+  }
+  render() {
+    const n = this.root.querySelector('[data-nav-action="lang"]');
+    if (n) {
+      n.textContent = I("nav.langToggle");
+      const o = I("nav.switchLang");
+      n.setAttribute("aria-label", o), n.title = o;
+    }
+    const e = this.root.querySelector('[data-nav-action="rss"]');
+    if (e) {
+      const o = I("nav.rss");
+      e.setAttribute("aria-label", o), e.title = o;
+    }
+    this.syncMinimal(this.minimal), this.syncTheme();
+  }
+  syncTheme() {
+    const n = document.documentElement.getAttribute("data-theme") === "dark", e = this.root.querySelector('[data-nav-action="theme"]');
+    if (!e) return;
+    e.innerHTML = n ? oo : io, e.setAttribute("aria-pressed", String(n));
+    const o = I(n ? "dock.theme.toLight" : "dock.theme.toDark");
+    e.setAttribute("aria-label", o), e.title = o;
+  }
+  onClick = (n) => {
+    const e = n.target?.closest("button[data-nav-action]");
+    if (!e) return;
+    const o = e.dataset.navAction;
+    if (o === "lang") {
+      const r = oe().toLowerCase().startsWith("zh") ? "en" : "zh-CN";
+      Ie(r);
+      return;
+    }
+    if (o === "minimal") {
+      this.handlers.toggleMinimal();
+      return;
+    }
+    if (o === "theme") {
+      const r = window.Solitude;
+      if (r?.switchDarkMode) r.switchDarkMode();
+      else {
+        const c = document.documentElement;
+        c.setAttribute("data-theme", c.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      }
+    }
+  };
+}
+class ao {
   unsubscribeLocale;
   constructor() {
-    document.addEventListener("click", this.onClick), this.unsubscribeLocale = le((n) => {
+    document.addEventListener("click", this.onClick), this.unsubscribeLocale = re((n) => {
       this.sync(this.normalizeLang(n));
     }), this.refresh();
   }
   refresh() {
-    const e = this.langFromHash() ?? this.normalizeLang(be());
+    const e = this.langFromHash() ?? this.normalizeLang(oe());
     this.sync(e);
   }
   destroy() {
@@ -3824,11 +3995,11 @@ class eo {
   onClick = (n) => {
     const e = n.target?.closest("[data-switch-lang]");
     if (!e) return;
-    const i = e.dataset.switchLang;
-    if (!i) return;
+    const o = e.dataset.switchLang;
+    if (!o) return;
     n.preventDefault();
-    const r = this.normalizeLang(i);
-    this.sync(r), history.replaceState && history.replaceState(null, "", `#${r}`), Ye(r);
+    const r = this.normalizeLang(o);
+    this.sync(r), history.replaceState && history.replaceState(null, "", `#${r}`), Ie(r);
   };
   langFromHash() {
     const n = window.location.hash.replace(/^#/, "").trim();
@@ -3850,15 +4021,32 @@ class eo {
     document.querySelectorAll("[data-switch-lang]").forEach((c) => {
       const u = this.normalizeLang(c.dataset.switchLang ?? "") === r;
       c.classList.toggle("is-active", u), c.setAttribute("aria-current", u ? "true" : "false");
-    });
+    }), this.syncToc();
+  }
+  /** Hide TOC items pointing to headings inside hidden bilingual sections. */
+  syncToc() {
+    const n = document.querySelector("#card-toc, #toc-content");
+    if (n)
+      for (const e of n.querySelectorAll("li.toc-item")) {
+        const r = e.querySelector(":scope > a.toc-link[href^='#']")?.getAttribute("href");
+        if (!r || r.length < 2) continue;
+        let c = r.slice(1);
+        try {
+          c = decodeURIComponent(c);
+        } catch {
+        }
+        const m = document.getElementById(c)?.closest("[data-post-lang]");
+        e.hidden = !!m?.hidden;
+      }
   }
 }
-class to {
+class co {
   constructor(n, e) {
     this.settings = n, this.onChange = e, this.root.className = "ff-settings", this.root.innerHTML = `
       <button class="ff-settings-trigger" type="button" data-i18n-attr="aria-label:settings.trigger" aria-expanded="false">✦</button>
       <div class="ff-settings-panel" hidden>
         <strong data-i18n="settings.title"></strong>
+        <label><span data-i18n="settings.minimal"></span><input type="checkbox" data-setting="minimal"></label>
         <label><span data-i18n="settings.video"></span><input type="checkbox" data-setting="video"></label>
         <label><span data-i18n="settings.carousel"></span><input type="checkbox" data-setting="carousel"></label>
         <label><span data-i18n="settings.effects"></span><input type="checkbox" data-setting="effects"></label>
@@ -3870,7 +4058,7 @@ class to {
           <button type="button" data-mode="video" data-i18n="settings.mode.video"></button>
         </div>
       </div>`, ie(this.root), this.renderLocales(), document.body.append(this.root), this.sync(), this.bind(), this.disposers.push(
-      le(() => {
+      re(() => {
         ie(this.root), this.renderLocales();
       }),
       Hn(() => this.renderLocales())
@@ -3895,13 +4083,13 @@ class to {
     }), this.root.querySelectorAll("[data-setting]").forEach((r) => {
       r.addEventListener("input", () => {
         const c = r.dataset.setting;
-        c === "overlayOpacity" ? this.settings.overlayOpacity = Number(r.value) / 100 : c === "video" ? this.settings.video = r.checked : c === "carousel" ? this.settings.carousel = r.checked : c === "effects" ? this.settings.effects = r.checked : c === "live2d" && (this.settings.live2d = r.checked), this.commit();
+        c === "overlayOpacity" ? this.settings.overlayOpacity = Number(r.value) / 100 : c === "minimal" ? this.settings.minimal = r.checked : c === "video" ? this.settings.video = r.checked : c === "carousel" ? this.settings.carousel = r.checked : c === "effects" ? this.settings.effects = r.checked : c === "live2d" && (this.settings.live2d = r.checked), this.commit();
       });
     });
-    const i = this.root.querySelector("[data-locale]");
-    i?.addEventListener("change", () => {
-      Ye(i.value).then((r) => {
-        r || (i.value = be());
+    const o = this.root.querySelector("[data-locale]");
+    o?.addEventListener("change", () => {
+      Ie(o.value).then((r) => {
+        r || (o.value = oe());
       });
     }), this.root.querySelectorAll("[data-mode]").forEach((r) => {
       r.addEventListener("click", () => {
@@ -3913,42 +4101,45 @@ class to {
   renderLocales() {
     const n = this.root.querySelector(".ff-settings-locale"), e = n?.querySelector("select");
     if (!n || !e) return;
-    const i = Et();
-    n.hidden = i.length < 2, e.replaceChildren(...i.map(({ code: r, label: c }) => {
+    const o = It();
+    n.hidden = o.length < 2, e.replaceChildren(...o.map(({ code: r, label: c }) => {
       const u = document.createElement("option");
       return u.value = r, u.lang = r, u.textContent = c === r ? r : `${c} (${r})`, u;
-    })), e.value = be();
+    })), e.value = oe();
   }
   commit() {
-    xn(this.settings), this.sync(), this.onChange({ ...this.settings });
+    Ln(this.settings), this.sync(), this.onChange({ ...this.settings });
   }
   sync() {
-    for (const e of ["video", "carousel", "effects", "live2d"]) {
-      const i = this.root.querySelector(`[data-setting=${e}]`);
-      i && (i.checked = this.settings[e]);
+    const n = this.root.querySelector('[data-setting="minimal"]');
+    n && (n.checked = !!this.settings.minimal);
+    for (const o of ["video", "carousel", "effects", "live2d"]) {
+      const r = this.root.querySelector(`[data-setting=${o}]`);
+      r && (r.checked = this.settings[o]);
     }
-    const n = this.root.querySelector("[data-setting=overlayOpacity]");
-    n && (n.value = String(Math.round(this.settings.overlayOpacity * 100))), this.root.querySelectorAll("[data-mode]").forEach((e) => {
-      e.classList.toggle("is-active", e.dataset.mode === this.settings.backgroundMode);
+    const e = this.root.querySelector("[data-setting=overlayOpacity]");
+    e && (e.value = String(Math.round(this.settings.overlayOpacity * 100))), this.root.querySelectorAll("[data-mode]").forEach((o) => {
+      o.classList.toggle("is-active", o.dataset.mode === this.settings.backgroundMode);
     });
   }
 }
-const no = ["title", "heotip", "alt"], oo = [
+const lo = ["title", "heotip", "alt"], uo = [
   "nav.home",
   "nav.articles",
   "nav.archives",
   "nav.categories",
   "nav.tags",
+  "nav.projects",
   "nav.community",
   "nav.links",
   "nav.profile",
   "nav.music",
   "nav.about"
-], io = ["time.justNow", "time.minutesAgo", "time.hoursAgo", "time.daysAgo", "time.monthsAgo"], ro = [
+], fo = ["time.justNow", "time.minutesAgo", "time.hoursAgo", "time.daysAgo", "time.monthsAgo"], po = [
   {
     selector: "#nav .menus_items a.site-page, #sidebar-menus .menus_items a.site-page",
     label: ":scope > span",
-    keys: oo
+    keys: uo
   },
   {
     selector: "#site-name, #page-name-text, #randomPost_button > a, #search-button > a, #nav-totop",
@@ -3989,39 +4180,39 @@ const no = ["title", "heotip", "alt"], oo = [
   { selector: "#aside-content .card-recent-post .item-headline > span", keys: ["aside.recentPosts"] },
   { selector: "#aside-content .webinfo-item .item-name", keys: ["aside.postsCount", "aside.runtime", "aside.lastUpdate"] },
   { selector: "#aside-content #runtimeshow", keys: ["aside.daysUnit"] },
-  { selector: "#aside-content .webinfo-item time, #recent-posts .post-meta-date time", keys: io },
+  { selector: "#aside-content .webinfo-item time, #recent-posts .post-meta-date time", keys: fo },
   { selector: "#recent-posts .recent-post-info-top-tips > span.original", keys: ["post.new"] },
   { selector: "#recent-posts .recent-post-info-top-tips > .unvisited-post", keys: ["post.unread"] },
   { selector: "#st-footer .footer-title", keys: ["footer.navigation", "footer.resources"] },
-  { selector: "#st-footer .footer-item", keys: ["footer.archives", "footer.tags", "footer.about", "footer.credits"] },
+  { selector: "#st-footer .footer-item", keys: ["footer.archives", "footer.projects", "footer.tags", "footer.about", "footer.credits"] },
   { selector: "#footer_mini_logo, #footer_mini_logo img", attributesOnly: !0, keys: ["nav.backToTop"] },
   { selector: "#footer-bar .copyright", keys: ["footer.copyright"] },
   { selector: "#footer-bar .beian-group > .footer-bar-link", keys: ["footer.framework", "footer.theme"] }
-], Ae = /* @__PURE__ */ new WeakMap(), ht = /* @__PURE__ */ new Map();
-function xe(s) {
+], xe = /* @__PURE__ */ new WeakMap(), mt = /* @__PURE__ */ new Map();
+function Le(s) {
   return s.replace(/\s+/g, " ").trim();
 }
-function so(s) {
-  let n = ht.get(s);
+function ho(s) {
+  let n = mt.get(s);
   if (!n) {
-    const e = [], i = xe(de[s]).split(/(\{\w+\})/).map((r) => {
+    const e = [], o = Le(pe[s]).split(/(\{\w+\})/).map((r) => {
       const c = /^\{(\w+)\}$/.exec(r)?.[1];
       return c ? (e.push(c), "(.+?)") : r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }).join("");
-    n = { regex: new RegExp(`^${i}$`), names: e }, ht.set(s, n);
+    n = { regex: new RegExp(`^${o}$`), names: e }, mt.set(s, n);
   }
   return n;
 }
-function ao(s, n) {
-  const e = xe(s);
+function mo(s, n) {
+  const e = Le(s);
   if (e)
-    for (const i of n) {
-      const { regex: r, names: c } = so(i), u = r.exec(e);
+    for (const o of n) {
+      const { regex: r, names: c } = ho(o), u = r.exec(e);
       if (u)
-        return c.length ? { key: i, params: Object.fromEntries(c.map((m, f) => [m, u[f + 1]])) } : { key: i };
+        return c.length ? { key: o, params: Object.fromEntries(c.map((m, f) => [m, u[f + 1]])) } : { key: o };
     }
 }
-function co(s, n) {
+function go(s, n) {
   if (!n.attributesOnly) {
     if (n.label) {
       const e = s.querySelector(n.label);
@@ -4030,35 +4221,38 @@ function co(s, n) {
     return s.children.length ? [...s.childNodes].find((e) => e.nodeType === Node.TEXT_NODE && !!e.textContent?.trim()) : s;
   }
 }
-function lo(s, n, e) {
+function vo(s, n, e) {
   return n !== "text" ? s.getAttribute(n) : e?.textContent ?? null;
 }
-function uo(s, n, e, i) {
-  n !== "text" ? s.setAttribute(n, e) : i && (i.textContent = e);
+function bo(s, n, e, o) {
+  n !== "text" ? s.setAttribute(n, e) : o && (o.textContent = e);
 }
-function fo(s) {
+function _o(s) {
   return `data-theme-i18n-${s}`;
 }
-function mt(s, n, e, i) {
-  const r = lo(s, n, i);
+function yo(s, n, e) {
+  return oe() !== "en" || String(e?.count ?? "") !== "1" ? n : s === "time.minutesAgo" ? n.replace(/\bminutes\b/, "minute") : s === "time.hoursAgo" ? n.replace(/\bhours\b/, "hour") : s === "time.daysAgo" || s === "aside.daysUnit" ? n.replace(/\bdays\b/, "day") : s === "time.monthsAgo" ? n.replace(/\bmonths\b/, "month") : n;
+}
+function gt(s, n, e, o) {
+  const r = vo(s, n, o);
   if (r === null) return;
-  const c = xe(r), u = Ae.get(s)?.get(n), m = fo(n);
-  let f = s.getAttribute(m), g = po(s.getAttribute(`${m}-params`));
+  const c = Le(r), u = xe.get(s)?.get(n), m = _o(n);
+  let f = s.getAttribute(m), g = wo(s.getAttribute(`${m}-params`));
   if (!f || u !== c) {
-    const o = ao(c, e);
-    if (o)
-      f = o.key, g = o.params, s.setAttribute(m, f), g ? s.setAttribute(`${m}-params`, JSON.stringify(g)) : s.removeAttribute(`${m}-params`);
-    else if (u !== void 0 || !f || !(f in de)) {
-      s.removeAttribute(m), s.removeAttribute(`${m}-params`), Ae.get(s)?.delete(n);
+    const i = mo(c, e);
+    if (i)
+      f = i.key, g = i.params, s.setAttribute(m, f), g ? s.setAttribute(`${m}-params`, JSON.stringify(g)) : s.removeAttribute(`${m}-params`);
+    else if (u !== void 0 || !f || !(f in pe)) {
+      s.removeAttribute(m), s.removeAttribute(`${m}-params`), xe.get(s)?.delete(n);
       return;
     }
   }
-  const v = D(f, g);
-  r !== v && uo(s, n, v, i);
-  let t = Ae.get(s);
-  t || Ae.set(s, t = /* @__PURE__ */ new Map()), t.set(n, xe(v));
+  const b = yo(f, I(f, g), g);
+  r !== b && bo(s, n, b, o);
+  let t = xe.get(s);
+  t || xe.set(s, t = /* @__PURE__ */ new Map()), t.set(n, Le(b));
 }
-function po(s) {
+function wo(s) {
   if (s)
     try {
       return JSON.parse(s);
@@ -4066,21 +4260,23 @@ function po(s) {
       return;
     }
 }
-function gt(s = document) {
-  for (const n of ro)
+function vt(s = document) {
+  for (const n of po)
     for (const e of s.querySelectorAll(n.selector)) {
-      const i = co(e, n);
-      i && mt(e, "text", n.keys, i);
-      for (const r of no) mt(e, r, n.keys);
+      const o = go(e, n);
+      o && gt(e, "text", n.keys, o);
+      for (const r of lo) gt(e, r, n.keys);
     }
 }
-const ho = "#sayhi, #runtimeshow, .webinfo-item time, .post-meta-date time";
-class mo {
+const ko = "#sayhi, #runtimeshow, .webinfo-item time, .post-meta-date time";
+class So {
   observer = new MutationObserver(() => this.schedule());
   scheduled = !1;
   refresh() {
-    gt(), document.querySelectorAll(".ff-pages-comments").forEach(ie), this.observer.disconnect();
-    for (const n of document.querySelectorAll(ho))
+    vt(), document.querySelectorAll(".ff-pages-comments, .ff-post-reading-meta, .ff-archive-heading").forEach(ie), document.querySelectorAll("#card-toc .item-headline > span").forEach((n) => {
+      n.textContent = I("post.toc");
+    }), this.observer.disconnect();
+    for (const n of document.querySelectorAll(ko))
       this.observer.observe(n, { childList: !0, characterData: !0, subtree: !0 });
   }
   destroy() {
@@ -4088,26 +4284,26 @@ class mo {
   }
   schedule() {
     this.scheduled || (this.scheduled = !0, queueMicrotask(() => {
-      this.scheduled = !1, gt();
+      this.scheduled = !1, vt();
     }));
   }
 }
-function go(s) {
+function Ao(s) {
   if (!s || typeof s != "object") return;
   const n = s, e = (c) => {
     if (typeof c != "number" && !(typeof c == "string" && /^\d+$/.test(c))) return;
     const u = Number(c);
     return Number.isSafeInteger(u) && u >= 0 ? u : void 0;
-  }, i = e(n.busuanzi_today_pv), r = e(n.busuanzi_site_pv);
-  if (!(i === void 0 || r === void 0 || r < i))
-    return { today: i, total: r };
+  }, o = e(n.busuanzi_today_pv), r = e(n.busuanzi_site_pv);
+  if (!(o === void 0 || r === void 0 || r < o))
+    return { today: o, total: r };
 }
-class _o {
+class To {
   page;
   counts;
   status = "loading";
   request;
-  unsubscribe = le(() => this.render());
+  unsubscribe = re(() => this.render());
   refresh() {
     if (!document.querySelector("[data-visit-stats]")) return;
     const n = location.origin + location.pathname;
@@ -4122,9 +4318,9 @@ class _o {
       return;
     }
     this.status = "loading", this.render();
-    const i = new AbortController();
-    this.request = i;
-    const r = window.setTimeout(() => i.abort(), 6e3);
+    const o = new AbortController();
+    this.request = o;
+    const r = window.setTimeout(() => o.abort(), 6e3);
     let c = "";
     try {
       document.referrer && (c = new URL(document.referrer).origin);
@@ -4136,25 +4332,25 @@ class _o {
       credentials: "omit",
       referrerPolicy: "no-referrer",
       cache: "no-store",
-      signal: i.signal
+      signal: o.signal
     }).then(async (u) => {
       if (!u.ok) throw new Error("Visit counts unavailable");
-      const m = go(await u.json());
+      const m = Ao(await u.json());
       if (!m) throw new Error("Invalid visit counts");
-      this.request === i && (this.counts = m, this.status = "ready");
+      this.request === o && (this.counts = m, this.status = "ready");
     }).catch(() => {
-      this.request === i && (this.counts = void 0, this.status = "unavailable");
+      this.request === o && (this.counts = void 0, this.status = "unavailable");
     }).finally(() => {
-      window.clearTimeout(r), this.request === i && this.render();
+      window.clearTimeout(r), this.request === o && this.render();
     });
   }
   render() {
     const n = document.querySelector("[data-visit-stats]");
     if (n) {
-      ie(n), n.dataset.status = this.status, n.title = D(`visits.${this.status}`), n.setAttribute("aria-busy", String(this.status === "loading"));
+      ie(n), n.dataset.status = this.status, n.title = I(`visits.${this.status}`), n.setAttribute("aria-busy", String(this.status === "loading"));
       for (const e of ["today", "total"]) {
-        const i = n.querySelector(`[data-visit-${e}]`);
-        i && (i.textContent = this.counts ? new Intl.NumberFormat(be()).format(this.counts[e]) : "—");
+        const o = n.querySelector(`[data-visit-${e}]`);
+        o && (o.textContent = this.counts ? new Intl.NumberFormat(oe()).format(this.counts[e]) : "—");
       }
     }
   }
@@ -4162,7 +4358,7 @@ class _o {
     this.unsubscribe(), this.request?.abort(), this.request = void 0;
   }
 }
-class vo {
+class xo {
   constructor(n) {
     this.config = n, this.ensureHomeHero(), this.isMobile = matchMedia(`(max-width: ${n.mobile.breakpoint - 1}px)`).matches;
     const e = {
@@ -4172,17 +4368,20 @@ class vo {
       video: n.background.video.enabled,
       overlayOpacity: n.background.overlayOpacity,
       effects: n.effects.enabled,
-      live2d: n.live2d.defaultEnabled
+      live2d: n.live2d.defaultEnabled,
+      minimal: !1
     };
-    this.settings = Tn(e), this.background = new kn(
+    this.settings = xn(e), this.applyMinimalState(), this.background = new Sn(
       n,
-      this.settings,
+      this.effectiveBackgroundSettings(),
       () => this.settingsPanel?.setVideoFallback()
-    ), n.music.enabled && (this.music = new Kn(n.music)), this.settingsPanel = new to({ ...this.settings }, (i) => this.applySettings(i)), this.dock = new Wn({
+    ), n.music.enabled && (this.music = new eo(n.music)), this.settingsPanel = new co({ ...this.settings }, (o) => this.applySettings(o)), this.dock = new zn({
       toggleBackground: () => this.toggleBackground(),
       toggleCompanion: () => this.toggleCompanion()
-    }, this.music), this.dock.onMove(() => this.live2d?.followPerch()), this.bento = new Gn(n.site.homePath, this.music), this.bento.refresh(), this.syncDock(), this.applyEffects(), this.applyLive2D(), this.bindLifecycle(), this.themeI18n.refresh(), this.visitStats.refresh(), this.disposers.push(le(() => {
-      Un(), this.themeI18n.refresh();
+    }, this.music), this.dock.onMove(() => this.live2d?.followPerch()), this.navActions = new so(n.site.homePath, {
+      toggleMinimal: () => this.toggleMinimal()
+    }), this.navActions.syncMinimal(!!this.settings.minimal), this.bento = new jn(n.site.homePath, this.music, n.projects), this.themeI18n.refresh(), this.bento.refresh(), this.giscus = new Qn(n.giscus), this.syncDock(), this.applyEffects(), this.applyLive2D(), this.bindLifecycle(), this.postBilingual.refresh(), this.visitStats.refresh(), this.disposers.push(re(() => {
+      Yn(), this.themeI18n.refresh(), this.bento.refreshPosts();
     }));
   }
   background;
@@ -4192,24 +4391,26 @@ class vo {
   effects;
   settingsPanel;
   dock;
+  navActions;
   bento;
-  themeI18n = new mo();
-  postBilingual = new eo();
-  visitStats = new _o();
+  giscus;
+  themeI18n = new So();
+  postBilingual = new ao();
+  visitStats = new To();
   settings;
   disposers = [];
   reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   isMobile;
   refreshPage() {
-    this.ensureHomeHero(), this.bento.refresh(), this.effects?.refreshPage(), this.dock.refresh(), this.themeI18n.refresh(), this.postBilingual.refresh(), this.visitStats.refresh(), requestAnimationFrame(() => this.music?.alignToSidebar());
+    this.ensureHomeHero(), this.themeI18n.refresh(), this.bento.refresh(), this.bento.refreshPosts(), this.navActions.refresh(), this.effects?.refreshPage(), this.dock.refresh(), this.postBilingual.refresh(), this.giscus.refresh(), this.visitStats.refresh(), requestAnimationFrame(() => this.music?.alignToSidebar());
   }
   ensureHomeHero() {
     const n = document.querySelector("#home_top");
     if (!n || n.querySelector(".ff-hero-copy")) return;
     const e = document.createElement("div");
     e.className = "ff-hero-copy";
-    const i = document.createElement("strong");
-    i.textContent = this.config.site.title;
+    const o = document.createElement("h1");
+    o.className = "ff-hero-title", o.textContent = this.config.site.title;
     const r = document.createElement("span");
     r.className = "ff-quote-zh", r.lang = "zh-CN";
     const c = document.createElement("span");
@@ -4218,51 +4419,60 @@ class vo {
     if (!u) return;
     r.textContent = u.text, c.textContent = u.ja ?? "";
     const m = document.createElement("a");
-    m.className = "ff-quote-source", m.target = "_blank", m.rel = "noopener noreferrer", e.append(i, c, r, m), $e(e, u), n.prepend(e);
+    m.className = "ff-quote-source", m.target = "_blank", m.rel = "noopener noreferrer", e.append(o, c, r, m), Ge(e, u), n.prepend(e);
   }
   destroy() {
-    this.disposers.forEach((n) => n()), this.bento.destroy(), this.dock.destroy(), this.background.destroy(), this.music?.destroy(), this.live2dGeneration++, this.live2d?.stop(), this.effects?.stop(), this.settingsPanel.destroy(), this.themeI18n.destroy(), this.postBilingual.destroy(), this.visitStats.destroy(), delete window.__fireflyEnhancements;
+    this.disposers.forEach((n) => n()), this.bento.destroy(), this.navActions.destroy(), this.giscus.destroy(), this.dock.destroy(), this.background.destroy(), this.music?.destroy(), this.live2dGeneration++, this.live2d?.stop(), this.effects?.stop(), this.settingsPanel.destroy(), this.themeI18n.destroy(), this.postBilingual.destroy(), this.visitStats.destroy(), delete document.documentElement.dataset.minimal, delete window.__fireflyEnhancements;
+  }
+  effectiveBackgroundSettings() {
+    return this.settings.minimal ? { ...this.settings, backgroundMode: "wallpaper", carousel: !1, video: !1 } : this.settings;
+  }
+  applyMinimalState() {
+    this.settings.minimal ? document.documentElement.setAttribute("data-minimal", "true") : document.documentElement.removeAttribute("data-minimal");
   }
   applySettings(n) {
-    const e = n.effects !== this.settings.effects, i = n.live2d !== this.settings.live2d;
-    this.settings = n, this.background.updateSettings(n), e && this.applyEffects(), (e || i) && (this.live2d?.stop(), this.live2d = void 0, this.applyLive2D()), this.syncDock();
+    const e = n.effects !== this.settings.effects, o = n.live2d !== this.settings.live2d, r = !!n.minimal != !!this.settings.minimal;
+    this.settings = n, this.applyMinimalState(), this.navActions.syncMinimal(!!this.settings.minimal), this.background.updateSettings(this.effectiveBackgroundSettings()), (e || r) && this.applyEffects(), e || o ? (this.live2d?.stop(), this.live2d = void 0, this.applyLive2D()) : r && !this.settings.minimal && !this.live2d && this.applyLive2D(), this.syncDock();
   }
   get videoAvailable() {
-    return this.config.background.video.enabled && !this.reducedMotion && !(this.isMobile && !this.config.mobile.video);
+    return !this.settings.minimal && this.config.background.video.enabled && !this.reducedMotion && !(this.isMobile && !this.config.mobile.video);
   }
   get companionAvailable() {
-    return this.config.live2d.enabled && !this.reducedMotion && !(this.isMobile && !this.config.mobile.live2d);
+    return !this.settings.minimal && this.config.live2d.enabled && !this.reducedMotion && !(this.isMobile && !this.config.mobile.live2d);
   }
   syncDock() {
     this.dock.sync({
       backgroundMode: this.background.getMode(),
       videoAvailable: this.videoAvailable,
-      companion: this.settings.live2d && this.settings.effects,
+      companion: !this.settings.minimal && this.settings.live2d && this.settings.effects,
       companionAvailable: this.companionAvailable
     });
   }
   toggleBackground() {
     this.background.getMode() === "video" ? this.settingsPanel.patch({ backgroundMode: "wallpaper" }) : this.settingsPanel.patch({ backgroundMode: "video", video: !0 });
   }
+  toggleMinimal() {
+    this.settingsPanel.patch({ minimal: !this.settings.minimal });
+  }
   toggleCompanion() {
     if (this.settings.live2d && this.settings.effects) {
       this.settingsPanel.patch({ live2d: !1 });
       return;
     }
-    On(), this.settingsPanel.patch({ live2d: !0, effects: !0 });
+    Cn(), this.settingsPanel.patch({ live2d: !0, effects: !0, minimal: !1 });
   }
   applyEffects() {
-    this.effects?.stop(), this.effects = void 0, !(!this.settings.effects || this.reducedMotion || this.isMobile) && (this.effects = new Yn(this.config), this.effects.start());
+    this.effects?.stop(), this.effects = void 0, !(this.settings.minimal || !this.settings.effects || this.reducedMotion || this.isMobile) && (this.effects = new Xn(this.config), this.effects.start());
   }
   async applyLive2D() {
     const n = ++this.live2dGeneration;
-    if (!(!this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
+    if (!(this.settings.minimal || !this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
       try {
-        const { Live2DManager: e } = await import("./live2d-NWDPna_Q.js");
+        const { Live2DManager: e } = await import("./live2d-C2oNlv9P.js");
         if (n !== this.live2dGeneration) return;
         this.live2d = new e(this.config.live2d, { perch: () => this.dock.anchor() }), await this.live2d.start();
       } catch (e) {
-        console.warn(D("live2d.unavailable"), e);
+        console.warn(I("live2d.unavailable"), e);
       }
   }
   bindLifecycle() {
@@ -4275,7 +4485,7 @@ class vo {
     );
   }
 }
-async function _t() {
+async function bt() {
   if (!window.__fireflyEnhancements)
     try {
       const s = await fetch("/blog/custom/config.json", {
@@ -4284,17 +4494,17 @@ async function _t() {
       });
       if (!s.ok) throw new Error(`Configuration request failed: ${s.status}`);
       const n = await s.json();
-      await Vn(n.i18n), window.__fireflyEnhancements = new vo(n), document.documentElement.classList.add("ff-enhancements-ready");
+      await Vn(n.i18n), window.__fireflyEnhancements = new xo(n), document.documentElement.classList.add("ff-enhancements-ready");
     } catch (s) {
-      console.error(D("app.initFailed"), s);
+      console.error(I("app.initFailed"), s);
     }
 }
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => void _t(), { once: !0 }) : _t();
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => void bt(), { once: !0 }) : bt();
 export {
-  Pn as C,
-  On as c,
-  be as g,
-  ut as i,
-  le as o,
-  D as t
+  On as C,
+  Cn as c,
+  oe as g,
+  ft as i,
+  re as o,
+  I as t
 };

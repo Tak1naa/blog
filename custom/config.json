@@ -174,8 +174,92 @@
     "video": false,
     "carousel": true
   },
+  "projects": {
+    "profile": {
+      "github": "https://github.com/Tak1naa",
+      "blogRepo": "https://github.com/Tak1naa/blog"
+    },
+    "items": [
+      {
+        "id": "bjtuselfservice-lite",
+        "featured": true,
+        "year": 2026,
+        "status": "active",
+        "tags": [
+          "Rust",
+          "CLI / TUI",
+          "Cross-Platform"
+        ],
+        "url": "/blog/posts/bjtuselfservice-lite-v1/",
+        "metrics": [
+          {
+            "value": "3.5–9 MiB",
+            "label": {
+              "en": "Zero-Runtime Binary",
+              "zh-CN": "单文件零依赖"
+            }
+          },
+          {
+            "value": "Linux / Win / macOS",
+            "label": {
+              "en": "CLI + TUI",
+              "zh-CN": "三端原生终端版"
+            }
+          }
+        ],
+        "title": {
+          "en": "BJTUselfService-Lite (Rust CLI / TUI)",
+          "zh-CN": "BJTUselfService-Lite：交大自由行终端版"
+        },
+        "summary": {
+          "en": "Cross-platform Rust CLI & TUI rewrite for BJTU campus services: class schedule, mailbox, homework upload/download, GPA, empty rooms, courseware, and PhyVlab.",
+          "zh-CN": "因为原版 KMP 没有 Linux 版，干脆用 Rust 重写的交大自由行轻量终端版：支持课表、邮箱、作业提交下载、GPA、空教室、课件与大物实验，单文件 9 MiB 内。"
+        },
+        "cta": {
+          "en": "Read release notes",
+          "zh-CN": "查看发布说明"
+        }
+      },
+      {
+        "id": "speedtest-architecture",
+        "featured": false,
+        "year": 2026,
+        "status": "active",
+        "tags": [
+          "WebWorker",
+          "HAProxy TLS",
+          "Redis"
+        ],
+        "url": "/blog/posts/speedtest-architecture/",
+        "title": {
+          "en": "Self-Hosted Campus Speedtest Node",
+          "zh-CN": "高性能自建测速节点架构"
+        },
+        "summary": {
+          "en": "Bilingual self-hosted speed test built on LibreSpeed/bg6cq with Web Workers, HAProxy TLS termination, Redis rate limiting, and zero payload retention.",
+          "zh-CN": "基于 LibreSpeed/bg6cq 魔改的双栈校园网测速站，独立 Web Worker 并发采样、HAProxy 终结 TLS、Redis 限流与零数据留存。"
+        },
+        "cta": {
+          "en": "Read architecture notes",
+          "zh-CN": "阅读架构详解"
+        }
+      }
+    ]
+  },
+  "giscus": {
+    "enabled": true,
+    "repo": "Tak1naa/blog",
+    "repoId": "R_kgDONJcG6w",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDONJcG684DNN3p",
+    "mapping": "pathname",
+    "strict": "0",
+    "reactionsEnabled": "1",
+    "emitMetadata": "0",
+    "inputPosition": "bottom"
+  },
   "i18n": {
-    "defaultLocale": "en",
+    "defaultLocale": "auto",
     "locales": [
       {
         "code": "en",

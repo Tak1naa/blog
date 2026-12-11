@@ -1,0 +1,684 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从 0 开始的有线校园网部署 PVE + OpenWrt 软路由 | Takina</title><noscript>Enable JavaScript to view this site</noscript><link rel="icon" href="/blog/media/takina/avatar.png"><link rel="stylesheet" href="/blog/css/index.css?v=4.0.0"><link rel="canonical" href="https://tak1naa.github.io/blog/posts/pve-openwrt-campus-router/"><link rel="stylesheet" href="/blog/vendor/fontawesome-7.3.0/css/all.min.css"><!-- Feature-specific CSS--><!-- aplayer--><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="有线校园网环境下从零搭建 Proxmox VE + OpenWrt 软路由全流程：网桥规划、Dr.COM 自动认证、nftables NAT、系统盘 &amp;#x2F;overlay 扩容、AdGuardHome DNS 加密及开机自启保活。"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f9fe" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="bookmark" href="/blog/media/takina/avatar.png"><link rel="apple-touch-icon" href="/blog/media/takina/avatar.png" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><link rel="stylesheet" href="/blog/custom/enhancements.css?v=14b60753e584"><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
+
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
+
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
+
+                if (name && keyObj[name]) return
+
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/blog/","algolia":null,"localsearch":{"preload":false,"path":"/blog/search.xml"},"runtime":"2026-09-21 00:00:00","lazyload":{"enable":false,"error":"/blog/media/brand/placeholder.svg"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/blog/links.json","total":0,"placeholder":"/blog/media/brand/placeholder.svg","default_avatar":"/blog/img/default_avatar.avif","more_url":"/blog/links/","loading":"Loading friend links...","error":"Unable to load friend links. Please try again.","retry":"Retry","random":"Visit a random friend link. Its safety and availability are not guaranteed. Selected: ⌈ ${name} ⌋","to":"Visit","more":"More","default_sort":"Default order","random_sort":"Random order","sort_label":"Change sort order","scroll_left":"Scroll left","scroll_right":"Scroll right"},"random_posts":["posts/stop-exposing-raw-ip-services/","posts/bjtuselfservice-lite-v1/","posts/speedtest-architecture/","posts/pve-openwrt-campus-router/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":false,"music":false,"right_menu":false,"translate":true,"covercolor":false},"lang":{"theme":{"dark":"Dark mode enabled","light":"Light mode enabled"},"copy":{"success":"Copied","error":"Copy failed"},"backtop":"Back to top","time":{"day":" days ago","hour":" hours ago","just":"now","min":" minutes ago","month":" months ago"},"day":" days","f12":"Developer mode is enabled. Please follow the GPL.","totalk":"Type your comment directly; blank lines are fine.","search":{"empty":"No results for ${query}","hit":"Found ${hits} results in ${time} ms","placeholder":"Search by keyword","count":"Total \u003cb>${count}\u003c/b> results.","loading":"Loading..."}},"aside":{"state":{"morning":"✨ Good morning, ready for a new day","noon":"🍲 Lunch break","afternoon":"🌞 Good afternoon","night":"🌙 Welcome back into the night","goodnight":"Good night 😴"},"witty_words":["Stay curious every day","Craft code with clarity and resonance"],"witty_comment":{"prefix":"Long time no see, ","back":"Welcome back, "}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":null,"right_menu":false,"translate":{"translateDelay":0,"defaultEncoding":2,"toSimplified":"Simplified","toTraditional":"Traditional","switchedToSimplified":"Switched to Simplified Chinese","switchedToTraditional":"Switched to Traditional Chinese"},"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":true,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><script>(function(){try{var raw=localStorage.getItem("blog-experience:v1");if(!raw)return;var s=JSON.parse(raw);if(s&&s.minimal===true){document.documentElement.setAttribute("data-minimal","true");}}catch(e){}})();</script><link rel="alternate" type="application/rss+xml" title="Takina (RSS)" href="/blog/feed.xml"><link rel="alternate" type="application/atom+xml" title="Takina (Atom)" href="/blog/atom.xml"><meta property="og:site_name" content="Takina"><meta property="og:type" content="article"><meta property="og:title" content="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由"><meta property="og:description" content="有线校园网环境下从零搭建 Proxmox VE + OpenWrt 软路由全流程：网桥规划、Dr.COM 自动认证、nftables NAT、系统盘 /overlay 扩容、AdGuardHome DNS 加密及开机自启保活。"><meta property="og:url" content="https://tak1naa.github.io/blog/posts/pve-openwrt-campus-router/"><meta property="og:image" content="https://tak1naa.github.io/blog/media/takina/night-action.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由"><meta name="twitter:description" content="有线校园网环境下从零搭建 Proxmox VE + OpenWrt 软路由全流程：网桥规划、Dr.COM 自动认证、nftables NAT、系统盘 /overlay 扩容、AdGuardHome DNS 加密及开机自启保活。"><meta name="twitter:image" content="https://tak1naa.github.io/blog/media/takina/night-action.jpg"><meta property="article:published_time" content="2026-05-10T12:00:00.000Z"><meta property="article:modified_time" content="2026-05-10T12:00:00.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 0 开始的有线校园网部署 PVE + OpenWrt 软路由","description":"有线校园网环境下从零搭建 Proxmox VE + OpenWrt 软路由全流程：网桥规划、Dr.COM 自动认证、nftables NAT、系统盘 /overlay 扩容、AdGuardHome DNS 加密及开机自启保活。","datePublished":"2026-05-10T12:00:00.000Z","dateModified":"2026-05-10T12:00:00.000Z","author":{"@type":"Person","name":"Takina","url":"https://github.com/Tak1naa"},"image":"https://tak1naa.github.io/blog/media/takina/night-action.jpg","url":"https://tak1naa.github.io/blog/posts/pve-openwrt-campus-router/","mainEntityOfPage":{"@type":"WebPage","@id":"https://tak1naa.github.io/blog/posts/pve-openwrt-campus-router/"},"keywords":"PVE, OpenWrt, Networking, AdGuardHome"}</script></head><body id="body"><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">Tags</div><div class="author-content-item-title">Explore topics</div></div><div class="card-tag-cloud"><a href="/blog/tags/Rust/">Rust<sup>1</sup></a><a href="/blog/tags/CLI/">CLI<sup>1</sup></a><a href="/blog/tags/TUI/">TUI<sup>1</sup></a><a href="/blog/tags/Linux/">Linux<sup>1</sup></a><a href="/blog/tags/PVE/">PVE<sup>1</sup></a><a href="/blog/tags/OpenWrt/">OpenWrt<sup>1</sup></a><a href="/blog/tags/Networking/">Networking<sup>3</sup></a><a href="/blog/tags/AdGuardHome/">AdGuardHome<sup>1</sup></a><a href="/blog/tags/WebWorker/">WebWorker<sup>1</sup></a><a href="/blog/tags/Architecture/">Architecture<sup>1</sup></a><a href="/blog/tags/TLS/">TLS<sup>1</sup></a><a href="/blog/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/blog/tags/Security/">Security<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/blog/archives/2026/12/"><span class="date">2026/12</span><div class="count-group"><span class="count">1</span><span class="unit">Posts</span></div></a></li><li class="item"><a href="/blog/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">2</span><span class="unit">Posts</span></div></a></li><li class="item"><a href="/blog/archives/2026/05/"><span class="date">2026/05</span><div class="count-group"><span class="count">1</span><span class="unit">Posts</span></div></a></li><li class="item"><a href="/blog/archives/"><span class="date">All posts</span><div class="count-group"><span class="count">4</span><span class="unit">Posts</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="Theme" heotip="Theme"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="Sidebar" heotip="Sidebar"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/blog/archives/"><div class="headline">Archives</div><div class="length-num">4</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/blog/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/blog/tags/"><div class="headline">Tags</div><div class="length-num">13</div></a></div></div></div><span class="sidebar-menu-item-title">Function</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>Display mode</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/" title="Home" heotip="Home"><span>Home</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Articles" heotip="Articles"><span>Articles</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/archives/" title="Archives" heotip="Archives"><i class="solitude  fas fa-folder-closed"></i><span>Archives</span></a></li><li><a class="site-page child" href="/blog/categories/" title="Categories" heotip="Categories"><i class="solitude  fas fa-clone"></i><span>Categories</span></a></li><li><a class="site-page child" href="/blog/tags/" title="Tags" heotip="Tags"><i class="solitude  fas fa-tags"></i><span>Tags</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/blog/projects/" title="Projects" heotip="Projects"><span>Projects</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Community" heotip="Community"><span>Community</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/links/" title="Links" heotip="Links"><i class="solitude  fas fa-user-group"></i><span>Links</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Profile" heotip="Profile"><span>Profile</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/music/" title="Music" heotip="Music"><i class="solitude  fas fa-music"></i><span>Music</span></a></li><li><a class="site-page child" href="/blog/about/" title="About" heotip="About"><i class="solitude  fas fa-user"></i><span>About</span></a></li></ul></div></div><span class="sidebar-menu-item-title">Tags</span><div class="card-tags"><div class="card-tag-cloud"><a href="/blog/tags/Rust/">Rust<sup>1</sup></a><a href="/blog/tags/CLI/">CLI<sup>1</sup></a><a href="/blog/tags/TUI/">TUI<sup>1</sup></a><a href="/blog/tags/Linux/">Linux<sup>1</sup></a><a href="/blog/tags/PVE/">PVE<sup>1</sup></a><a href="/blog/tags/OpenWrt/">OpenWrt<sup>1</sup></a><a href="/blog/tags/Networking/">Networking<sup>3</sup></a><a href="/blog/tags/AdGuardHome/">AdGuardHome<sup>1</sup></a><a href="/blog/tags/WebWorker/">WebWorker<sup>1</sup></a><a href="/blog/tags/Architecture/">Architecture<sup>1</sup></a><a href="/blog/tags/TLS/">TLS<sup>1</sup></a><a href="/blog/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/blog/tags/Security/">Security<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/blog/" title="Back to home" id="site-name" heotip="Back to home"><span class="title">Takina</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="Back to top" heotip="Back to top">从 0 开始的有线校园网部署 PVE + OpenWrt 软路由</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/" title="Home" heotip="Home"><span>Home</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Articles" heotip="Articles"><span>Articles</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/archives/" title="Archives" heotip="Archives"><i class="solitude  fas fa-folder-closed"></i><span>Archives</span></a></li><li><a class="site-page child" href="/blog/categories/" title="Categories" heotip="Categories"><i class="solitude  fas fa-clone"></i><span>Categories</span></a></li><li><a class="site-page child" href="/blog/tags/" title="Tags" heotip="Tags"><i class="solitude  fas fa-tags"></i><span>Tags</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/blog/projects/" title="Projects" heotip="Projects"><span>Projects</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Community" heotip="Community"><span>Community</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/links/" title="Links" heotip="Links"><i class="solitude  fas fa-user-group"></i><span>Links</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="Profile" heotip="Profile"><span>Profile</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/blog/music/" title="Music" heotip="Music"><i class="solitude  fas fa-music"></i><span>Music</span></a></li><li><a class="site-page child" href="/blog/about/" title="About" heotip="About"><i class="solitude  fas fa-user"></i><span>About</span></a></li></ul></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="Random post" heotip="Random post" href="javascript:void(0);"><i class="ff-svg-icon solitude fas fa-dice-d6"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M224.4 8.3C244-2.8 268-2.8 287.6 8.3l176 99.7c20 11.4 32.4 32.6 32.4 55.7l0 197.4c0 23-12.4 44.3-32.4 55.7l-176 99.7c-19.6 11.1-43.6 11.1-63.1 0l-176-99.7C28.4 405.5 16 384.2 16 361.2l0-197.4c0-23 12.4-44.3 32.4-55.7l176-99.7zM102.6 155.6c-8.8-3.1-18.8 .3-23.8 8.6s-3.2 18.7 3.6 25l3.2 2.4 150.2 90.2 0 148.7c0 11 9 20 20 20 11 0 20-9 20-20l0-148.7 150.3-90.2c9.5-5.7 12.6-18 6.9-27.4s-18-12.5-27.4-6.9l-149.7 89.8-149.7-89.8-3.7-1.7z"/></svg></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="Search" heotip="Search"><i class="ff-svg-icon solitude fas fa-magnifying-glass"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></i></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="Back to top" heotip="Back to top"><a class="totopbtn"><i class="ff-svg-icon solitude fas fa-arrow-up"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="ff-svg-icon solitude fas fa-bars"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></i></a></div></div></div></nav><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="/blog/media/takina/night-action.jpg" target="_blank" rel="noopener" data-fancybox="images" data-caption="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由" aria-label="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由"><img width="1200" height="675" decoding="async" class="post-cover-aside-img nolazyload" id="post-cover" src="/blog/media/takina/night-action.jpg" alt="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由"></a></div><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="Licensed under Original.">Original</a><span class="post-meta-categories"><a class="post-meta-categories" href="/blog/categories/Infrastructure/">Infrastructure</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/PVE/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>PVE</span></a><a class="post-meta__tags" href="/blog/tags/OpenWrt/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>OpenWrt</span></a><a class="post-meta__tags" href="/blog/tags/Networking/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Networking</span></a><a class="post-meta__tags" href="/blog/tags/AdGuardHome/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>AdGuardHome</span></a></div></div></div></div><h1 class="post-title">从 0 开始的有线校园网部署 PVE + OpenWrt 软路由</h1><div id="post-meta"><div class="meta-secondline"></div></div></div><div class="post-radius-bottom"></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content article-container"><blockquote>
+<p>原文同步自 <a target="_blank" rel="noopener" href="https://www.bjtu.top/d/1350">思源论坛讨论 #1350</a>。</p>
+</blockquote>
+<blockquote>
+<p><strong>省流版：</strong><br>最终架构：PVE（只做虚拟化） → OpenWrt（负责认证 + NAT + DNS加密） → 物理路由器 → 全屋设备</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="一、为什么要装软路由"><a href="#一、为什么要装软路由" class="headerlink" title="一、为什么要装软路由"></a>一、为什么要装软路由</h2><ul>
+<li><p>笔者在大一的时候富哥室友办了原价校园卡在东区拉了宽带，把家里卧室的米家智能家居搬了一大半，然后就遇到了专业分流…办宽带的富哥带着宽带一起去网安二号楼了。然而你交的校园网是一定要认证的，并且<strong>2.4g 设备只能连接 web</strong>，智能家居就只剩下家居了。去年冬天由于没有台灯的定时开启导致笔者被封印在被子里翘了不少早八（醒来八点半 雨课堂签到怎么办 还说啥摆烂）</p>
+</li>
+<li><p>这倒无所谓，笔者都是靠最后一个月轰轰烈烈的期末大预习的。但是三月初的一个适合上分的晚上，ow 排位多拉多推车激情燃烧至第四回合加时，当笔者终于以为要打破 elo 单排打五排的魔咒破鼎钻一之时，校园网它卡了…关键激素没给出去…**我 chovy ！**想从嘉园12楼进行一个王从天降毁天灭地说实话没办法谁的问题？</p>
+</li>
+</ul>
+<p><strong>校园网。</strong></p>
+<p>那我还说啥了兄弟 听说你掉新段位了，那旧的呢？</p>
+<ul>
+<li>正好平时逛小红车游戏本D盘不太够用了，缺一台 NAS 。</li>
+</ul>
+<p>综上所述种种原因，去咸鱼淘了配件计划装一台 All in one 服务器。</p>
+<ul>
+<li>本文将不会把讨论重心放到硬件配置上，相信各位读者既然都打算折腾这个了会有最基本的动手能力。不过如果你想单纯装一台软路由（虽然不推荐这么做），需要注意的是 cpu 和内存存在性能过剩，到目前为止笔者的服务器跑 OpenWrt  cpu 占用还没超过 0.5%；杂牌主板可能不会支持 <strong>VT-d &#x2F; VT-x</strong> ，无法开启直通；需要至少两个网口，可以利用 pcie-1x 加装网卡；调试PVE需要键盘以及<strong>显示器</strong>。</li>
+</ul>
+<p><strong>免责声明：本文为笔者调教DeepSeek的过程总结，并且笔者是只有一点点Linux基础没有学过计网的猪b，具体个例问题请参考人工智能。</strong></p>
+<h2 id="二、第一阶段：PVE-网络基础与-OpenWrt-安装"><a href="#二、第一阶段：PVE-网络基础与-OpenWrt-安装" class="headerlink" title="二、第一阶段：PVE 网络基础与 OpenWrt 安装"></a>二、第一阶段：PVE 网络基础与 OpenWrt 安装</h2><p>都装 All in one 了，PVE是必不可少的。（如果你想单纯装软路由可以跳过PVE安装）。装系统交由各位自行进行，不会的交由人工智能或者花钱请能工智人。</p>
+<p>显然，目前服务器是不能直接接入墙上网口的，这时可以将你的笔记本和服务器通过网线连接。</p>
+<p>以下操作在PVE端连接键盘和显示器执行执行。</p>
+<h3 id="2-1-PVE-安装后的初始网络状态"><a href="#2-1-PVE-安装后的初始网络状态" class="headerlink" title="2.1 PVE 安装后的初始网络状态"></a>2.1 PVE 安装后的初始网络状态</h3><p>PVE 安装完成后，默认会创建一个名为 <code>vmbr0</code> 的 Linux 桥接接口。</p>
+<p>查看当前网络配置：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip a</span><br></pre></td></tr></table></figure>
+
+<p>常见输出示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">2: enp7s0: &lt;BROADCAST,MULTICAST&gt; ...</span><br><span class="line">3: vmbr0: &lt;BROADCAST,MULTICAST&gt; ...</span><br><span class="line">    inet 192.168.100.2/24 scope global vmbr0</span><br></pre></td></tr></table></figure>
+
+<p>如果 <code>vmbr0</code> 有 IP 地址，说明安装时已配置。</p>
+<p>如果没有，需要手动配置。</p>
+<h3 id="2-2-手动配置-PVE-管理-IP"><a href="#2-2-手动配置-PVE-管理-IP" class="headerlink" title="2.2 手动配置 PVE 管理 IP"></a>2.2 手动配置 PVE 管理 IP</h3><p>编辑 <code>/etc/network/interfaces</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nano /etc/network/interfaces</span><br></pre></td></tr></table></figure>
+
+<p>找到或添加以下内容（以实际网口名称为准，本例为 <code>enp7s0</code>）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">auto lo</span><br><span class="line">iface lo inet loopback</span><br><span class="line"></span><br><span class="line">iface enp7s0 inet manual</span><br><span class="line"></span><br><span class="line">auto vmbr0</span><br><span class="line">iface vmbr0 inet static</span><br><span class="line">        address 192.168.100.2/24</span><br><span class="line">        gateway 192.168.100.1</span><br><span class="line">        bridge-ports enp7s0</span><br><span class="line">        bridge-stp off</span><br><span class="line">        bridge-fd 0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p><code>bridge-ports enp7s0</code>：将物理网口加入桥接</p>
+</li>
+<li><p><code>bridge-stp off</code>：关闭生成树协议（单交换机环境无需开启）</p>
+</li>
+<li><p><code>bridge-fd 0</code>：关闭转发延迟</p>
+</li>
+</ul>
+<p>配置完成后重启网络：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart networking</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3-笔记本访问-PVE-Web-界面"><a href="#2-3-笔记本访问-PVE-Web-界面" class="headerlink" title="2.3 笔记本访问 PVE Web 界面"></a>2.3 笔记本访问 PVE Web 界面</h3><p>笔记本与 PVE 服务器通过网线直连，设置笔记本静态 IP：</p>
+<ul>
+<li><p>IP：<code>192.168.100.50</code></p>
+</li>
+<li><p>掩码：<code>255.255.255.0</code></p>
+</li>
+<li><p>网关：<code>192.168.100.1</code></p>
+</li>
+</ul>
+<p>浏览器访问 <code>https://192.168.100.2:8006</code>。</p>
+<p>若提示证书错误，选择“继续访问”。</p>
+<h3 id="2-4-创建-OpenWrt-虚拟机"><a href="#2-4-创建-OpenWrt-虚拟机" class="headerlink" title="2.4 创建 OpenWrt 虚拟机"></a>2.4 创建 OpenWrt 虚拟机</h3><p>下载 OpenWrt 官方镜像（x86&#x2F;64，ext4-combined-efi 版本）。</p>
+<p>通过 PVE Web 界面上传至 <code>local</code> 存储。</p>
+<p>在 PVE 中创建虚拟机：</p>
+<ul>
+<li><p><strong>OS</strong>：不使用任何介质</p>
+</li>
+<li><p><strong>系统</strong>：机型 <code>q35</code>，BIOS <code>SeaBIOS</code></p>
+</li>
+<li><p><strong>磁盘</strong>：删除默认磁盘（后面导入）</p>
+</li>
+<li><p><strong>CPU</strong>：2 核（host 类型）</p>
+</li>
+<li><p><strong>内存</strong>：2048 MB</p>
+</li>
+<li><p><strong>网络</strong>：先不添加（后面手动添加）</p>
+</li>
+</ul>
+<p>导入镜像为虚拟磁盘：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qm importdisk 100 /var/lib/vz/template/iso/openwrt.img local-lvm</span><br></pre></td></tr></table></figure>
+
+<p>为虚拟机添加磁盘和网卡：</p>
+<ul>
+<li><p>硬件 → 添加 <code>SCSI</code> 磁盘，使用导入的卷</p>
+</li>
+<li><p>硬件 → 添加 <code>网络设备</code>，桥接 <code>vmbr0</code>（WAN 口）</p>
+</li>
+<li><p>硬件 → 添加 <code>网络设备</code>，桥接 <code>vmbr1</code>（LAN 口，需提前创建）</p>
+</li>
+</ul>
+<p>创建 <code>vmbr1</code> 的方法与 <code>vmbr0</code> 类似，指定不同网口（如 <code>enp6s0f0</code>）和 IP（例如 <code>192.168.2.1/24</code>）。</p>
+<h3 id="2-5-启动-OpenWrt-并进入控制台"><a href="#2-5-启动-OpenWrt-并进入控制台" class="headerlink" title="2.5 启动 OpenWrt 并进入控制台"></a>2.5 启动 OpenWrt 并进入控制台</h3><p>在 PVE Web 界面中启动虚拟机，点击 <strong>控制台</strong>。</p>
+<p>若无法启动，检查引导顺序：确保导入的磁盘位于第一位。</p>
+<h2 id="三、第二阶段：OpenWrt-网络配置与-WAN-口连通"><a href="#三、第二阶段：OpenWrt-网络配置与-WAN-口连通" class="headerlink" title="三、第二阶段：OpenWrt 网络配置与 WAN 口连通"></a>三、第二阶段：OpenWrt 网络配置与 WAN 口连通</h2><h3 id="3-1-OpenWrt-默认网络情况"><a href="#3-1-OpenWrt-默认网络情况" class="headerlink" title="3.1 OpenWrt 默认网络情况"></a>3.1 OpenWrt 默认网络情况</h3><p>进入 OpenWrt 后，执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip a</span><br></pre></td></tr></table></figure>
+
+<p>默认 LAN 口 <code>br-lan</code> 通常有 <code>192.168.1.1/24</code>。</p>
+<p>但此时 WAN 口 <code>eth0</code> 没有 IP。</p>
+<h3 id="3-2-配置-WAN-口为-DHCP"><a href="#3-2-配置-WAN-口为-DHCP" class="headerlink" title="3.2 配置 WAN 口为 DHCP"></a>3.2 配置 WAN 口为 DHCP</h3><p>编辑 <code>/etc/config/network</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">config interface <span class="string">&#x27;wan&#x27;</span></span><br><span class="line">        option ifname <span class="string">&#x27;eth0&#x27;</span></span><br><span class="line">        option proto <span class="string">&#x27;dhcp&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>重启网络：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/network restart</span><br></pre></td></tr></table></figure>
+
+<p>获取 IP：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">udhcpc -i eth0</span><br></pre></td></tr></table></figure>
+
+<p>常见失败现象：<code>udhcpc: broadcasting discover</code> 一直无响应。</p>
+<p><strong>原因</strong>：PVE 中 OpenWrt 的网卡 <code>tap100i0</code> 没有正确挂载到 <code>vmbr0</code> 桥。</p>
+<p><strong>排查</strong>：在 PVE 宿主机执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brctl show vmbr0</span><br></pre></td></tr></table></figure>
+
+<p>输出中若没有 <code>tap100i0</code>，则说明虚拟网卡未接入桥。</p>
+<p><strong>解决</strong>：手动添加：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ip <span class="built_in">link</span> <span class="built_in">set</span> tap100i0 master vmbr0</span><br><span class="line">ip <span class="built_in">link</span> <span class="built_in">set</span> tap100i0 up</span><br></pre></td></tr></table></figure>
+
+<p>重新在 OpenWrt 中执行 <code>udhcpc -i eth0</code>，应能成功获取到 WAN IP（示例为 <code>10.10.10.2/23</code>，网关 <code>10.10.10.1</code>）。</p>
+<h3 id="3-3-网关连通性测试"><a href="#3-3-网关连通性测试" class="headerlink" title="3.3 网关连通性测试"></a>3.3 网关连通性测试</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ping 10.10.10.1</span><br></pre></td></tr></table></figure>
+
+<p>若能通，说明 WAN 链路正常。</p>
+<p>若 ping 不通，检查 PVE 中 <code>vmbr0</code> 是否正确桥接了物理网口（<code>enp7s0</code>）。</p>
+<h2 id="四、第三阶段：校园网-Dr-COM-认证"><a href="#四、第三阶段：校园网-Dr-COM-认证" class="headerlink" title="四、第三阶段：校园网 Dr.COM 认证"></a>四、第三阶段：校园网 Dr.COM 认证</h2><h3 id="4-1-认证前状态"><a href="#4-1-认证前状态" class="headerlink" title="4.1 认证前状态"></a>4.1 认证前状态</h3><p>OpenWrt 已拿到 WAN IP，也能 ping 通网关，但无法访问外网（<code>ping 8.8.8.8</code> 不通）。</p>
+<p>此时需要进行 Dr.COM 网页认证。</p>
+<h3 id="4-2-获取认证请求参数"><a href="#4-2-获取认证请求参数" class="headerlink" title="4.2 获取认证请求参数"></a>4.2 获取认证请求参数</h3><p>在一台已完成认证的笔记本上，用 Wireshark 或浏览器开发者工具抓取登录请求。</p>
+<p>关键参数如下：</p>
+<ul>
+<li><p>URL：<code>https://login.bjtu.edu.cn:802/eportal/portal/login</code> （或者<code>https://10.10.43.3:802/eportal/portal/login</code></p>
+</li>
+<li><p>请求方法：GET （其实这里出于网络安全校园网请求响应应该用POST，不知道为什么没有拒绝GET类型的请求）</p>
+</li>
+<li><p>参数：</p>
+</li>
+<li><p><code>callback=dr&#123;随机数&#125;</code></p>
+</li>
+<li><p><code>login_method=1</code></p>
+</li>
+<li><p><code>user_account=&#123;账号&#125;</code></p>
+</li>
+<li><p><code>user_password=&#123;密码&#125;</code></p>
+</li>
+<li><p><code>wlan_user_ip=&#123;WAN_IP&#125;</code></p>
+</li>
+<li><p><code>wlan_user_mac=000000000000</code></p>
+</li>
+<li><p><code>jsVersion=4.2.1</code></p>
+</li>
+<li><p><code>lang=zh-cn</code></p>
+</li>
+<li><p><code>v=&#123;随机数&#125;</code></p>
+</li>
+</ul>
+<p>特别注意：密码中的特殊字符（如 <code>@</code>）必须进行 URL 编码（<code>%40</code>）。</p>
+<h3 id="4-3-在-OpenWrt-中执行认证"><a href="#4-3-在-OpenWrt-中执行认证" class="headerlink" title="4.3 在 OpenWrt 中执行认证"></a>4.3 在 OpenWrt 中执行认证</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -k <span class="string">&quot;https://login.bjtu.edu.cn:802/eportal/portal/login?callback=dr1234&amp;login_method=1&amp;user_account=32123432&amp;user_password=kskblzdjd&amp;wlan_user_ip=10.10.10.2&amp;wlan_user_mac=114514191981&amp;jsVersion=4.2.1&amp;lang=zh-cn&amp;v=1234&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>（由笔者亲自抓取并已经在开发环境中作为保证校园网连接脚本运行数月，读者也可自行抓包）</p>
+<p>认证成功响应示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dr1234(&#123;&quot;result&quot;:1,&quot;msg&quot;:&quot;Portal&quot;&#125;)</span><br></pre></td></tr></table></figure>
+
+<p>认证后测试：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ping 8.8.8.8</span><br></pre></td></tr></table></figure>
+
+<p>若能通，说明认证成功。</p>
+<h3 id="4-4-常见认证失败原因与处理"><a href="#4-4-常见认证失败原因与处理" class="headerlink" title="4.4 常见认证失败原因与处理"></a>4.4 常见认证失败原因与处理</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>curl: (6) Could not resolve host</code></td>
+<td>DNS 未配置</td>
+<td>在 <code>/etc/resolv.conf</code> 中添加 <code>nameserver 202.112.144.246</code>（bjtu的dns）</td>
+</tr>
+<tr>
+<td><code>curl: (7) Failed to connect</code></td>
+<td>WAN IP 已过期</td>
+<td>重新执行 <code>udhcpc -i eth0 -n</code> 获取新 IP，更新认证 URL 中的 <code>wlan_user_ip</code></td>
+</tr>
+<tr>
+<td>返回 <code>&#123;&quot;result&quot;:1&#125;</code> 但外网不通</td>
+<td>需要二次放行</td>
+<td>重新认证一次，或检查防火墙规则</td>
+</tr>
+</tbody></table>
+<h2 id="五、第四阶段：PVE-仅做桥接，OpenWrt-负责-NAT"><a href="#五、第四阶段：PVE-仅做桥接，OpenWrt-负责-NAT" class="headerlink" title="五、第四阶段：PVE 仅做桥接，OpenWrt 负责 NAT"></a>五、第四阶段：PVE 仅做桥接，OpenWrt 负责 NAT</h2><h3 id="5-1-清除-PVE-上的-NAT-规则"><a href="#5-1-清除-PVE-上的-NAT-规则" class="headerlink" title="5.1 清除 PVE 上的 NAT 规则"></a>5.1 清除 PVE 上的 NAT 规则</h3><p>若 PVE 上曾执行过以下类似命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iptables -t nat -A POSTROUTING -s 192.168.2.0/24 -o vmbr0 -j MASQUERADE</span><br></pre></td></tr></table></figure>
+
+<p>需删除，避免流量被 PVE 转发而非 OpenWrt。</p>
+<p>查看规则：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iptables -t nat -L -n -v</span><br></pre></td></tr></table></figure>
+
+<p>删除指定规则：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iptables -t nat -D POSTROUTING -s 192.168.2.0/24 -o vmbr0 -j MASQUERADE</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-2-配置-OpenWrt-的-LAN-口和-NAT"><a href="#5-2-配置-OpenWrt-的-LAN-口和-NAT" class="headerlink" title="5.2 配置 OpenWrt 的 LAN 口和 NAT"></a>5.2 配置 OpenWrt 的 LAN 口和 NAT</h3><p>创建 LAN 网桥（在 PVE 中已创建 <code>vmbr1</code>，OpenWrt 中对应 <code>eth1</code>）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ip addr add 192.168.2.1/24 dev eth1</span><br><span class="line">ip <span class="built_in">link</span> <span class="built_in">set</span> eth1 up</span><br></pre></td></tr></table></figure>
+
+<p>开启 IP 转发：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> 1 &gt; /proc/sys/net/ipv4/ip_forward</span><br></pre></td></tr></table></figure>
+
+<p>添加 nftables NAT 规则（OpenWrt 已使用 nftables，而非 iptables）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">nft add table ip nat</span><br><span class="line">nft add chain ip nat postrouting &#123; <span class="built_in">type</span> nat hook postrouting priority 100\; &#125;</span><br><span class="line">nft add rule ip nat postrouting oif eth0 masquerade</span><br></pre></td></tr></table></figure>
+
+<p>验证 NAT 规则：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nft list table ip nat</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-3-物理路由器配置"><a href="#5-3-物理路由器配置" class="headerlink" title="5.3 物理路由器配置"></a>5.3 物理路由器配置</h3><p>将物理路由器的 WAN 口连接到 PVE 的 <code>enp6s0f0</code> 网口。</p>
+<p>在路由器管理界面中设置 WAN：</p>
+<ul>
+<li><p>连接类型：静态 IP</p>
+</li>
+<li><p>IP 地址：<code>192.168.2.100</code></p>
+</li>
+<li><p>子网掩码：<code>255.255.255.0</code></p>
+</li>
+<li><p>网关：<code>192.168.2.1</code></p>
+</li>
+<li><p>DNS：<code>202.112.144.246</code></p>
+</li>
+</ul>
+<p>保存后路由器下设备即可上网。</p>
+<h2 id="六、第五阶段：OpenWrt-系统盘扩容"><a href="#六、第五阶段：OpenWrt-系统盘扩容" class="headerlink" title="六、第五阶段：OpenWrt 系统盘扩容"></a>六、第五阶段：OpenWrt 系统盘扩容</h2><h3 id="6-1-问题现象"><a href="#6-1-问题现象" class="headerlink" title="6.1 问题现象"></a>6.1 问题现象</h3><p>OpenWrt 默认分配的磁盘空间仅为 124 MB。</p>
+<p>执行 <code>df -h</code> 可见 <code>/overlay</code> 使用率快速上升，安装 <code>iputils</code>、<code>curl</code> 等常见工具后已接近满载。</p>
+<h3 id="6-2-扩容方法"><a href="#6-2-扩容方法" class="headerlink" title="6.2 扩容方法"></a>6.2 扩容方法</h3><p>在 PVE 中为 OpenWrt 虚拟机添加第二块硬盘（例如 4 GB）。</p>
+<p>启动 OpenWrt 后执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> 1 &gt; /sys/block/sdb/device/rescan</span><br><span class="line">fdisk /dev/sdb</span><br></pre></td></tr></table></figure>
+
+<p>在 fdisk 中：</p>
+<ul>
+<li><p>输入 <code>n</code> 新建分区</p>
+</li>
+<li><p>输入 <code>p</code> 选择主分区</p>
+</li>
+<li><p>分区号 <code>1</code></p>
+</li>
+<li><p>两次回车使用默认大小</p>
+</li>
+<li><p>输入 <code>w</code> 写入分区表</p>
+</li>
+</ul>
+<p>格式化：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mkfs.ext4 /dev/sdb1</span><br></pre></td></tr></table></figure>
+
+<p>挂载并迁移 <code>/overlay</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p /mnt/newroot</span><br><span class="line">mount /dev/sdb1 /mnt/newroot</span><br><span class="line"><span class="built_in">cp</span> -a /overlay/* /mnt/newroot/</span><br></pre></td></tr></table></figure>
+
+<p>持久化配置：编辑 <code>/etc/config/fstab</code>，添加：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">config mount</span><br><span class="line">        option target <span class="string">&#x27;/overlay&#x27;</span></span><br><span class="line">        option device <span class="string">&#x27;/dev/sdb1&#x27;</span></span><br><span class="line">        option fstype <span class="string">&#x27;ext4&#x27;</span></span><br><span class="line">        option options <span class="string">&#x27;rw,sync&#x27;</span></span><br><span class="line">        option enabled <span class="string">&#x27;1&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>重启后 <code>df -h</code> 应显示 <code>/overlay</code> 为 4 GB。</p>
+<h2 id="七、第六阶段：DNS-加密（AdGuardHome）"><a href="#七、第六阶段：DNS-加密（AdGuardHome）" class="headerlink" title="七、第六阶段：DNS 加密（AdGuardHome）"></a>七、第六阶段：DNS 加密（AdGuardHome）</h2><h3 id="7-1-安装-AdGuardHome"><a href="#7-1-安装-AdGuardHome" class="headerlink" title="7.1 安装 AdGuardHome"></a>7.1 安装 AdGuardHome</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">apk update</span><br><span class="line">apk add adguardhome</span><br></pre></td></tr></table></figure>
+
+<p>启动服务：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/adguardhome <span class="built_in">enable</span></span><br><span class="line">/etc/init.d/adguardhome start</span><br></pre></td></tr></table></figure>
+
+<p>访问 Web 界面：<code>http://192.168.2.1:3000</code></p>
+<h3 id="7-2-配置上游-DNS-服务器"><a href="#7-2-配置上游-DNS-服务器" class="headerlink" title="7.2 配置上游 DNS 服务器"></a>7.2 配置上游 DNS 服务器</h3><p>在 AdGuardHome 设置中：</p>
+<ul>
+<li><p><strong>上游 DNS 服务器</strong>：</p>
+</li>
+<li><p><code>https://dns.alidns.com/dns-query</code></p>
+</li>
+<li><p><code>tls://dns.alidns.com</code></p>
+</li>
+<li><p><strong>Bootstrap DNS 服务器</strong>：<code>202.112.144.246</code></p>
+</li>
+</ul>
+<p>DNS 监听端口设置为 <code>5353</code>（避免与 dnsmasq 冲突）。</p>
+<h3 id="7-3-修改-dnsmasq-配置"><a href="#7-3-修改-dnsmasq-配置" class="headerlink" title="7.3 修改 dnsmasq 配置"></a>7.3 修改 dnsmasq 配置</h3><p>编辑 <code>/etc/config/dhcp</code>，在 <code>config dnsmasq</code> 段中：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">option port <span class="string">&#x27;53&#x27;</span></span><br><span class="line">list server <span class="string">&#x27;127.0.0.1#5353&#x27;</span></span><br><span class="line">option noresolv <span class="string">&#x27;1&#x27;</span></span><br><span class="line">option localuse <span class="string">&#x27;1&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>重启服务：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/dnsmasq restart</span><br></pre></td></tr></table></figure>
+
+<p>验证：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nslookup baidu.com</span><br></pre></td></tr></table></figure>
+
+<p>若返回 IP 地址，且 AdGuardHome 界面中出现查询记录，则 DNS 加密生效。</p>
+<h2 id="八、自动认证脚本与开机自启配置"><a href="#八、自动认证脚本与开机自启配置" class="headerlink" title="八、自动认证脚本与开机自启配置"></a>八、自动认证脚本与开机自启配置</h2><h3 id="8-1-问题背景"><a href="#8-1-问题背景" class="headerlink" title="8.1 问题背景"></a>8.1 问题背景</h3><p>校园网认证服务会在以下情况自动失效：</p>
+<ul>
+<li><p>DHCP 租约到期重新获取 IP</p>
+</li>
+<li><p>OpenWrt 服务重启</p>
+</li>
+<li><p>PVE 宿主机重启导致虚拟机网络重置</p>
+</li>
+<li><p>校园网认证服务器主动踢下线</p>
+</li>
+</ul>
+<p>手动执行 curl 命令可恢复，但每次断网都要 SSH 登录再执行一次，不满足长期无人值守运行的要求。（到本贴发布为止笔者的服务器已经运行了48h+，ip并没有变化。不过以防万一此处仍按照DHCP处理）</p>
+<p>因此需要将认证逻辑封装成脚本，并配置为开机自启 + 周期性保活。</p>
+<h3 id="8-2-认证脚本内容"><a href="#8-2-认证脚本内容" class="headerlink" title="8.2 认证脚本内容"></a>8.2 认证脚本内容</h3><p>在 OpenWrt 中创建 <code>/etc/init.d/campus-auth</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/sh /etc/rc.common</span></span><br><span class="line"></span><br><span class="line">START=99</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">start</span></span>() &#123;</span><br><span class="line">    <span class="comment"># 等待网络接口稳定</span></span><br><span class="line">    <span class="built_in">sleep</span> 10</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 获取当前 WAN 口 IP（动态获取，避免写死）</span></span><br><span class="line">    WAN_IP=$(ip -4 addr show eth0 | grep -oE <span class="string">&#x27;([0-9]+\.)&#123;3&#125;[0-9]+&#x27;</span> | <span class="built_in">head</span> -1)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 仅当 IP 非空时才执行认证</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$WAN_IP</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">        /usr/bin/curl -k</span><br><span class="line"><span class="string">&quot;https://login.bjtu.edu.cn:802/eportal/portal/login?callback=dr1234&amp;login_method=1&amp;user_account=32123432&amp;user_password=kskblzdjd&amp;wlan_user_ip=10.10.10.2&amp;wlan_user_mac=114514191981&amp;jsVersion=4.2.1&amp;lang=zh-cn&amp;v=1234&quot;</span> &gt; /dev/null</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>脚本说明</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#!/bin/sh /etc/rc.common</code></td>
+<td>OpenWrt 标准的 init 脚本头，提供 <code>start/stop/restart/enable</code> 等命令支持</td>
+</tr>
+<tr>
+<td><code>START=99</code></td>
+<td>启动顺序，数字越大越晚执行，99 保证在网络就绪后运行</td>
+</tr>
+<tr>
+<td><code>sleep 10</code></td>
+<td>等待 <code>eth0</code> 完成 DHCP 获取 IP，避免过早执行时 IP 仍为空</td>
+</tr>
+<tr>
+<td><code>grep -oE ...</code></td>
+<td>从 <code>ip a</code> 输出中提取 IPv4 地址，兼容 BusyBox 的简化正则语法</td>
+</tr>
+<tr>
+<td><code>curl -k -s</code></td>
+<td><code>-k</code> 忽略证书错误，<code>-s</code> 静默模式，不输出到终端</td>
+</tr>
+</tbody></table>
+<h3 id="8-3-脚本部署步骤"><a href="#8-3-脚本部署步骤" class="headerlink" title="8.3 脚本部署步骤"></a>8.3 脚本部署步骤</h3><p><strong>Step 1：写入脚本文件</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &gt; /etc/init.d/campus-auth &lt;&lt; <span class="string">&#x27;EOF&#x27;</span></span><br><span class="line"><span class="comment">#!/bin/sh /etc/rc.common</span></span><br><span class="line"></span><br><span class="line">START=99</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">start</span></span>() &#123;</span><br><span class="line">    <span class="built_in">sleep</span> 10</span><br><span class="line">    WAN_IP=$(ip -4 addr show eth0 | grep -oE <span class="string">&#x27;([0-9]+\.)&#123;3&#125;[0-9]+&#x27;</span> | <span class="built_in">head</span> -1)</span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$WAN_IP</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">        /usr/bin/curl -k</span><br><span class="line"><span class="string">&quot;https://login.bjtu.edu.cn:802/eportal/portal/login?callback=dr1234&amp;login_method=1&amp;user_account=32123432&amp;user_password=kskblzdjd&amp;wlan_user_ip=10.10.10.2&amp;wlan_user_mac=114514191981&amp;jsVersion=4.2.1&amp;lang=zh-cn&amp;v=1234&quot;</span> &gt; /dev/null</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+
+<p><strong>Step 2：赋予执行权限</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> +x /etc/init.d/campus-auth</span><br></pre></td></tr></table></figure>
+
+<p><strong>Step 3：启用开机自启</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/campus-auth <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>Step 4：手动启动一次（测试）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/campus-auth start</span><br></pre></td></tr></table></figure>
+
+<p>验证方法：执行后等待数秒，再 <code>ping 8.8.8.8</code>，若能通则脚本正常。</p>
+<h2 id="九、开机自启的补充机制（可选）"><a href="#九、开机自启的补充机制（可选）" class="headerlink" title="九、开机自启的补充机制（可选）"></a>九、开机自启的补充机制（可选）</h2><h3 id="9-1-为什么还需要保活"><a href="#9-1-为什么还需要保活" class="headerlink" title="9.1 为什么还需要保活"></a>9.1 为什么还需要保活</h3><p><code>START=99</code> 仅在系统启动时执行一次。</p>
+<p>如果运行数日后 DHCP 重新分配 IP，但认证会话已过期，仍会断网。</p>
+<h3 id="9-2-使用-crontab-周期性检查并重连"><a href="#9-2-使用-crontab-周期性检查并重连" class="headerlink" title="9.2 使用 crontab 周期性检查并重连"></a>9.2 使用 crontab 周期性检查并重连</h3><p>编辑 root 用户的 crontab：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">crontab -e</span><br></pre></td></tr></table></figure>
+
+<p>添加以下行（每 5 分钟检查一次）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">*/5 * * * * /etc/init.d/campus-auth start</span><br></pre></td></tr></table></figure>
+
+<p>验证 crontab 是否添加成功：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">crontab -l</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-3-替代方案：无限循环脚本（不推荐）"><a href="#9-3-替代方案：无限循环脚本（不推荐）" class="headerlink" title="9.3 替代方案：无限循环脚本（不推荐）"></a>9.3 替代方案：无限循环脚本（不推荐）</h3><p>理论上可在 <code>start()</code> 中写入 <code>while true; do ...; sleep 300; done</code>，但会长期占用一个进程。</p>
+<p>crontab 方式更符合 OpenWrt 设计哲学，资源占用更低。</p>
+<h2 id="十、完整启动流程总结（开机后自动执行顺序）"><a href="#十、完整启动流程总结（开机后自动执行顺序）" class="headerlink" title="十、完整启动流程总结（开机后自动执行顺序）"></a>十、完整启动流程总结（开机后自动执行顺序）</h2><table>
+<thead>
+<tr>
+<th>序号</th>
+<th>组件</th>
+<th>执行内容</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>PVE 宿主机</td>
+<td>启动 <code>vmbr0</code>、<code>vmbr1</code> 网桥</td>
+<td>硬件初始化</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PVE 宿主机</td>
+<td>启动 OpenWrt 虚拟机</td>
+<td>网桥就绪</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OpenWrt</td>
+<td>执行 <code>/etc/init.d/network start</code>，<code>eth0</code> 发起 DHCP</td>
+<td>网卡驱动加载</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OpenWrt</td>
+<td><code>udhcpc</code> 获取 WAN IP</td>
+<td>DHCP 服务器响应</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OpenWrt</td>
+<td>执行 <code>START=99</code> 的 <code>/etc/init.d/campus-auth</code></td>
+<td>网络就绪</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OpenWrt</td>
+<td>执行 nftables NAT 规则（若已写入 <code>/etc/nftables.rules</code>）</td>
+<td>防火墙加载</td>
+</tr>
+<tr>
+<td>7</td>
+<td>OpenWrt</td>
+<td>crontab 每 5 分钟检查并保活认证</td>
+<td>系统时钟同步</td>
+</tr>
+</tbody></table>
+<p>至此，从 PVE 开机到 OpenWrt 完全就绪、全网可上网的全自动流程闭环完成。</p>
+<h2 id="十一、手动维护命令速查表"><a href="#十一、手动维护命令速查表" class="headerlink" title="十一、手动维护命令速查表"></a>十一、手动维护命令速查表</h2><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动执行一次认证</td>
+<td><code>/etc/init.d/campus-auth start</code></td>
+</tr>
+<tr>
+<td>临时禁用开机自启</td>
+<td><code>/etc/init.d/campus-auth disable</code></td>
+</tr>
+<tr>
+<td>查看认证脚本是否启用</td>
+<td><code>ls -l /etc/rc.d/S99campus-auth</code></td>
+</tr>
+<tr>
+<td>手动获取 WAN IP</td>
+<td><code>udhcpc -i eth0 -n</code></td>
+</tr>
+<tr>
+<td>查看当前 WAN IP</td>
+<td><code>ip a show eth0</code></td>
+</tr>
+<tr>
+<td>测试外网连通性</td>
+<td><code>ping 8.8.8.8</code></td>
+</tr>
+<tr>
+<td>查看 crontab 任务</td>
+<td><code>crontab -l</code></td>
+</tr>
+<tr>
+<td>手动触发 nftables NAT 重载</td>
+<td><code>nft -f /etc/nftables.rules</code></td>
+</tr>
+</tbody></table>
+<h2 id="Q-A"><a href="#Q-A" class="headerlink" title="Q&amp;A"></a>Q&amp;A</h2><p><strong>常见疑问说明：</strong></p>
+<ul>
+<li>Q: 为什么不直接用PVE做NAT转发？不是更方便嘛？</li>
+</ul>
+<p>A: 再怎么说直接<strong>把整个宿主机暴露在网络环境中</strong>还是有风险的，虽然是校园网你扫我端口那就扫吧给你了兄弟（</p>
+<ul>
+<li>Q: 软路由转发具体会有多少性能损失？<strong>最终网速</strong>能到多少？</li>
+</ul>
+<p>A：笔者使用的杂牌主板没法用 VT-d ，使用本文方式进行部署， WIFI 5 生产环境无线网速测试上传约 380 Mbits&#x2F;sec ，下载约 570 Mbits&#x2F;sec 。</p>
+<ul>
+<li>Q: 账户密码以明文方式存储在脚本中，会存在<strong>安全风险</strong>吗？</li>
+</ul>
+<p>A: 显然是有的， 但在当前这个网络模型下，<strong>攻击者必须先拿到 OpenWrt 的 root 权限</strong>，才能看到密码。对于校园网环境来说<strong>把 22 或 8006 暴露给 WAN</strong> 的风险远大于明文密码，谨防内网渗透。</p>
+<ul>
+<li>Q: 为什么不建议只装OpenWrt，而是使用PVE？</li>
+</ul>
+<p>A:  现代 CPU 性能远超软路由需求，物理机直装 OpenWrt 会造成<strong>硬件资源严重闲置</strong>，而 PVE 虚拟化可以在不损失网络性能的前提下，<strong>将过剩的算力分配给 NAS、Windows 等虚拟机</strong>，实现硬件资源的充分利用。</p>
+<p>填补了bjtu.top没有偏硬件教学的空白(?)</p>
+<p><strong>欢迎骚扰笔者喵，灌注Takina谢谢喵（</strong></p>
+</article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img alt="Takina" loading="lazy" width="400" height="400" decoding="async" class="post-copyright__author_img_front" src="/blog/media/takina/avatar.png"></div><div class="post-copyright__author_name">Takina</div><div class="post-copyright__author_desc">Java Backend · Linux · AI Infra</div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">This original article uses the<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>license. Please credit<a href="/blog/">Takina</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/PVE/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>PVE<span class="tagsPageCount">1</span></span></a><a class="post-meta__tags" href="/blog/tags/OpenWrt/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>OpenWrt<span class="tagsPageCount">1</span></span></a><a class="post-meta__tags" href="/blog/tags/Networking/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Networking<span class="tagsPageCount">3</span></span></a><a class="post-meta__tags" href="/blog/tags/AdGuardHome/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>AdGuardHome<span class="tagsPageCount">1</span></span></a></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/blog/posts/speedtest-architecture/"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">High-Performance Self-Hosted Speedtest Architecture</div></div></a></div></nav><section id="ff-giscus-mount" class="ff-giscus-section" aria-label="Comments"></section></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="ff-svg-icon solitude fas fa-bars"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></i><span>Contents</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E8%A3%85%E8%BD%AF%E8%B7%AF%E7%94%B1"><span class="toc-text">一、为什么要装软路由</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%EF%BC%9APVE-%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E4%B8%8E-OpenWrt-%E5%AE%89%E8%A3%85"><span class="toc-text">二、第一阶段：PVE 网络基础与 OpenWrt 安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-PVE-%E5%AE%89%E8%A3%85%E5%90%8E%E7%9A%84%E5%88%9D%E5%A7%8B%E7%BD%91%E7%BB%9C%E7%8A%B6%E6%80%81"><span class="toc-text">2.1 PVE 安装后的初始网络状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E6%89%8B%E5%8A%A8%E9%85%8D%E7%BD%AE-PVE-%E7%AE%A1%E7%90%86-IP"><span class="toc-text">2.2 手动配置 PVE 管理 IP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E7%AC%94%E8%AE%B0%E6%9C%AC%E8%AE%BF%E9%97%AE-PVE-Web-%E7%95%8C%E9%9D%A2"><span class="toc-text">2.3 笔记本访问 PVE Web 界面</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E5%88%9B%E5%BB%BA-OpenWrt-%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-text">2.4 创建 OpenWrt 虚拟机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E5%90%AF%E5%8A%A8-OpenWrt-%E5%B9%B6%E8%BF%9B%E5%85%A5%E6%8E%A7%E5%88%B6%E5%8F%B0"><span class="toc-text">2.5 启动 OpenWrt 并进入控制台</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%EF%BC%9AOpenWrt-%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE%E4%B8%8E-WAN-%E5%8F%A3%E8%BF%9E%E9%80%9A"><span class="toc-text">三、第二阶段：OpenWrt 网络配置与 WAN 口连通</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-OpenWrt-%E9%BB%98%E8%AE%A4%E7%BD%91%E7%BB%9C%E6%83%85%E5%86%B5"><span class="toc-text">3.1 OpenWrt 默认网络情况</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E9%85%8D%E7%BD%AE-WAN-%E5%8F%A3%E4%B8%BA-DHCP"><span class="toc-text">3.2 配置 WAN 口为 DHCP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E7%BD%91%E5%85%B3%E8%BF%9E%E9%80%9A%E6%80%A7%E6%B5%8B%E8%AF%95"><span class="toc-text">3.3 网关连通性测试</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5%EF%BC%9A%E6%A0%A1%E5%9B%AD%E7%BD%91-Dr-COM-%E8%AE%A4%E8%AF%81"><span class="toc-text">四、第三阶段：校园网 Dr.COM 认证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E8%AE%A4%E8%AF%81%E5%89%8D%E7%8A%B6%E6%80%81"><span class="toc-text">4.1 认证前状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E8%8E%B7%E5%8F%96%E8%AE%A4%E8%AF%81%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0"><span class="toc-text">4.2 获取认证请求参数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%9C%A8-OpenWrt-%E4%B8%AD%E6%89%A7%E8%A1%8C%E8%AE%A4%E8%AF%81"><span class="toc-text">4.3 在 OpenWrt 中执行认证</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E5%B8%B8%E8%A7%81%E8%AE%A4%E8%AF%81%E5%A4%B1%E8%B4%A5%E5%8E%9F%E5%9B%A0%E4%B8%8E%E5%A4%84%E7%90%86"><span class="toc-text">4.4 常见认证失败原因与处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5%EF%BC%9APVE-%E4%BB%85%E5%81%9A%E6%A1%A5%E6%8E%A5%EF%BC%8COpenWrt-%E8%B4%9F%E8%B4%A3-NAT"><span class="toc-text">五、第四阶段：PVE 仅做桥接，OpenWrt 负责 NAT</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%B8%85%E9%99%A4-PVE-%E4%B8%8A%E7%9A%84-NAT-%E8%A7%84%E5%88%99"><span class="toc-text">5.1 清除 PVE 上的 NAT 规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E9%85%8D%E7%BD%AE-OpenWrt-%E7%9A%84-LAN-%E5%8F%A3%E5%92%8C-NAT"><span class="toc-text">5.2 配置 OpenWrt 的 LAN 口和 NAT</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E7%89%A9%E7%90%86%E8%B7%AF%E7%94%B1%E5%99%A8%E9%85%8D%E7%BD%AE"><span class="toc-text">5.3 物理路由器配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%AC%AC%E4%BA%94%E9%98%B6%E6%AE%B5%EF%BC%9AOpenWrt-%E7%B3%BB%E7%BB%9F%E7%9B%98%E6%89%A9%E5%AE%B9"><span class="toc-text">六、第五阶段：OpenWrt 系统盘扩容</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E9%97%AE%E9%A2%98%E7%8E%B0%E8%B1%A1"><span class="toc-text">6.1 问题现象</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E6%89%A9%E5%AE%B9%E6%96%B9%E6%B3%95"><span class="toc-text">6.2 扩容方法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E7%AC%AC%E5%85%AD%E9%98%B6%E6%AE%B5%EF%BC%9ADNS-%E5%8A%A0%E5%AF%86%EF%BC%88AdGuardHome%EF%BC%89"><span class="toc-text">七、第六阶段：DNS 加密（AdGuardHome）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E5%AE%89%E8%A3%85-AdGuardHome"><span class="toc-text">7.1 安装 AdGuardHome</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E9%85%8D%E7%BD%AE%E4%B8%8A%E6%B8%B8-DNS-%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">7.2 配置上游 DNS 服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E4%BF%AE%E6%94%B9-dnsmasq-%E9%85%8D%E7%BD%AE"><span class="toc-text">7.3 修改 dnsmasq 配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E8%87%AA%E5%8A%A8%E8%AE%A4%E8%AF%81%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E9%85%8D%E7%BD%AE"><span class="toc-text">八、自动认证脚本与开机自启配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E9%97%AE%E9%A2%98%E8%83%8C%E6%99%AF"><span class="toc-text">8.1 问题背景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E8%AE%A4%E8%AF%81%E8%84%9A%E6%9C%AC%E5%86%85%E5%AE%B9"><span class="toc-text">8.2 认证脚本内容</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E8%84%9A%E6%9C%AC%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%AA%A4"><span class="toc-text">8.3 脚本部署步骤</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E7%9A%84%E8%A1%A5%E5%85%85%E6%9C%BA%E5%88%B6%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89"><span class="toc-text">九、开机自启的补充机制（可选）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E9%9C%80%E8%A6%81%E4%BF%9D%E6%B4%BB"><span class="toc-text">9.1 为什么还需要保活</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-%E4%BD%BF%E7%94%A8-crontab-%E5%91%A8%E6%9C%9F%E6%80%A7%E6%A3%80%E6%9F%A5%E5%B9%B6%E9%87%8D%E8%BF%9E"><span class="toc-text">9.2 使用 crontab 周期性检查并重连</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%EF%BC%9A%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AF%E8%84%9A%E6%9C%AC%EF%BC%88%E4%B8%8D%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-text">9.3 替代方案：无限循环脚本（不推荐）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E5%AE%8C%E6%95%B4%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B%E6%80%BB%E7%BB%93%EF%BC%88%E5%BC%80%E6%9C%BA%E5%90%8E%E8%87%AA%E5%8A%A8%E6%89%A7%E8%A1%8C%E9%A1%BA%E5%BA%8F%EF%BC%89"><span class="toc-text">十、完整启动流程总结（开机后自动执行顺序）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E6%89%8B%E5%8A%A8%E7%BB%B4%E6%8A%A4%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="toc-text">十一、手动维护命令速查表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q-A"><span class="toc-text">Q&amp;A</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>Recent posts</span></div><div class="aside-list"><a class="aside-list-item" href="/blog/posts/stop-exposing-raw-ip-services/" title="别他妈拿裸 IP 在公网上挂服务了"><div class="thumbnail"><img loading="lazy" width="1200" height="675" decoding="async" alt="别他妈拿裸 IP 在公网上挂服务了" src="/blog/media/takina/night-action.jpg"></div><div class="content"><span class="title" href="/blog/posts/stop-exposing-raw-ip-services/" title="别他妈拿裸 IP 在公网上挂服务了">别他妈拿裸 IP 在公网上挂服务了</span><span class="categories" href="/blog/posts/stop-exposing-raw-ip-services/">Security</span></div></a><a class="aside-list-item" href="/blog/posts/bjtuselfservice-lite-v1/" title="BJTUselfService-Lite v1.0.0：交大自由行轻量终端版"><div class="thumbnail"><img loading="lazy" width="1200" height="675" decoding="async" alt="BJTUselfService-Lite v1.0.0：交大自由行轻量终端版" src="/blog/media/takina/aquarium.jpg"></div><div class="content"><span class="title" href="/blog/posts/bjtuselfservice-lite-v1/" title="BJTUselfService-Lite v1.0.0：交大自由行轻量终端版">BJTUselfService-Lite v1.0.0：交大自由行轻量终端版</span><span class="categories" href="/blog/posts/bjtuselfservice-lite-v1/">Tools</span></div></a><a class="aside-list-item" href="/blog/posts/speedtest-architecture/" title="High-Performance Self-Hosted Speedtest Architecture"><div class="thumbnail"><img loading="lazy" width="1200" height="675" decoding="async" alt="High-Performance Self-Hosted Speedtest Architecture" src="/blog/media/takina/aquarium.jpg"></div><div class="content"><span class="title" href="/blog/posts/speedtest-architecture/" title="High-Performance Self-Hosted Speedtest Architecture">High-Performance Self-Hosted Speedtest Architecture</span><span class="categories" href="/blog/posts/speedtest-architecture/">Infrastructure</span></div></a><a class="aside-list-item" href="/blog/posts/pve-openwrt-campus-router/" title="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由"><div class="thumbnail"><img loading="lazy" width="1200" height="675" decoding="async" alt="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由" src="/blog/media/takina/night-action.jpg"></div><div class="content"><span class="title" href="/blog/posts/pve-openwrt-campus-router/" title="从 0 开始的有线校园网部署 PVE + OpenWrt 软路由">从 0 开始的有线校园网部署 PVE + OpenWrt 软路由</span><span class="categories" href="/blog/posts/pve-openwrt-campus-router/">Infrastructure</span></div></a></div></div></div></div></main><footer id="footer"><div id="footer_deal"><div><button type="button" class="nolazyload footer_mini_logo" id="footer_mini_logo" title="Back to top" heotip="Back to top" data-solitude-action="toTop"><img loading="lazy" width="400" height="400" decoding="async" src="/blog/media/takina/avatar.png" alt="Back to top"></button></div></div><div><div id="st-footer"><div class="footer-group"><h3 class="footer-title">Navigation</h3><div class="footer-links"><a class="footer-item" href="/blog/archives/" title="Archives">Archives</a><a class="footer-item" href="/blog/projects/" title="Projects">Projects</a><a class="footer-item" href="/blog/tags/" title="Tags">Tags</a><a class="footer-item" href="/blog/about/" title="About">About</a></div></div><div class="footer-group"><h3 class="footer-title">Resources</h3><div class="footer-links"><a class="footer-item" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="Solitude">Solitude</a><a class="footer-item" target="_blank" rel="noopener" href="https://github.com/CuteLeaf/Firefly" title="Firefly">Firefly</a><a class="footer-item" href="/blog/credits/" title="Credits">Credits</a></div></div></div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2026 By<a class="footer-bar-link" href="/blog/" title="Takina">Takina</a></div><div class="beian-group"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="Framework: Hexo" heotip="Framework: Hexo">Framework: Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="Theme: Solitude" heotip="Theme: Solitude">Theme: Solitude</a></div></div><div class="footer-bar-right"></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/blog/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/blog/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="/blog/vendor/theme/pjax-0.2.8.min.js"></script><!-- Feature-specific scripts loaded asynchronously--><script defer src="/blog/vendor/theme/typeit-8.8.7.min.js"></script><!-- UI enhancement scripts--><script defer src="/blog/vendor/theme/snackbar-0.1.16.min.js"></script><!-- Music player scripts--><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="/blog/vendor/theme/pace-1.2.4.min.js"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/blog/js/main.js?v=4.0.0"></script><script type="module" src="/blog/custom/enhancements.js?v=d81f9b9f686a"></script><div class="js-pjax"></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
+
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
+
+    Solitude.pjax = instance;
+
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
+
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
+
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
+
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
+
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
+
+    })
+
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/blog/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">Search</span><button class="search-close-button" type="button" aria-label="Close"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Search by keyword" aria-label="Search by keyword"></div><div id="search-suggestions" aria-label="Popular searches"><button class="tag-list" type="button" data-query="Hexo">Hexo</button><button class="tag-list" type="button" data-query="Solitude">Solitude</button></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div></body></html>

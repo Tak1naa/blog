@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tak1naa.github.io/blog/sitemap.xml
