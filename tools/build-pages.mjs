@@ -15,6 +15,7 @@ const config = JSON.parse(readFileSync(join(site, "custom/config.json"), "utf8")
 if (config.music.apiBase !== "" || config.music.localTracks.length < 1) throw Error("Pages must use local music without a backend");
 
 function addCommentLinks(directory) {
+  if (config.giscus?.enabled && config.giscus?.repoId && config.giscus?.categoryId) return;
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) addCommentLinks(path);

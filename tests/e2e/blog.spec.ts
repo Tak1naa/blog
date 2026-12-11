@@ -594,8 +594,8 @@ test("narrow screens separate the hero and keep floating controls apart", async 
     await page.setViewportSize({ width, height: 852 });
     await page.goto("/");
     const hero = await page.locator(".ff-hero-copy").boundingBox();
-    const banner = await page.locator("#home_center").boundingBox();
-    expect((banner?.y ?? 0) - ((hero?.y ?? 0) + (hero?.height ?? 0))).toBeGreaterThan(0);
+    const bento = await page.locator(".ff-bento").boundingBox();
+    expect((bento?.y ?? 0) - ((hero?.y ?? 0) + (hero?.height ?? 0))).toBeGreaterThan(0);
     const dock = await page.locator(".ff-dock").boundingBox();
     const settings = await page.locator(".ff-settings-trigger").boundingBox();
     expect((dock?.x ?? 0) + (dock?.width ?? 0)).toBeLessThan(width - 60);
@@ -634,7 +634,7 @@ test("reduced motion keeps a static title and disables decoration", async ({ pag
   test.skip(testInfo.project.name !== "desktop", "desktop reduced motion test");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".ff-hero-copy strong")).toHaveText("Takina Ying");
+  await expect(page.locator(".ff-hero-copy .ff-hero-title")).toHaveText("Takina");
   await expect(page.locator(".ff-sakura-canvas")).toHaveCount(0);
   await expect(page.locator("video.ff-background-video")).toHaveCount(0);
   await expect(page.locator(".ff-hero-copy span.ff-typing-subtitle")).toHaveCount(0);

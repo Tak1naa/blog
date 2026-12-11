@@ -1,12 +1,9 @@
-/* Bento Grid: editorial highlights between the hero and the theme banner on
-   home. Shares the theme's home-top box (1400px, 30px gutters) and floats as
-   glass over the stage, so the wallpaper and its --recede scrim read through.
-   Properties that Solitude's unlayered element rules (a, h2, ul/li, strong,
-   blockquote, button) would win are restated unlayered in styles.css. */
+/* Bento Grid: editorial highlights between the hero and main feed on home.
+   Uses theme-aware tokens so light and dark modes stay visually unified. */
 @layer components {
   .ff-bento {
     --ff-bento-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ff-bento-glow: color-mix(in srgb, var(--takina-aqua) 55%, transparent);
+    --ff-bento-glow: color-mix(in srgb, var(--ff-bento-accent) 42%, transparent);
 
     position: relative;
     z-index: 5;
@@ -19,7 +16,7 @@
     max-inline-size: 1400px;
     margin: 0 auto 24px;
     padding-inline: 30px;
-    color: rgb(255 255 255 / 88%);
+    color: var(--ff-bento-ink);
   }
 
   .ff-bento-featured,
@@ -32,10 +29,10 @@
     gap: 12px;
     min-inline-size: 0;
     padding: 20px 22px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--ff-bento-border);
     border-radius: var(--r-xl);
-    background: color-mix(in srgb, var(--surface-1) 72%, transparent);
-    box-shadow: var(--shadow-1);
+    background: var(--ff-bento-bg);
+    box-shadow: var(--ff-bento-shadow);
     backdrop-filter: blur(18px) saturate(140%);
     transition:
       transform 280ms var(--ff-bento-ease),
@@ -46,8 +43,8 @@
   .ff-bento-card:hover,
   .ff-bento-card:focus-within {
     border-color: var(--ff-bento-glow);
-    box-shadow: var(--rim), var(--shadow-3), 0 0 0 1px var(--ff-bento-glow), 0 0 28px -6px var(--ff-bento-glow);
-    transform: translateY(-4px) scale(1.005);
+    box-shadow: var(--ff-bento-hover-shadow), 0 0 0 1px var(--ff-bento-glow);
+    transform: translateY(-3px);
   }
 
   .ff-bento-eyebrow {
@@ -55,7 +52,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    color: rgb(255 255 255 / 56%);
+    color: var(--ff-bento-muted);
     font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -70,7 +67,7 @@
   .ff-bento-title {
     font-size: var(--fs-xl);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
 
@@ -84,19 +81,20 @@
 
   .ff-bento-text {
     margin: 0;
+    color: var(--ff-bento-ink);
     font-size: var(--fs-sm);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .ff-bento-muted {
     margin: 0;
-    color: rgb(255 255 255 / 56%);
+    color: var(--ff-bento-muted);
     font-size: var(--fs-xs);
   }
 
   .ff-bento a:focus-visible,
   .ff-bento button:focus-visible {
-    outline: 2px solid var(--takina-aqua);
+    outline: 2px solid var(--ff-bento-accent);
     outline-offset: 2px;
   }
 
@@ -104,8 +102,8 @@
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
-    background: var(--takina-aqua);
-    box-shadow: 0 0 10px var(--takina-aqua);
+    background: var(--ff-bento-accent);
+    box-shadow: 0 0 10px var(--ff-bento-accent);
   }
 
   .ff-bento-badges,
@@ -117,47 +115,39 @@
   .ff-bento-badges li,
   .ff-bento-focus li {
     font-size: var(--fs-xs);
-    border: 1px solid var(--border);
+    border: 1px solid var(--ff-bento-chip-border);
     border-radius: 999px;
-    background: var(--surface-3);
+    background: var(--ff-bento-chip-bg);
+    color: var(--ff-bento-ink);
   }
 
-  .ff-bento-badges li { color: var(--takina-aqua); }
+  .ff-bento-badges li { color: var(--ff-bento-accent); }
 
-  .ff-bento-graph {
-    display: grid;
-    gap: 6px;
-    margin: auto 0 0;
-    color: var(--takina-aqua);
-  }
-
-  .ff-bento-graph svg {
-    inline-size: 100%;
-    block-size: 64px;
-    overflow: visible;
-  }
-
-  .ff-bento-graph-area { fill: url("#ff-bento-fill"); }
-
-  .ff-bento-graph-line {
-    fill: none;
-    stroke: currentcolor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .ff-bento-graph figcaption {
+  .ff-bento-specs {
     display: flex;
-    gap: 16px;
-    color: rgb(255 255 255 / 56%);
-    font-size: var(--fs-xs);
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: auto 0 0;
+    padding: 10px 0 4px;
+    border-top: 1px solid var(--ff-bento-border);
   }
 
-  .ff-bento-graph strong {
-    font-size: var(--fs-lg);
-    font-variant-numeric: tabular-nums;
+  .ff-bento-specs > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ff-bento-specs dd {
+    margin: 0;
+    color: var(--ff-bento-ink);
+    font-size: var(--fs-base);
+    font-weight: 600;
+  }
+
+  .ff-bento-specs dt {
+    color: var(--ff-bento-muted);
+    font-size: var(--fs-xs);
   }
 
   .ff-bento-link {
@@ -179,10 +169,36 @@
     block-size: 48px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 2px var(--border);
+    box-shadow: 0 0 0 2px var(--ff-bento-border);
   }
 
-  .ff-bento-focus { margin-top: auto; }
+  .ff-bento-focus { margin-top: 2px; }
+
+  .ff-bento-profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid var(--ff-bento-border);
+  }
+
+  .ff-bento-profile-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--ff-bento-chip-border);
+    border-radius: 999px;
+    background: var(--ff-bento-chip-bg);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .ff-bento-profile-links a:hover {
+    border-color: var(--ff-bento-accent);
+  }
 
   /* Audio hub mirrors the Howler player; the equaliser only moves while it plays. */
   .ff-bento-track {
@@ -230,7 +246,7 @@
     inline-size: 3px;
     block-size: 30%;
     border-radius: 1px;
-    background: var(--takina-aqua);
+    background: var(--ff-bento-accent);
     opacity: 0.5;
   }
 
@@ -253,12 +269,13 @@
   .ff-bento-epigraph cite {
     display: block;
     margin-top: 2px;
-    color: rgb(255 255 255 / 48%);
+    color: var(--ff-bento-muted);
     font-size: var(--fs-xs);
     font-style: normal;
   }
 
   .ff-bento-posts {
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     margin: 0;
     padding: 0;
@@ -266,14 +283,20 @@
   }
 
   .ff-bento-posts li {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--ff-bento-border);
   }
 
   .ff-bento-posts a {
+    display: block;
+    flex: 1 1 auto;
     min-inline-size: 0;
+    max-inline-size: 100%;
     overflow: hidden;
     font-size: var(--fs-base);
     font-weight: 500;
@@ -285,7 +308,7 @@
     display: flex;
     flex: none;
     gap: 8px;
-    color: rgb(255 255 255 / 48%);
+    color: var(--ff-bento-muted);
     font-size: var(--fs-xs);
     font-variant-numeric: tabular-nums;
   }
@@ -311,7 +334,6 @@
 
   @media (prefers-reduced-transparency: reduce) {
     .ff-bento-card {
-      background: var(--surface-1);
       backdrop-filter: none;
     }
   }

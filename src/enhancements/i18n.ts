@@ -31,6 +31,10 @@ export interface TranslationSchema {
   "bento.bio.focus.distributedSystems": string;
   "bento.bio.focus.frontendCraft": string;
   "bento.bio.focus.webPerformance": string;
+  "bento.bio.linksLabel": string;
+  "bento.bio.github": string;
+  "bento.bio.projects": string;
+  "bento.bio.about": string;
   "bento.audio.eyebrow": string;
   "bento.audio.idleTitle": string;
   "bento.audio.playing": string;
@@ -81,6 +85,7 @@ export interface TranslationSchema {
   // Settings panel.
   "settings.trigger": string;
   "settings.title": string;
+  "settings.minimal": string;
   "settings.video": string;
   "settings.carousel": string;
   "settings.effects": string;
@@ -111,6 +116,7 @@ export interface TranslationSchema {
   "nav.archives": string;
   "nav.categories": string;
   "nav.tags": string;
+  "nav.projects": string;
   "nav.community": string;
   "nav.links": string;
   "nav.profile": string;
@@ -120,6 +126,11 @@ export interface TranslationSchema {
   "nav.backToTop": string;
   "nav.randomPost": string;
   "nav.search": string;
+  "nav.langToggle": string;
+  "nav.switchLang": string;
+  "nav.rss": string;
+  "nav.minimalOn": string;
+  "nav.minimalOff": string;
 
   // Mobile sidebar.
   "sidebar.function": string;
@@ -170,11 +181,15 @@ export interface TranslationSchema {
   // Post cards.
   "post.new": string;
   "post.unread": string;
+  "post.toc": string;
+  "post.words": string;
+  "post.readingTime": string;
 
   // Footer.
   "footer.navigation": string;
   "footer.resources": string;
   "footer.archives": string;
+  "footer.projects": string;
   "footer.tags": string;
   "footer.about": string;
   "footer.credits": string;
@@ -218,12 +233,16 @@ export const en: TranslationSchema = {
   "bento.featured.cta": "Read the architecture",
   "bento.bio.eyebrow": "About Me",
   "bento.bio.name": "Takina",
-  "bento.bio.tagline": "Developer · Tinkerer",
-  "bento.bio.description": "Writing down things I've built, broken, and figured out along the way.",
+  "bento.bio.tagline": "CS Undergrad @ BJTU · Java / Linux / AI Infra",
+  "bento.bio.description": "Writing Java backends, Linux tools, self-hosted services, and LLM eval harnesses.",
   "bento.bio.focusLabel": "Interests",
-  "bento.bio.focus.distributedSystems": "Systems & Infra",
-  "bento.bio.focus.frontendCraft": "Web & UI",
-  "bento.bio.focus.webPerformance": "Self-Hosting",
+  "bento.bio.focus.distributedSystems": "Java / Spring",
+  "bento.bio.focus.frontendCraft": "AI Infra & Eval",
+  "bento.bio.focus.webPerformance": "Linux & Self-Hosting",
+  "bento.bio.linksLabel": "Profile links",
+  "bento.bio.github": "GitHub",
+  "bento.bio.projects": "Projects",
+  "bento.bio.about": "About",
   "bento.audio.eyebrow": "Now Playing",
   "bento.audio.idleTitle": "Ambient soundtrack",
   "bento.audio.playing": "Playing",
@@ -270,6 +289,7 @@ export const en: TranslationSchema = {
 
   "settings.trigger": "Visual & Motion Settings",
   "settings.title": "Atmosphere & Motion",
+  "settings.minimal": "Minimal Reading Mode",
   "settings.video": "Background Video",
   "settings.carousel": "Wallpaper Carousel",
   "settings.effects": "Ambient Effects",
@@ -293,6 +313,7 @@ export const en: TranslationSchema = {
   "nav.archives": "Archives",
   "nav.categories": "Categories",
   "nav.tags": "Tags",
+  "nav.projects": "Projects",
   "nav.community": "Community",
   "nav.links": "Links",
   "nav.profile": "Profile",
@@ -302,6 +323,11 @@ export const en: TranslationSchema = {
   "nav.backToTop": "Back to top",
   "nav.randomPost": "Random post",
   "nav.search": "Search",
+  "nav.langToggle": "中文",
+  "nav.switchLang": "Switch language to Chinese",
+  "nav.rss": "Atom / RSS Feed",
+  "nav.minimalOn": "Enable Minimal Reading Mode",
+  "nav.minimalOff": "Exit Minimal Reading Mode",
 
   "sidebar.function": "Function",
   "sidebar.displayMode": "Display mode",
@@ -323,8 +349,8 @@ export const en: TranslationSchema = {
   "aside.greeting.longTimeNoSee": "Long time no see, {name}",
   "aside.greeting.welcomeBack": "Welcome back, {name}",
   "aside.avatarAlt": "Avatar",
-  "aside.bioDescription": "A personal space for code, anime, and daily life.",
-  "aside.bioTagline": "Building tools, breaking things, and taking notes.",
+  "aside.bioDescription": "Writing Java backends, Linux tools, and self-hosted build notes.",
+  "aside.bioTagline": "CS undergrad at BJTU · Java / Linux / AI Infra",
   "aside.recentPosts": "Recent posts",
   "aside.postsCount": "Posts:",
   "aside.runtime": "Runtime:",
@@ -339,10 +365,14 @@ export const en: TranslationSchema = {
 
   "post.new": "New",
   "post.unread": "Unread",
+  "post.toc": "Contents",
+  "post.words": "{count} words",
+  "post.readingTime": "{minutes} min read",
 
   "footer.navigation": "Navigation",
   "footer.resources": "Resources",
   "footer.archives": "Archives",
+  "footer.projects": "Projects",
   "footer.tags": "Tags",
   "footer.about": "About",
   "footer.credits": "Credits",
@@ -506,6 +536,7 @@ async function applyLocale(locale: string, persist: boolean): Promise<boolean> {
   // A later switch started while packs were downloading; it wins.
   if (token !== switchToken) return false;
   if (persist) saveLocale(code);
+  if (typeof document !== "undefined") document.documentElement.lang = code;
   if (code === active && !changed) return true;
   active = code;
   notifyLocale();
@@ -631,9 +662,26 @@ declare global {
   }
 }
 
+function detectBrowserLocale(): string | undefined {
+  if (typeof navigator === "undefined") return undefined;
+  if (/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly/i.test(navigator.userAgent ?? "")) {
+    return undefined;
+  }
+  const preferred = navigator.languages?.length ? navigator.languages : (navigator.language ? [navigator.language] : []);
+  for (const raw of preferred) {
+    const resolved = resolveLocale(raw);
+    if (resolved) return resolved;
+    if (/^zh\b/i.test(raw)) {
+      const zh = resolveLocale("zh-CN");
+      if (zh) return zh;
+    }
+  }
+  return undefined;
+}
+
 /**
  * Register injected and build-time packs, then restore the visitor's choice
- * (or the configured default) before any component renders.
+ * (or the configured default / browser language) before any component renders.
  */
 export async function initI18n(options: I18nOptions = {}): Promise<void> {
   const injected = typeof window === "undefined" ? undefined : window.__NOVA_LOCALES__;
@@ -656,7 +704,10 @@ export async function initI18n(options: I18nOptions = {}): Promise<void> {
   }
   const saved = loadLocale();
   if (saved && await applyLocale(saved, false)) return;
-  if (options.defaultLocale && await applyLocale(options.defaultLocale, false)) return;
+  if (options.defaultLocale === "auto") {
+    const detected = detectBrowserLocale();
+    if (detected && await applyLocale(detected, false)) return;
+  } else if (options.defaultLocale && await applyLocale(options.defaultLocale, false)) return;
   // Still apply English so an "en" pack (site-specific copy) is loaded too.
   await applyLocale(DEFAULT_LOCALE, false);
 }

@@ -1,14 +1,15 @@
 title: "Takina"
-subtitle: "Interactive Engineering & UI Systems"
-description: "Personal engineering notes and interface design explorations"
+subtitle: "Java Backend · Linux · AI Infra"
+description: "Takina（Li³⁺）的个人博客：记录 Java 后端、Linux 与自托管折腾、AI 工程评测和踩坑笔记。"
 keywords:
-  - Engineering
-  - Design
-  - Notes
+  - Java
+  - Linux
+  - Self-Hosting
+  - AI Infra
 author: "Takina"
 language: en
 timezone: UTC
-url: https://blog.example.com
+url: https://tak1naa.github.io/blog
 root: /
 permalink: posts/:abbrlink/
 permalink_defaults: {}

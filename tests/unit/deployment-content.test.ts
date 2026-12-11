@@ -3,8 +3,14 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 describe("production content and redirect contracts", () => {
-  it("only publishes the requested article and points the homepage to it", () => {
-    expect(readdirSync("source/_posts").filter(name => name.endsWith(".md"))).toEqual(["speedtest-architecture.md"]);
+  it("publishes the expected technical posts and keeps canonical abbrlinks intact", () => {
+    const posts = readdirSync("source/_posts").filter(name => name.endsWith(".md")).sort();
+    expect(posts).toEqual([
+      "bjtuselfservice-lite-v1.md",
+      "pve-openwrt-campus-router.md",
+      "speedtest-architecture.md",
+      "stop-exposing-raw-ip-services.md",
+    ]);
     const post = readFileSync("source/_posts/speedtest-architecture.md", "utf8");
     const metadata = parse(post.split("---")[1]!);
     expect(metadata.title).toBe("High-Performance Self-Hosted Speedtest Architecture");

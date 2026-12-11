@@ -1,9 +1,8 @@
-import { onLocaleChange, t, translateDom } from "./i18n";
+import { getLocale, onLocaleChange, t, translateDom } from "./i18n";
 import type { MusicPlayer, MusicSnapshot } from "./music";
+import type { LocalizedText, ProjectItem, ProjectsCatalog } from "./types";
 
 const MAX_POSTS = 3;
-// Representative p50 latency samples (ms) for the featured project's preview.
-const LATENCY_SAMPLES = [14, 12, 15, 11, 9, 10, 8, 9, 7, 8, 6, 7, 6, 5, 6];
 
 interface RecentPost {
   title: string;
@@ -13,24 +12,20 @@ interface RecentPost {
   tags: string[];
 }
 
-/** A smooth-enough polyline path for the latency sparkline, inverted so lower is higher. */
-function sparkline(samples: number[], width: number, height: number): string {
-  const max = Math.max(...samples);
-  const min = Math.min(...samples);
-  const step = width / (samples.length - 1);
-  return samples
-    .map((value, index) => {
-      const y = height - ((max - value) / (max - min || 1)) * (height - 8) - 4;
-      return `${index ? "L" : "M"}${(index * step).toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(" ");
+function pickLocalized(text: LocalizedText): string {
+  return getLocale().toLowerCase().startsWith("zh") ? text["zh-CN"] : text.en;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[ch]!);
 }
 
 /**
- * Editorial Bento Grid for the home top: featured project, bio, audio hub and
- * recent writing. It sits between the hero and the theme's banner inside
- * #home_top, which PJAX replaces on every navigation, so the grid is unmounted
- * before each swap and re-mounted afterwards when the new page is home.
+ * Editorial Bento Grid for the home top: featured project, bio with real profile
+ * links, audio hub and recent writing. Mounted inside #home_top and refreshed on
+ * every PJAX swap.
  */
 export class BentoGrid {
   private root?: HTMLElement;
@@ -41,6 +36,7 @@ export class BentoGrid {
   constructor(
     private readonly homePath: string,
     private readonly music?: MusicPlayer,
+    private readonly projects?: ProjectsCatalog,
   ) {}
 
   /** Mount on home, unmount elsewhere. Safe to call repeatedly. */
@@ -71,57 +67,77 @@ export class BentoGrid {
     this.unmount();
   }
 
+  /** Re-read post metadata from #recent-posts after ThemeTranslator updates relative dates. */
+  refreshPosts(): void {
+    const list = this.root?.querySelector<HTMLOListElement>(".ff-bento-posts");
+    if (!list) return;
+    list.replaceChildren();
+    this.renderPosts(list);
+    translateDom(list);
+  }
+
   private isHome(): boolean {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     return path === (this.homePath.replace(/\/+$/, "") || "/");
   }
 
+  private resolveUrl(target: string): string {
+    if (/^https?:\/\//i.test(target)) return target;
+    const base = this.homePath.replace(/\/+$/, "");
+    if (!base) return target.startsWith("/") ? target : `/${target}`;
+    if (target.startsWith(`${base}/`) || target === base) return target;
+    return `${base}${target.startsWith("/") ? target : `/${target}`}`;
+  }
+
+  private featuredProject(): ProjectItem | undefined {
+    const items = this.projects?.items ?? [];
+    return items.find((item) => item.featured) ?? items[0];
+  }
+
   private mount(homeTop: HTMLElement): void {
     const root = document.createElement("section");
     root.className = "ff-bento";
-    root.setAttribute("aria-label", "Highlights");
     root.dataset.i18nAttr = "aria-label:bento.label";
-    const latency = { from: LATENCY_SAMPLES[0], to: LATENCY_SAMPLES.at(-1) };
+
+    const featured = this.featuredProject();
+    const featuredHref = this.resolveUrl(featured?.url ?? "/posts/speedtest-architecture/");
+    const featuredExternal = /^https?:\/\//i.test(featuredHref) ? ' target="_blank" rel="noopener noreferrer"' : "";
+    const tags = featured?.tags?.length ? featured.tags : ["WebWorker", "HAProxy TLS", "Redis"];
+    const badgesHtml = tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("");
+
+    const avatarSrc = this.resolveUrl("/media/takina/avatar.png");
+    const archivesHref = this.resolveUrl("/archives/");
+    const projectsHref = this.resolveUrl("/projects/");
+    const aboutHref = this.resolveUrl("/about/");
+    const githubHref = this.projects?.profile?.github ?? "https://github.com/Tak1naa";
+
     root.innerHTML = `
       <article class="ff-bento-card ff-bento-featured">
         <header class="ff-bento-eyebrow"><span data-i18n="bento.featured.eyebrow"></span><span class="ff-bento-dot" aria-hidden="true"></span></header>
         <h2 class="ff-bento-title">
-          <a href="/posts/speedtest-architecture/" data-i18n="bento.featured.title"></a>
+          <a href="${escapeHtml(featuredHref)}"${featuredExternal} data-bento-featured="title" data-i18n="bento.featured.title"></a>
         </h2>
-        <p class="ff-bento-text" data-i18n="bento.featured.description"></p>
-        <ul class="ff-bento-badges" data-i18n-attr="aria-label:bento.featured.technologies">
-          <li>WebWorker</li><li>TLS</li><li>Redis</li>
-        </ul>
-        <figure class="ff-bento-graph">
-          <svg viewBox="0 0 240 64" preserveAspectRatio="none" role="img"
-            data-i18n-attr="aria-label:bento.featured.latencyChart" data-i18n-params='${JSON.stringify(latency)}'>
-            <defs>
-              <linearGradient id="ff-bento-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0.32"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path class="ff-bento-graph-area" d="${sparkline(LATENCY_SAMPLES, 240, 64)} L240 64 L0 64 Z"/>
-            <path class="ff-bento-graph-line" d="${sparkline(LATENCY_SAMPLES, 240, 64)}"/>
-          </svg>
-          <figcaption>
-            <span><strong>${latency.to}</strong> <span data-i18n="bento.featured.latencyUnit"></span></span>
-            <span><strong>940</strong> <span data-i18n="bento.featured.throughputUnit"></span></span>
-          </figcaption>
-        </figure>
-        <a class="ff-bento-link" href="/posts/speedtest-architecture/"><span data-i18n="bento.featured.cta"></span> <span aria-hidden="true">→</span></a>
+        <p class="ff-bento-text" data-bento-featured="summary" data-i18n="bento.featured.description"></p>
+        <ul class="ff-bento-badges" data-i18n-attr="aria-label:bento.featured.technologies">${badgesHtml}</ul>
+        <dl class="ff-bento-specs" data-bento-featured="metrics"></dl>
+        <a class="ff-bento-link" href="${escapeHtml(featuredHref)}"${featuredExternal}><span data-bento-featured="cta" data-i18n="bento.featured.cta"></span> <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="ff-bento-card ff-bento-bio">
         <header class="ff-bento-eyebrow"><span data-i18n="bento.bio.eyebrow"></span></header>
         <div class="ff-bento-profile">
-          <img src="/media/takina/avatar.png" alt="" width="48" height="48" loading="lazy">
+          <img src="${escapeHtml(avatarSrc)}" alt="" width="48" height="48" loading="lazy">
           <div><h2 class="ff-bento-title" data-i18n="bento.bio.name"></h2><p class="ff-bento-muted" data-i18n="bento.bio.tagline"></p></div>
         </div>
         <p class="ff-bento-text" data-i18n="bento.bio.description"></p>
         <ul class="ff-bento-focus" data-i18n-attr="aria-label:bento.bio.focusLabel">
           <li data-i18n="bento.bio.focus.distributedSystems"></li><li data-i18n="bento.bio.focus.frontendCraft"></li><li data-i18n="bento.bio.focus.webPerformance"></li>
         </ul>
+        <nav class="ff-bento-profile-links" data-i18n-attr="aria-label:bento.bio.linksLabel">
+          <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" data-i18n="bento.bio.github"></a>
+          <a href="${escapeHtml(projectsHref)}" data-i18n="bento.bio.projects"></a>
+          <a href="${escapeHtml(aboutHref)}" data-i18n="bento.bio.about"></a>
+        </nav>
       </article>
 
       <article class="ff-bento-card ff-bento-audio" data-state="idle">
@@ -139,7 +155,7 @@ export class BentoGrid {
       </article>
 
       <article class="ff-bento-card ff-bento-writing">
-        <header class="ff-bento-eyebrow"><span data-i18n="bento.writing.eyebrow"></span><a href="/archives/" data-i18n="bento.writing.archive"></a></header>
+        <header class="ff-bento-eyebrow"><span data-i18n="bento.writing.eyebrow"></span><a href="${escapeHtml(archivesHref)}" data-i18n="bento.writing.archive"></a></header>
         <blockquote class="ff-bento-epigraph"><span data-i18n="bento.writing.epigraph"></span><cite data-i18n="bento.writing.epigraphAuthor"></cite></blockquote>
         <ol class="ff-bento-posts"></ol>
       </article>`;
@@ -150,6 +166,7 @@ export class BentoGrid {
     const audio = root.querySelector<HTMLElement>(".ff-bento-audio")!;
     const render = () => {
       translateDom(root);
+      this.renderFeatured(root, featured);
       this.renderMusic(audio);
     };
     render();
@@ -169,13 +186,44 @@ export class BentoGrid {
     this.root = root;
   }
 
+  private renderFeatured(root: HTMLElement, featured?: ProjectItem): void {
+    const metricsEl = root.querySelector<HTMLDListElement>('[data-bento-featured="metrics"]');
+    if (!featured) {
+      if (metricsEl) metricsEl.hidden = true;
+      return;
+    }
+    const titleEl = root.querySelector<HTMLElement>('[data-bento-featured="title"]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-bento-featured="summary"]');
+    const ctaEl = root.querySelector<HTMLElement>('[data-bento-featured="cta"]');
+    if (titleEl) titleEl.textContent = pickLocalized(featured.title);
+    if (summaryEl) summaryEl.textContent = pickLocalized(featured.summary);
+    if (ctaEl) ctaEl.textContent = pickLocalized(featured.cta);
+    if (metricsEl) {
+      if (!featured.metrics?.length) {
+        metricsEl.hidden = true;
+        metricsEl.replaceChildren();
+      } else {
+        metricsEl.hidden = false;
+        metricsEl.replaceChildren(...featured.metrics.map((metric) => {
+          const wrap = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = pickLocalized(metric.label);
+          const dd = document.createElement("dd");
+          dd.textContent = metric.value;
+          wrap.append(dd, dt);
+          return wrap;
+        }));
+      }
+    }
+  }
+
   /** Recent posts come from the rendered home list, so the grid never drifts from the content. */
   private renderPosts(list: HTMLOListElement): void {
     const posts = this.collectPosts();
     if (!posts.length) {
       const item = document.createElement("li");
       const link = document.createElement("a");
-      link.href = "/archives/";
+      link.href = this.resolveUrl("/archives/");
       link.dataset.i18n = "bento.writing.browseAll";
       item.append(link);
       list.append(item);

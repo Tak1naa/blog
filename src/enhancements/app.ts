@@ -3,13 +3,15 @@ import { MediaBackgroundManager } from "./background";
 import { BentoGrid } from "./bento";
 import { Dock } from "./dock";
 import { EffectsManager } from "./effects";
+import { GiscusManager } from "./giscus";
 import { initI18n, onLocaleChange, t } from "./i18n";
 import type { Live2DManager } from "./live2d";
 import { MusicPlayer } from "./music";
-import { clearCompanionPosition, loadSettings } from "./storage";
+import { NavActions } from "./nav-actions";
 import { PostBilingualManager } from "./post-bilingual";
-import { SettingsPanel } from "./settings";
 import { refreshQuoteSources, showQuoteSource } from "./quotes";
+import { SettingsPanel } from "./settings";
+import { clearCompanionPosition, loadSettings } from "./storage";
 import { ThemeTranslator } from "./theme-i18n";
 import { VisitStats } from "./visit-stats";
 import type { BlogExperience, ExperienceConfig, UserSettings } from "./types";
@@ -22,7 +24,9 @@ class ExperienceApp implements BlogExperience {
   private effects?: EffectsManager;
   private settingsPanel: SettingsPanel;
   private dock: Dock;
+  private navActions: NavActions;
   private bento: BentoGrid;
+  private giscus: GiscusManager;
   private readonly themeI18n = new ThemeTranslator();
   private readonly postBilingual = new PostBilingualManager();
   private readonly visitStats = new VisitStats();
@@ -42,9 +46,11 @@ class ExperienceApp implements BlogExperience {
       overlayOpacity: config.background.overlayOpacity,
       effects: config.effects.enabled,
       live2d: config.live2d.defaultEnabled,
+      minimal: false,
     };
     this.settings = loadSettings(defaults);
-    this.background = new MediaBackgroundManager(config, this.settings, () =>
+    this.applyMinimalState();
+    this.background = new MediaBackgroundManager(config, this.effectiveBackgroundSettings(), () =>
       this.settingsPanel?.setVideoFallback(),
     );
     if (config.music.enabled) this.music = new MusicPlayer(config.music);
@@ -55,28 +61,38 @@ class ExperienceApp implements BlogExperience {
       toggleCompanion: () => this.toggleCompanion(),
     }, this.music);
     this.dock.onMove(() => this.live2d?.followPerch());
-    this.bento = new BentoGrid(config.site.homePath, this.music);
+    this.navActions = new NavActions(config.site.homePath, {
+      toggleMinimal: () => this.toggleMinimal(),
+    });
+    this.navActions.syncMinimal(Boolean(this.settings.minimal));
+    this.bento = new BentoGrid(config.site.homePath, this.music, config.projects);
+    this.themeI18n.refresh();
     this.bento.refresh();
+    this.giscus = new GiscusManager(config.giscus);
     this.syncDock();
     this.applyEffects();
     void this.applyLive2D();
     this.bindLifecycle();
-    this.themeI18n.refresh();
+    this.postBilingual.refresh();
     this.visitStats.refresh();
     this.disposers.push(onLocaleChange(() => {
       refreshQuoteSources();
       this.themeI18n.refresh();
+      this.bento.refreshPosts();
     }));
   }
 
   refreshPage(): void {
     this.ensureHomeHero();
+    // Translate theme dates before Bento snapshots #recent-posts.
+    this.themeI18n.refresh();
     this.bento.refresh();
+    this.bento.refreshPosts();
+    this.navActions.refresh();
     this.effects?.refreshPage();
     this.dock.refresh();
-    // Also runs on solitude:afterNavigate, once the theme has rewritten greetings and dates.
-    this.themeI18n.refresh();
     this.postBilingual.refresh();
+    this.giscus.refresh();
     this.visitStats.refresh();
     requestAnimationFrame(() => this.music?.alignToSidebar());
   }
@@ -86,7 +102,8 @@ class ExperienceApp implements BlogExperience {
     if (!homeTop || homeTop.querySelector(".ff-hero-copy")) return;
     const hero = document.createElement("div");
     hero.className = "ff-hero-copy";
-    const title = document.createElement("strong");
+    const title = document.createElement("h1");
+    title.className = "ff-hero-title";
     title.textContent = this.config.site.title;
     const subtitle = document.createElement("span");
     subtitle.className = "ff-quote-zh";
@@ -110,6 +127,8 @@ class ExperienceApp implements BlogExperience {
   destroy(): void {
     this.disposers.forEach((dispose) => dispose());
     this.bento.destroy();
+    this.navActions.destroy();
+    this.giscus.destroy();
     this.dock.destroy();
     this.background.destroy();
     this.music?.destroy();
@@ -120,40 +139,63 @@ class ExperienceApp implements BlogExperience {
     this.themeI18n.destroy();
     this.postBilingual.destroy();
     this.visitStats.destroy();
+    delete document.documentElement.dataset.minimal;
     delete window.__fireflyEnhancements;
+  }
+
+  private effectiveBackgroundSettings(): UserSettings {
+    if (!this.settings.minimal) return this.settings;
+    return { ...this.settings, backgroundMode: "wallpaper", carousel: false, video: false };
+  }
+
+  private applyMinimalState(): void {
+    if (this.settings.minimal) document.documentElement.setAttribute("data-minimal", "true");
+    else document.documentElement.removeAttribute("data-minimal");
   }
 
   private applySettings(settings: UserSettings): void {
     const effectsChanged = settings.effects !== this.settings.effects;
     const live2dChanged = settings.live2d !== this.settings.live2d;
+    const minimalChanged = Boolean(settings.minimal) !== Boolean(this.settings.minimal);
     this.settings = settings;
-    this.background.updateSettings(settings);
-    if (effectsChanged) {
+    this.applyMinimalState();
+    this.navActions.syncMinimal(Boolean(this.settings.minimal));
+    this.background.updateSettings(this.effectiveBackgroundSettings());
+    if (effectsChanged || minimalChanged) {
       this.applyEffects();
     }
     if (effectsChanged || live2dChanged) {
       this.live2d?.stop();
       this.live2d = undefined;
       void this.applyLive2D();
+    } else if (minimalChanged && !this.settings.minimal && !this.live2d) {
+      // Minimal mode hides an already-loaded companion via CSS without tearing
+      // down its WebGL context; start it only if the visitor exits minimal mode
+      // with Live2D enabled and it has not been started yet.
+      void this.applyLive2D();
     }
     this.syncDock();
   }
 
   private get videoAvailable(): boolean {
-    return this.config.background.video.enabled &&
+    return !this.settings.minimal &&
+      this.config.background.video.enabled &&
       !this.reducedMotion &&
       !(this.isMobile && !this.config.mobile.video);
   }
 
   private get companionAvailable(): boolean {
-    return this.config.live2d.enabled && !this.reducedMotion && !(this.isMobile && !this.config.mobile.live2d);
+    return !this.settings.minimal &&
+      this.config.live2d.enabled &&
+      !this.reducedMotion &&
+      !(this.isMobile && !this.config.mobile.live2d);
   }
 
   private syncDock(): void {
     this.dock.sync({
       backgroundMode: this.background.getMode(),
       videoAvailable: this.videoAvailable,
-      companion: this.settings.live2d && this.settings.effects,
+      companion: !this.settings.minimal && this.settings.live2d && this.settings.effects,
       companionAvailable: this.companionAvailable,
     });
   }
@@ -161,6 +203,10 @@ class ExperienceApp implements BlogExperience {
   private toggleBackground(): void {
     if (this.background.getMode() === "video") this.settingsPanel.patch({ backgroundMode: "wallpaper" });
     else this.settingsPanel.patch({ backgroundMode: "video", video: true });
+  }
+
+  private toggleMinimal(): void {
+    this.settingsPanel.patch({ minimal: !this.settings.minimal });
   }
 
   private toggleCompanion(): void {
@@ -171,13 +217,13 @@ class ExperienceApp implements BlogExperience {
     // Called from the dock, she comes back to her perch even if she was carried away.
     clearCompanionPosition();
     // The companion is part of the ambient effects layer, so calling her enables both.
-    this.settingsPanel.patch({ live2d: true, effects: true });
+    this.settingsPanel.patch({ live2d: true, effects: true, minimal: false });
   }
 
   private applyEffects(): void {
     this.effects?.stop();
     this.effects = undefined;
-    if (!this.settings.effects || this.reducedMotion || this.isMobile) return;
+    if (this.settings.minimal || !this.settings.effects || this.reducedMotion || this.isMobile) return;
     this.effects = new EffectsManager(this.config);
     this.effects.start();
   }
@@ -185,6 +231,7 @@ class ExperienceApp implements BlogExperience {
   private async applyLive2D(): Promise<void> {
     const generation = ++this.live2dGeneration;
     if (
+      this.settings.minimal ||
       !this.settings.live2d ||
       !this.settings.effects ||
       !this.config.live2d.enabled ||

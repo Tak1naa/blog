@@ -34,6 +34,66 @@ export interface AnimeQuote {
   source: string;
 }
 
+export interface WallpaperItem {
+  src: string;
+  alt: string;
+}
+
+export interface VideoSource {
+  src: string;
+  type: string;
+}
+
+export interface CompanionVideoSources {
+  stretch?: string;
+  think?: string;
+  look?: string;
+}
+
+export interface LocalizedText {
+  en: string;
+  "zh-CN": string;
+}
+
+export interface ProjectMetric {
+  value: string;
+  label: LocalizedText;
+}
+
+export interface ProjectItem {
+  id: string;
+  featured: boolean;
+  year?: number;
+  status?: string;
+  tags: string[];
+  url: string;
+  metrics?: ProjectMetric[];
+  title: LocalizedText;
+  summary: LocalizedText;
+  cta: LocalizedText;
+}
+
+export interface ProjectsCatalog {
+  profile?: {
+    github?: string;
+    blogRepo?: string;
+  };
+  items: ProjectItem[];
+}
+
+export interface GiscusConfig {
+  enabled: boolean;
+  repo: string;
+  repoId: string;
+  category: string;
+  categoryId: string;
+  mapping: string;
+  strict: string;
+  reactionsEnabled: string;
+  emitMetadata: string;
+  inputPosition: "top" | "bottom";
+}
+
 export interface ExperienceConfig {
   version: number;
   site: {
@@ -46,10 +106,10 @@ export interface ExperienceConfig {
     intervalMs: number;
     transitionMs: number;
     overlayOpacity: number;
-    wallpapers: Array<{ src: string; alt: string }>;
+    wallpapers: WallpaperItem[];
     video: {
       enabled: boolean;
-      sources: Array<{ src: string; type: string }>;
+      sources: VideoSource[];
       poster: string;
       timeoutMs: number;
     };
@@ -67,7 +127,7 @@ export interface ExperienceConfig {
     modelPaths: string[];
     welcomeMessages: string[];
     idleMessages: string[];
-    videos?: Partial<Record<"stretch" | "think" | "look", string>>;
+    videos?: CompanionVideoSources;
   };
   effects: {
     enabled: boolean;
@@ -81,6 +141,8 @@ export interface ExperienceConfig {
     video: boolean;
     carousel: boolean;
   };
+  projects?: ProjectsCatalog;
+  giscus?: GiscusConfig;
   /** Optional: added by the build when locale packs exist in source/_data/locales. */
   i18n?: I18nOptions;
 }
@@ -93,6 +155,7 @@ export interface UserSettings {
   overlayOpacity: number;
   effects: boolean;
   live2d: boolean;
+  minimal?: boolean;
 }
 
 declare global {

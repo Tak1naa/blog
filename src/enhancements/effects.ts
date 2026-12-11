@@ -23,7 +23,16 @@ export class EffectsManager {
 
   refreshPage(): void {
     this.stopTypewriter();
+    this.syncSakuraForRoute();
     if (this.config.effects.typewriter && this.isHome()) this.startTypewriter();
+  }
+
+  /** Keep ambient sakura off article prose so technical reading stays distraction-free. */
+  private syncSakuraForRoute(): void {
+    if (!this.canvas) return;
+    const isReadingPage = Boolean(document.getElementById("post"));
+    this.canvas.hidden = isReadingPage;
+    this.setPaused(document.hidden || isReadingPage);
   }
 
   stop(): void {

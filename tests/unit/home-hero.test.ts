@@ -14,7 +14,7 @@ describe("build-time home hero", () => {
       },
     });
     const result = render('<div id="home_top"><div>banner</div></div>');
-    expect(result).toContain("Takina &lt;Ying&gt;");
+    expect(result).toContain('<h1 class="ff-hero-title">Takina &lt;Ying&gt;</h1>');
     expect(result).toContain('lang="ja">Itemはいつもひとつ！！');
     expect(result).toContain('lang="zh-CN">There is always only one truth!');
     expect(result).toContain("《Detective Conan》 · Conan Edogawa");

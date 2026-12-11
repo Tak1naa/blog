@@ -32,7 +32,7 @@ describe("default English dictionary", () => {
   });
 
   it("keeps every component string in the dictionary instead of inline", () => {
-    for (const file of ["bento", "dock", "music", "settings", "theme-i18n"]) {
+    for (const file of ["bento", "dock", "music", "nav-actions", "settings", "theme-i18n"]) {
       const source = readFileSync(`src/enhancements/${file}.ts`, "utf8");
       expect(source, file).not.toMatch(/aria-label="[A-Za-z]/);
       expect(source, file).not.toMatch(/(textContent|title) = "[A-Za-z]/);
@@ -232,5 +232,18 @@ describe("external locale packs", () => {
     release(new Response(JSON.stringify(pack)));
     expect(await slow).toBe(false);
     expect(i18n.getLocale()).toBe("zz");
+  });
+
+  it("auto-detects browser locale when defaultLocale is auto without persisting", async () => {
+    const zhPack = { label: "简体中文", messages: { "media.play": "播放" } };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(zhPack))));
+    vi.stubGlobal("navigator", { languages: ["zh-CN", "zh"], language: "zh-CN", userAgent: "Mozilla/5.0" });
+    await i18n.initI18n({
+      defaultLocale: "auto",
+      locales: [{ code: "zh-CN", label: "简体中文", url: "/custom/locales/zh-CN.json" }],
+    });
+    expect(i18n.getLocale()).toBe("zh-CN");
+    expect(i18n.t("media.play")).toBe("播放");
+    expect(localStorage.getItem("blog-locale:v1")).toBeNull();
   });
 });

@@ -14,7 +14,7 @@ export function prefixPath(value, base) {
 export function prefixText(text, base) {
   // Solitude's fallback helper can apply root twice to already-resolved images.
   while (text.includes(base + base.slice(1))) text = text.replaceAll(base + base.slice(1), base);
-  return text.replace(/(["'`(=])\/(custom|media|vendor|api|css|js|img|posts|archives|categories|tags|links|about|music|credits|search\.xml|404\.html|atom\.xml|sw\.js)(?=\/|["'`?#)\s]|$)/g,
+  return text.replace(/(["'`(=])\/(custom|media|vendor|api|css|js|img|posts|archives|categories|tags|projects|links|about|music|credits|search\.xml|404\.html|atom\.xml|feed\.xml|feed\.xsl|sitemap\.xml|robots\.txt|sw\.js)(?=\/|["'`?#)\s]|$)/g,
     (_match, delimiter, namespace) => `${delimiter}${base}${namespace}`);
 }
 
@@ -34,7 +34,7 @@ export function prepare(input, output, base) {
       const filename = join(directory, entry.name);
       if (entry.isSymbolicLink()) throw Error("No symlinks in deployment assets");
       if (entry.isDirectory()) walk(filename);
-      else if (/\.(html|css|js|mjs|json|xml|svg)$/.test(entry.name)) {
+      else if (/\.(html|css|js|mjs|json|xml|xsl|svg)$/.test(entry.name)) {
         const original = readFileSync(filename, "utf8");
         const text = entry.name.endsWith(".json") ? JSON.stringify(transform(JSON.parse(original)), null, 2) : prefixText(original, base);
         writeFileSync(filename, text);

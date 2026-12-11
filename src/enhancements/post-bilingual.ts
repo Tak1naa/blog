@@ -1,9 +1,9 @@
 import { getLocale, onLocaleChange, setLocale } from "./i18n";
 
 /**
- * Manages in-article bilingual sections (`[data-post-lang]`) and their header
- * switcher links (`[data-switch-lang]`), keeping the active post language in
- * sync with the site-wide i18n state and URL hash.
+ * Manages in-article and standalone-page bilingual sections (`[data-post-lang]`),
+ * their switcher links (`[data-switch-lang]`), and table-of-contents filtering
+ * so inactive language headings are hidden from `#card-toc`.
  */
 export class PostBilingualManager {
   private readonly unsubscribeLocale: () => void;
@@ -71,5 +71,27 @@ export class PostBilingualManager {
       link.classList.toggle("is-active", match);
       link.setAttribute("aria-current", match ? "true" : "false");
     });
+
+    this.syncToc();
+  }
+
+  /** Hide TOC items pointing to headings inside hidden bilingual sections. */
+  private syncToc(): void {
+    const toc = document.querySelector<HTMLElement>("#card-toc, #toc-content");
+    if (!toc) return;
+    for (const item of toc.querySelectorAll<HTMLLIElement>("li.toc-item")) {
+      const anchor = item.querySelector<HTMLAnchorElement>(":scope > a.toc-link[href^='#']");
+      const href = anchor?.getAttribute("href");
+      if (!href || href.length < 2) continue;
+      let id = href.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // Keep raw fragment when not valid percent-encoding.
+      }
+      const target = document.getElementById(id);
+      const container = target?.closest<HTMLElement>("[data-post-lang]");
+      item.hidden = Boolean(container?.hidden);
+    }
   }
 }

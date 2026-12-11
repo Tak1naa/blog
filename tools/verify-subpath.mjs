@@ -26,5 +26,8 @@ const config = JSON.parse(readFileSync(join(root, "blog/custom/config.json"), "u
 assert.equal(config.site.homePath, "/blog/");
 assert.equal(config.music.apiBase, staticSite ? "" : "/blog/api/music");
 if (staticSite) assert(existsSync(join(root, "blog/.nojekyll")), "Pages must skip Jekyll");
+for (const meta of ["blog/feed.xml", "blog/atom.xml", "blog/feed.xsl", "blog/sitemap.xml", "blog/robots.txt", "blog/projects/index.html"]) {
+  assert(existsSync(join(root, meta)), `Missing generated artifact: ${meta}`);
+}
 for (const url of [config.live2d.modelPaths[0], config.music.localTracks[0].url, ...config.background.wallpapers.map(w => w.src)]) assert(url.startsWith("/blog/"));
 console.log(`Verified ${pages} HTML pages and subpath asset/config contracts.`);

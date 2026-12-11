@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page, baseURL }) => {
   test.skip(!baseURL?.endsWith("/blog/"), "Run with the Pages configuration and artifact");
+  await page.route("https://giscus.app/**", route => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
   await page.route("**/blog/custom/config.json", async route => {
     const response = await route.fetch(); const config = await response.json();
     config.effects.sakura = false; config.effects.typewriter = false;
@@ -35,11 +36,21 @@ test("Pages preserves local music, companion video and PJAX without backend requ
   await canvas.evaluate(node => node.dataset.pagesProbe = "original");
   await page.evaluate(() => (window as unknown as { Solitude: { navigate(url: string): void } }).Solitude.navigate("/blog/posts/speedtest-architecture/"));
   await expect(page).toHaveURL(/\/blog\/posts\/speedtest-architecture\/$/, { timeout: 25000 });
-  await expect(page.locator(".ff-pages-comments a")).toHaveAttribute("href", "https://tak1na.top/blog/posts/speedtest-architecture/#post-comment");
-  await expect(page.locator(".ff-pages-comments a")).toHaveText("前往服务器版参与评论");
+  await expect(page.locator("#ff-giscus-mount")).toHaveCount(1);
+  await expect(page.locator('#ff-giscus-mount script[data-repo="Tak1naa/blog"]')).toHaveAttribute("data-repo-id", "R_kgDONJcG6w");
+  await expect(page.locator('#ff-giscus-mount script[data-repo="Tak1naa/blog"]')).toHaveAttribute("data-category-id", "DIC_kwDONJcG684DNN3p");
   await expect(page.locator("#waline-wrap")).toHaveCount(0);
+  await expect(page.locator("#post-comment")).toHaveCount(0);
   await expect(canvas).toHaveAttribute("data-pages-probe", "original");
-  await page.locator("[data-visit-stats]").scrollIntoViewIfNeeded();
+  await expect(page.locator("#card-toc .toc-item:not([hidden])")).toHaveCount(2);
+  await page.locator('[data-nav-action="lang"]').click();
+  await expect(page.locator('[data-post-lang="en"]')).toBeVisible();
+  await expect(page.locator("#card-toc .toc-item:not([hidden])")).toHaveCount(2);
+  await page.locator('[data-nav-action="minimal"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-minimal", "true");
+  await page.locator('[data-nav-action="minimal"]').click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-minimal", "true");
+  await page.locator("#footer").scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("pages-footer.png") });
   expect(api).toEqual([]); expect(errors).toEqual([]);
 });
@@ -47,11 +58,11 @@ test("Pages preserves local music, companion video and PJAX without backend requ
 test("Pages mobile reduced motion keeps the footer and avoids model or video downloads", async ({ page, baseURL }, info) => {
   test.skip(info.project.name !== "mobile"); await page.emulateMedia({ reducedMotion: "reduce" });
   const forbidden: string[] = [];
-  page.on("request", request => { if (/model3\.json|live2dcubismcore|texture_00|\.mp4|\.webm/.test(request.url())) forbidden.push(request.url()); });
+  page.on("request", request => { if (/model3\.json|live2dcubismcore|texture_00|\.mp4|\.webm|busuanzi/.test(request.url())) forbidden.push(request.url()); });
   await page.goto(baseURL!); await expect(page.locator("html")).toHaveClass(/ff-enhancements-ready/);
   await expect(page.locator(".ff-live2d-shell canvas")).toHaveCount(0);
-  await expect(page.locator("[data-visit-stats]")).toHaveCount(1);
-  await page.locator("[data-visit-stats]").scrollIntoViewIfNeeded();
+  await expect(page.locator("h1.ff-hero-title")).toHaveCount(1);
+  await page.locator("#footer").scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("pages-mobile.png") });
   expect(forbidden).toEqual([]);
 });

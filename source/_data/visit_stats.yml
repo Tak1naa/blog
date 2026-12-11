@@ -1,2 +1,5 @@
-# Shared page-view counts from Busuanzi; localhost/IP previews are not counted.
-enabled: true
+# Shared page-view counts from Busuanzi.
+# Disabled by default: cdn.busuanzi.cc/api.php currently returns HTTP 522 without
+# CORS headers on github.io, producing console errors and permanent em-dash placeholders.
+# Re-enable when a reliable CORS-enabled endpoint or self-hosted counter is configured.
+enabled: false

@@ -7,6 +7,46 @@ const mediaPath = z.string().min(1).refine(
   "config HTTP(S) URL",
 );
 
+const localizedText = z.object({
+  en: z.string().min(1),
+  "zh-CN": z.string().min(1),
+});
+
+const projectsSchema = z.object({
+  profile: z.object({
+    github: z.url().startsWith("https://").optional(),
+    blogRepo: z.url().startsWith("https://").optional(),
+  }).optional(),
+  items: z.array(z.object({
+    id: z.string().min(1),
+    featured: z.boolean().default(false),
+    year: z.number().int().optional(),
+    status: z.string().optional(),
+    tags: z.array(z.string().min(1)).default([]),
+    url: mediaPath,
+    metrics: z.array(z.object({
+      value: z.string().min(1),
+      label: localizedText,
+    })).optional(),
+    title: localizedText,
+    summary: localizedText,
+    cta: localizedText,
+  })).default([]),
+});
+
+const giscusSchema = z.object({
+  enabled: z.boolean().default(false),
+  repo: z.string().default(""),
+  repoId: z.string().default(""),
+  category: z.string().default(""),
+  categoryId: z.string().default(""),
+  mapping: z.string().default("pathname"),
+  strict: z.string().default("0"),
+  reactionsEnabled: z.string().default("1"),
+  emitMetadata: z.string().default("0"),
+  inputPosition: z.enum(["top", "bottom"]).default("bottom"),
+});
+
 const experienceSchema = z.object({
   version: z.number().int().positive(),
   site: z.object({
@@ -86,6 +126,24 @@ hexo.extend.generator.register("experience-config", function generateExperienceC
     throw new Error(`source/_data/experience.yml config:\n${issues}`);
   }
 
+  let projects;
+  if (locals.data.projects) {
+    const parsedProjects = projectsSchema.safeParse(locals.data.projects);
+    if (!parsedProjects.success) {
+      const issues = parsedProjects.error.issues
+        .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+        .join("\n");
+      throw new Error(`source/_data/projects.yml config:\n${issues}`);
+    }
+    projects = parsedProjects.data;
+  }
+
+  let giscus;
+  if (locals.data.giscus) {
+    const parsedGiscus = giscusSchema.safeParse(locals.data.giscus);
+    if (parsedGiscus.success) giscus = parsedGiscus.data;
+  }
+
   const fs = require("fs");
   const path = require("path");
   const localesDir = path.join(hexo.source_dir, "_data", "locales");
@@ -113,8 +171,10 @@ hexo.extend.generator.register("experience-config", function generateExperienceC
     path: "custom/config.json",
     data: JSON.stringify({
       ...parsed.data,
+      ...(projects ? { projects } : {}),
+      ...(giscus ? { giscus } : {}),
       i18n: {
-        defaultLocale: "en",
+        defaultLocale: "auto",
         locales: localePacks,
       },
     }, null, 2),

@@ -1,0 +1,13 @@
+# Static comments via GitHub Discussions (https://giscus.app).
+# Discussions enabled on Tak1naa/blog (R_kgDONJcG6w / Announcements).
+# Note: requires installing the giscus GitHub App on Tak1naa/blog (https://github.com/apps/giscus).
+enabled: true
+repo: Tak1naa/blog
+repoId: R_kgDONJcG6w
+category: Announcements
+categoryId: DIC_kwDONJcG684DNN3p
+mapping: pathname
+strict: "0"
+reactionsEnabled: "1"
+emitMetadata: "0"
+inputPosition: bottom

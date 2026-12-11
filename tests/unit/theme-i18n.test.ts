@@ -202,6 +202,14 @@ describe("theme DOM bindings", () => {
     await Promise.resolve();
     expect(text("#sayhi")).toBe("🌞 Good afternoon");
   });
+
+  it("formats singular English relative times cleanly", () => {
+    $("#runtimeshow").textContent = "1 days";
+    $(".post-meta-date time").textContent = "1 months ago";
+    theme.translateTheme();
+    expect(text("#runtimeshow")).toBe("1 day");
+    expect(text(".post-meta-date time")).toBe("1 month ago");
+  });
 });
 
 describe("English source contract", () => {
@@ -225,7 +233,9 @@ describe("English source contract", () => {
     expect(en()["aside.bioTagline"]).toBe(card.description);
     const groups = site.footer.group as Record<string, Record<string, string>>;
     expect(Object.keys(groups)).toEqual([en()["footer.navigation"], en()["footer.resources"]]);
-    expect(Object.keys(groups.Navigation!)).toEqual([en()["footer.archives"], en()["footer.tags"], en()["footer.about"]]);
+    expect(Object.keys(groups.Navigation!)).toEqual([
+      en()["footer.archives"], en()["footer.projects"], en()["footer.tags"], en()["footer.about"],
+    ]);
     expect(Object.keys(groups.Resources!)).toContain(en()["footer.credits"]);
   });
 

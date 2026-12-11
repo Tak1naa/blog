@@ -12,6 +12,7 @@ export function loadSettings(defaults: UserSettings): UserSettings {
       ...defaults,
       ...value,
       schema: 1,
+      minimal: Boolean(value.minimal ?? defaults.minimal ?? false),
       overlayOpacity: clamp(Number(value.overlayOpacity ?? defaults.overlayOpacity), 0, 0.85),
     };
   } catch {

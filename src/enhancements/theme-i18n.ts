@@ -1,4 +1,4 @@
-import { en, t, translateDom, type TranslationKey, type TranslationParams } from "./i18n";
+import { en, getLocale, t, translateDom, type TranslationKey, type TranslationParams } from "./i18n";
 
 /**
  * Translates the static markup Hexo + Solitude render (navbar, category bar,
@@ -25,7 +25,7 @@ const ATTRIBUTES: Slot[] = ["title", "heotip", "alt"];
 
 const NAV_MENU: TranslationKey[] = [
   "nav.home", "nav.articles", "nav.archives", "nav.categories", "nav.tags",
-  "nav.community", "nav.links", "nav.profile", "nav.music", "nav.about",
+  "nav.projects", "nav.community", "nav.links", "nav.profile", "nav.music", "nav.about",
 ];
 const TIME: TranslationKey[] = ["time.justNow", "time.minutesAgo", "time.hoursAgo", "time.daysAgo", "time.monthsAgo"];
 
@@ -69,7 +69,7 @@ export const THEME_BINDINGS: ThemeBinding[] = [
   { selector: "#recent-posts .recent-post-info-top-tips > span.original", keys: ["post.new"] },
   { selector: "#recent-posts .recent-post-info-top-tips > .unvisited-post", keys: ["post.unread"] },
   { selector: "#st-footer .footer-title", keys: ["footer.navigation", "footer.resources"] },
-  { selector: "#st-footer .footer-item", keys: ["footer.archives", "footer.tags", "footer.about", "footer.credits"] },
+  { selector: "#st-footer .footer-item", keys: ["footer.archives", "footer.projects", "footer.tags", "footer.about", "footer.credits"] },
   { selector: "#footer_mini_logo, #footer_mini_logo img", attributesOnly: true, keys: ["nav.backToTop"] },
   { selector: "#footer-bar .copyright", keys: ["footer.copyright"] },
   { selector: "#footer-bar .beian-group > .footer-bar-link", keys: ["footer.framework", "footer.theme"] },
@@ -144,6 +144,15 @@ function tagName(slot: Slot): string {
   return `data-theme-i18n-${slot}`;
 }
 
+function formatEnglishSingular(key: TranslationKey, value: string, params?: TranslationParams): string {
+  if (getLocale() !== "en" || String(params?.count ?? "") !== "1") return value;
+  if (key === "time.minutesAgo") return value.replace(/\bminutes\b/, "minute");
+  if (key === "time.hoursAgo") return value.replace(/\bhours\b/, "hour");
+  if (key === "time.daysAgo" || key === "aside.daysUnit") return value.replace(/\bdays\b/, "day");
+  if (key === "time.monthsAgo") return value.replace(/\bmonths\b/, "month");
+  return value;
+}
+
 function translateSlot(element: Element, slot: Slot, keys: readonly TranslationKey[], label?: Element | Text): void {
   const raw = read(element, slot, label);
   if (raw === null) return;
@@ -171,7 +180,7 @@ function translateSlot(element: Element, slot: Slot, keys: readonly TranslationK
     }
   }
 
-  const value = t(key, params);
+  const value = formatEnglishSingular(key, t(key, params), params);
   if (raw !== value) write(element, slot, value, label);
   let slots = rendered.get(element);
   if (!slots) rendered.set(element, slots = new Map());
@@ -211,7 +220,10 @@ export class ThemeTranslator {
 
   refresh(): void {
     translateTheme();
-    document.querySelectorAll(".ff-pages-comments").forEach(translateDom);
+    document.querySelectorAll(".ff-pages-comments, .ff-post-reading-meta, .ff-archive-heading").forEach(translateDom);
+    document.querySelectorAll<HTMLElement>("#card-toc .item-headline > span").forEach((heading) => {
+      heading.textContent = t("post.toc");
+    });
     // PJAX swaps #body-wrap, so re-target the observer at the current nodes.
     this.observer.disconnect();
     for (const node of document.querySelectorAll(THEME_WRITTEN)) {
