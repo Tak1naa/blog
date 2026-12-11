@@ -32,6 +32,7 @@ for (const meta of ["blog/feed.xml", "blog/atom.xml", "blog/feed-style.xml", "bl
 const allWallpapers = [...config.background.wallpapers, ...(config.background.lightWallpapers ?? [])];
 for (const url of [config.live2d.modelPaths[0], config.music.localTracks[0].url, ...allWallpapers.map(w => w.src)]) {
   assert(url.startsWith("/blog/"));
-  assert(existsSync(resolve(root, "." + decodeURIComponent(url))), `Missing configured media: ${url}`);
+  const cleanPath = decodeURIComponent(url.split(/[?#]/)[0]);
+  assert(existsSync(resolve(root, "." + cleanPath)), `Missing configured media: ${url}`);
 }
 console.log(`Verified ${pages} HTML pages and subpath asset/config contracts.`);
