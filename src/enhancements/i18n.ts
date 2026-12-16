@@ -131,6 +131,12 @@ export interface TranslationSchema {
   "nav.rss": string;
   "nav.minimalOn": string;
   "nav.minimalOff": string;
+  "nav.menuOpen": string;
+  "nav.menuClose": string;
+  "nav.minimalShort": string;
+  "nav.rssShort": string;
+  "nav.randomShort": string;
+  "nav.searchShort": string;
 
   // Mobile sidebar.
   "sidebar.function": string;
@@ -328,6 +334,12 @@ export const en: TranslationSchema = {
   "nav.rss": "Atom / RSS Feed",
   "nav.minimalOn": "Enable Minimal Reading Mode",
   "nav.minimalOff": "Exit Minimal Reading Mode",
+  "nav.menuOpen": "Open menu",
+  "nav.menuClose": "Close menu",
+  "nav.minimalShort": "Minimal Mode",
+  "nav.rssShort": "RSS Feed",
+  "nav.randomShort": "Random Post",
+  "nav.searchShort": "Search",
 
   "sidebar.function": "Function",
   "sidebar.displayMode": "Display mode",

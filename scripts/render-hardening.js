@@ -1,12 +1,15 @@
 "use strict";
 
-const { readFileSync } = require("node:fs");
-const { join } = require("node:path");
-const iconNames = ["dice-d6", "magnifying-glass", "bars", "arrow-up"];
-const icons = new Map(iconNames.map(name => [name, readFileSync(join(hexo.source_dir,
-  `vendor/fontawesome-7.3.0/svgs/solid/${name}.svg`), "utf8")
-  .replace(/<!--[\s\S]*?-->/g, "")
-  .replace("<svg ", '<svg aria-hidden="true" focusable="false" ')]));
+const lucide = (body) =>
+  `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+
+// Uniform Lucide v1.93.0 (ISC) stroke glyphs replacing heavy FA7 solid icons.
+const icons = new Map([
+  ["dice-d6", lucide('<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>')],
+  ["magnifying-glass", lucide('<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>')],
+  ["bars", lucide('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>')],
+  ["arrow-up", lucide('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>')],
+]);
 
 const MINIMAL_BOOT_SCRIPT =
   '<script>(function(){try{var raw=localStorage.getItem("blog-experience:v1");' +

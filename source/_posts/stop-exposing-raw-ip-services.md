@@ -10,7 +10,6 @@ tags:
   - TLS
   - Cloudflare
   - Security
-cover: /media/takina/night-action.jpg
 comments: true
 description: 为什么不要把公网裸 IP 和未防护的后端端口直接暴露在互联网上：全网 IPv4 扫描、自动化漏洞探测、Let's Encrypt 裸 IP 短命证书与 CT 日志、以及域名 + 反向代理 + Cloudflare Tunnel 的基本部署底线。
 ---

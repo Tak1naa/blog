@@ -1,4 +1,5 @@
 import { Howl, Howler } from "howler";
+import { ICONS } from "./icons";
 import { onLocaleChange, t, translateDom } from "./i18n";
 import { lyricAt, parseLrc, type LyricLine } from "./lrc";
 import { loadMusicState, saveMusicState, type MusicState } from "./storage";
@@ -47,10 +48,10 @@ export class MusicPlayer {
         <div class="ff-music-lyric" aria-live="polite" data-i18n="music.ready"></div>
         <input class="ff-music-progress" type="range" min="0" max="1000" value="0" data-i18n-attr="aria-label:music.progress">
         <div class="ff-music-controls">
-          <button type="button" data-action="previous" data-i18n-attr="aria-label:music.previous">⏮</button>
-          <button type="button" data-action="toggle">▶</button>
-          <button type="button" data-action="next" data-i18n-attr="aria-label:music.next">⏭</button>
-          <button type="button" data-action="order" data-i18n-attr="aria-label:music.order.toggle">↻</button>
+          <button type="button" data-action="previous" data-i18n-attr="aria-label:music.previous">${ICONS.skipBack}</button>
+          <button type="button" data-action="toggle">${ICONS.play}</button>
+          <button type="button" data-action="next" data-i18n-attr="aria-label:music.next">${ICONS.skipForward}</button>
+          <button type="button" data-action="order" data-i18n-attr="aria-label:music.order.toggle">${ICONS.repeat}</button>
           <input class="ff-music-volume" type="range" min="0" max="100" data-i18n-attr="aria-label:music.volume">
         </div>
       </div>
@@ -323,14 +324,22 @@ export class MusicPlayer {
   private renderToggle(playing = this.sound?.playing() ?? false): void {
     const button = this.root.querySelector<HTMLButtonElement>("[data-action=toggle]");
     if (!button) return;
-    button.textContent = playing ? "⏸" : "▶";
+    button.innerHTML = playing ? ICONS.pause : ICONS.play;
     button.setAttribute("aria-label", t(playing ? "media.pause" : "media.play"));
   }
 
   private renderOrder(): void {
     const button = this.root.querySelector<HTMLElement>("[data-action=order]");
     const mode = t(`music.order.${this.state.order}` as const);
-    if (button) button.title = t("music.order.current", { mode });
+    if (!button) return;
+    const iconMap = {
+      loop: ICONS.repeat,
+      single: ICONS.repeatOne,
+      random: ICONS.shuffle,
+      list: ICONS.listOrdered,
+    } as const;
+    button.innerHTML = iconMap[this.state.order];
+    button.title = t("music.order.current", { mode });
   }
 
   private renderLyric(seek: number): void {

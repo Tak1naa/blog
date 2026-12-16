@@ -1,4 +1,5 @@
 import { getLocale, listLocales, onLocaleChange, onLocalesChange, setLocale, translateDom } from "./i18n";
+import { ICONS } from "./icons";
 import { saveSettings } from "./storage";
 import type { UserSettings } from "./types";
 
@@ -12,7 +13,7 @@ export class SettingsPanel {
   ) {
     this.root.className = "ff-settings";
     this.root.innerHTML = `
-      <button class="ff-settings-trigger" type="button" data-i18n-attr="aria-label:settings.trigger" aria-expanded="false">✦</button>
+      <button class="ff-settings-trigger" type="button" data-i18n-attr="aria-label:settings.trigger" aria-expanded="false">${ICONS.slidersHorizontal}</button>
       <div class="ff-settings-panel" hidden>
         <strong data-i18n="settings.title"></strong>
         <label><span data-i18n="settings.minimal"></span><input type="checkbox" data-setting="minimal"></label>

@@ -10,7 +10,6 @@ tags:
   - OpenWrt
   - Networking
   - AdGuardHome
-cover: /media/takina/night-action.jpg
 comments: true
 description: 有线校园网环境下从零搭建 Proxmox VE + OpenWrt 软路由全流程：网桥规划、Dr.COM 自动认证、nftables NAT、系统盘 /overlay 扩容、AdGuardHome DNS 加密及开机自启保活。
 ---

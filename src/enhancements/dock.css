@@ -69,6 +69,10 @@
   transition: background-color 160ms ease, color 160ms ease;
 }
 
+.ff-dock button svg {
+  display: block;
+}
+
 .ff-dock button:hover { background: var(--ff-dock-hover); }
 
 .ff-dock button[aria-pressed="true"] { color: var(--ff-bento-accent); }

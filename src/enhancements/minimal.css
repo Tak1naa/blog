@@ -129,6 +129,32 @@ html[data-minimal="true"] .layout--home .recent-post-item .post_cover {
 
 html[data-minimal="true"] .layout--home #recent-posts > .recent-post-item {
   min-height: 0;
+  height: auto !important;
+}
+
+html[data-minimal="true"] .layout--home .recent-post-item > .recent-post-info {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto !important;
+  padding: 18px 20px !important;
+  gap: 10px;
+}
+
+html[data-minimal="true"] .layout--home .recent-post-item .recent-post-info-top-tips {
+  margin-top: 0 !important;
+}
+
+html[data-minimal="true"] .ff-mobile-dropdown {
+  background: var(--ff-min-surface) !important;
+  border-color: var(--ff-min-border) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 10%) !important;
+  color: var(--ff-min-ink) !important;
+}
+
+html[data-minimal="true"] .ff-mobile-dd-item {
+  background: var(--ff-min-subtle) !important;
+  border-color: var(--ff-min-border) !important;
 }
 
 html[data-minimal="true"] .post #page-header.post-bg {

@@ -85,14 +85,34 @@ page:
   archives: 0
   default:
     cover:
+      - /media/takina/daylight-sky.jpg
+      - /media/takina/daylight-cafe.jpg
+      - /media/takina/daylight-op.jpg
+      - /media/takina/daylight-tower.jpg
+      - /media/takina/daylight-pastel.jpg
+      - /media/takina/daylight-room.jpg
       - /media/takina/aquarium.jpg
       - /media/takina/night-action.jpg
+      - /media/takina/night-river.jpg
+      - /media/takina/night-dusk.jpg
+      - /media/takina/night-aim.jpg
+      - /media/takina/night-evening.jpg
 
 post:
   default:
     cover:
+      - /media/takina/daylight-sky.jpg
+      - /media/takina/daylight-cafe.jpg
+      - /media/takina/daylight-op.jpg
+      - /media/takina/daylight-tower.jpg
+      - /media/takina/daylight-pastel.jpg
+      - /media/takina/daylight-room.jpg
       - /media/takina/aquarium.jpg
       - /media/takina/night-action.jpg
+      - /media/takina/night-river.jpg
+      - /media/takina/night-dusk.jpg
+      - /media/takina/night-aim.jpg
+      - /media/takina/night-evening.jpg
     locate: Global
     copyright:
       enable: true

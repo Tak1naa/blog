@@ -13,8 +13,29 @@ for (const width of [1365, 393]) {
     await expect(page.locator("html")).toHaveClass(/ff-enhancements-ready/);
     await expect(page.locator(".ff-live2d-shell canvas")).toHaveCount(0);
     expect(modelRequests).toEqual([]);
-    await expect(page.locator("#nav-right .fa-dice-d6 svg")).toBeVisible();
-    await expect(page.locator("#nav-right .fa-magnifying-glass svg")).toBeVisible();
+    if (width > 768) {
+      await expect(page.locator("#nav-right .fa-dice-d6 svg")).toBeVisible();
+      await expect(page.locator("#nav-right .fa-magnifying-glass svg")).toBeVisible();
+    } else {
+      const langBox = (await page.locator('#nav-left [data-nav-action="lang"]').boundingBox())!;
+      const brandBox = (await page.locator('#nav [id="blog_name"]').boundingBox())!;
+      const themeBox = (await page.locator('#nav-right [data-nav-action="theme"]').boundingBox())!;
+      const menuBox = (await page.locator('#nav-right [data-nav-action="mobile-menu"]').boundingBox())!;
+      expect(langBox.x + langBox.width).toBeLessThanOrEqual(brandBox.x);
+      expect(brandBox.x + brandBox.width).toBeLessThanOrEqual(themeBox.x);
+      expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(12);
+      expect(themeBox.x + themeBox.width).toBeLessThanOrEqual(menuBox.x + 2);
+      await page.locator('[data-nav-action="mobile-menu"]').click();
+      await expect(page.locator("#ff-mobile-dropdown")).toBeVisible();
+      await expect(page.locator('#ff-mobile-dropdown [data-dd-action="search"]')).toBeVisible();
+      await expect(page.locator('#ff-mobile-dropdown [data-dd-action="random"]')).toBeVisible();
+      await page.locator('[data-nav-action="mobile-menu"]').click();
+      await expect(page.locator("#ff-mobile-dropdown")).toBeHidden();
+    }
+    const firstTitle = page.locator("#recent-posts .recent-post-item .article-title").first();
+    await firstTitle.scrollIntoViewIfNeeded();
+    await expect(firstTitle).toBeVisible();
+    expect((await firstTitle.boundingBox())!.height).toBeGreaterThan(16);
     const cover = page.locator(".post_cover").first();
     await cover.scrollIntoViewIfNeeded();
     await expect.poll(() => cover.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);

@@ -10,7 +10,6 @@ tags:
   - CLI
   - TUI
   - Linux
-cover: /media/takina/aquarium.jpg
 comments: true
 description: 用 Rust 从底层重构的交大自由行轻量终端版（CLI + TUI）：零外部运行库，三端安装包 3.5–6.6 MiB、Linux 静态单文件约 9 MiB，支持课表、邮箱、作业提交下载、GPA、空教室、课件与大物实验。
 ---

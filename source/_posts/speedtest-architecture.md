@@ -9,7 +9,6 @@ tags:
   - Networking
   - WebWorker
   - Architecture
-cover: /media/takina/aquarium.jpg
 comments: true
 description: Engineering design of a lightweight browser-based speedtest service utilizing Web Workers, HAProxy TLS termination, and Redis rate-limiting.
 ---

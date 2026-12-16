@@ -80,12 +80,12 @@ test("category article banners have space inside the outer glass panel", async (
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1440, 613, 393]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/categories/%E9%9A%8F%E7%AC%94/");
+    await page.goto("/categories/Infrastructure/");
     const panel = page.locator("#category");
     const card = panel.locator(".recent-post-item").first();
     await expect(page.locator("html")).toHaveClass(/ff-enhancements-ready/);
     await card.scrollIntoViewIfNeeded();
-    await expect(card.locator("img")).toHaveAttribute("src", "/media/takina/aquarium.jpg");
+    await expect(card.locator("img")).toHaveAttribute("src", /\/media\/takina\/(?:aquarium|night-[a-z-]+|daylight-[a-z-]+)\.jpg$/);
     await page.waitForTimeout(600);
     const outer = (await panel.boundingBox())!;
     const inner = (await card.boundingBox())!;

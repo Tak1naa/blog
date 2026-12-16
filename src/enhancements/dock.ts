@@ -1,4 +1,5 @@
 import { onLocaleChange, t, translateDom } from "./i18n";
+import { ICONS } from "./icons";
 import type { MusicPlayer, MusicSnapshot } from "./music";
 import type { BackgroundMode } from "./types";
 
@@ -49,17 +50,17 @@ export class Dock {
     this.root.dataset.i18nAttr = "aria-label:dock.label";
     this.root.innerHTML = `
       <div class="ff-dock-slot ff-dock-audio" data-slot="audio">
-        <button type="button" data-dock="play" data-i18n-attr="aria-label:media.play">▶</button>
+        <button type="button" data-dock="play" data-i18n-attr="aria-label:media.play">${ICONS.play}</button>
         <div class="ff-dock-marquee"><span></span></div>
         <button type="button" data-dock="expand" data-i18n-attr="aria-label:media.openPlayer"
-          aria-controls="ff-music-player" aria-expanded="false">⌃</button>
+          aria-controls="ff-music-player" aria-expanded="false">${ICONS.chevronUp}</button>
       </div>
       <div class="ff-dock-slot" data-slot="atmosphere">
-        <button type="button" data-dock="background" data-i18n-attr="aria-label:dock.background.label" aria-pressed="false">◉</button>
-        <button type="button" data-dock="theme" data-i18n-attr="aria-label:dock.theme.label" aria-pressed="false">☾</button>
+        <button type="button" data-dock="background" data-i18n-attr="aria-label:dock.background.label" aria-pressed="false">${ICONS.image}</button>
+        <button type="button" data-dock="theme" data-i18n-attr="aria-label:dock.theme.label" aria-pressed="false">${ICONS.moonStar}</button>
       </div>
       <div class="ff-dock-slot" data-slot="top">
-        <button type="button" data-dock="top" data-i18n-attr="aria-label:dock.top">↑</button>
+        <button type="button" data-dock="top" data-i18n-attr="aria-label:dock.top">${ICONS.arrowUp}</button>
       </div>
       <div class="ff-dock-slot" data-slot="companion">
         <button type="button" data-dock="companion" data-i18n-attr="aria-label:dock.companion.label" aria-pressed="false">
@@ -105,7 +106,7 @@ export class Dock {
     if (background) {
       const video = state.backgroundMode === "video";
       background.disabled = !state.videoAvailable;
-      background.textContent = video ? "◉" : "▦";
+      background.innerHTML = video ? ICONS.film : ICONS.image;
       background.setAttribute("aria-pressed", String(video));
       background.title = t(state.videoAvailable
         ? (video ? "dock.background.video" : "dock.background.wallpaper")
@@ -207,7 +208,7 @@ export class Dock {
     if (!snapshot) return;
     const play = this.button("play");
     if (play) {
-      play.textContent = snapshot.playing ? "⏸" : "▶";
+      play.innerHTML = snapshot.playing ? ICONS.pause : ICONS.play;
       play.setAttribute("aria-label", t(snapshot.playing ? "media.pause" : "media.play"));
     }
     const expand = this.button("expand");
@@ -249,7 +250,7 @@ export class Dock {
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
     const theme = this.button("theme");
     if (!theme) return;
-    theme.textContent = dark ? "☾" : "☀";
+    theme.innerHTML = dark ? ICONS.sunMedium : ICONS.moonStar;
     theme.setAttribute("aria-pressed", String(dark));
     theme.title = t(dark ? "dock.theme.toLight" : "dock.theme.toDark");
   }

@@ -1,4 +1,5 @@
 import { getLocale, onLocaleChange, t, translateDom } from "./i18n";
+import { ICONS } from "./icons";
 import type { MusicPlayer, MusicSnapshot } from "./music";
 import type { LocalizedText, ProjectItem, ProjectsCatalog } from "./types";
 
@@ -149,7 +150,7 @@ export class BentoGrid {
           <span class="ff-bento-muted" data-bento="artists"></span>
         </div>
         <div class="ff-bento-audio-controls">
-          <button type="button" data-bento="play">▶</button>
+          <button type="button" data-bento="play">${ICONS.play}</button>
           <button type="button" data-bento="open" aria-controls="ff-music-player" aria-expanded="false" data-i18n="bento.audio.player"></button>
         </div>
       </article>
@@ -291,7 +292,7 @@ export class BentoGrid {
     audio.dataset.state = snapshot.playing ? "playing" : "idle";
     title.textContent = snapshot.title;
     artists.textContent = snapshot.artists || t(snapshot.playing ? "bento.audio.playing" : "bento.audio.paused");
-    play.textContent = snapshot.playing ? "⏸" : "▶";
+    play.innerHTML = snapshot.playing ? ICONS.pause : ICONS.play;
     play.setAttribute("aria-label", t(snapshot.playing ? "media.pause" : "media.play"));
     open.setAttribute("aria-expanded", String(snapshot.open));
     open.setAttribute("aria-label", t(snapshot.open ? "media.closePlayer" : "media.openPlayer"));

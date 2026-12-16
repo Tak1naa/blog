@@ -72,6 +72,15 @@ test("Pages mobile reduced motion keeps the footer and avoids model or video dow
   await page.goto(baseURL!); await expect(page.locator("html")).toHaveClass(/ff-enhancements-ready/);
   await expect(page.locator(".ff-live2d-shell canvas")).toHaveCount(0);
   await expect(page.locator("h1.ff-hero-title")).toHaveCount(1);
+  const langBox = (await page.locator('#nav-left [data-nav-action="lang"]').boundingBox())!;
+  const brandBox = (await page.locator('#nav [id="blog_name"]').boundingBox())!;
+  const rightBox = (await page.locator("#nav-right").boundingBox())!;
+  expect(langBox.x + langBox.width).toBeLessThanOrEqual(brandBox.x);
+  expect(brandBox.x + brandBox.width).toBeLessThanOrEqual(rightBox.x);
+  const firstPostTitle = page.locator("#recent-posts .recent-post-item .article-title").first();
+  await firstPostTitle.scrollIntoViewIfNeeded();
+  await expect(firstPostTitle).toBeVisible();
+  expect((await firstPostTitle.boundingBox())!.height).toBeGreaterThan(16);
   await page.locator("#footer").scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("pages-mobile.png") });
   expect(forbidden).toEqual([]);

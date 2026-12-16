@@ -13,6 +13,7 @@ describe("native image and critical icon rendering", () => {
     const output = render(input);
     expect(output).toContain('class="ff-svg-icon solitude fas fa-bars"');
     expect(output).toContain('<svg aria-hidden="true"');
+    expect(output).toContain('fill="none" stroke="currentColor" stroke-width="1.85"');
     expect(output).toContain('<button type="button"');
     expect(output).toContain('width="400" height="400"');
     expect(output).not.toContain("data-lazy-src");
