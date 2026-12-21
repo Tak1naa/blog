@@ -8,10 +8,10 @@
   "cmo3FileFormatVersion": "500000005",
   "canvas": {"width":1024,"height":1536},
   "config": {"atlasSize":2048,"meshSpacing":64,"headTurnStrength":0.045,"bodyStrength":0.025,"meshOnly":false,"generateDeformers":true,"exportMotions":true},
-  "faceRig": {"algorithm":"perspective-parallelogram-nine-pose-v2","angleX":[-45,0,45],"angleY":[-30,0,30],"initialAngleZ":0.0,"centerX":506.58002,"centerY":500.7328,"radiusX":326.06,"radiusY":251.81279},
+  "faceRig": {"algorithm":"perspective-parallelogram-nine-pose-v2","angleX":[-45,0,45],"angleY":[-30,0,30],"initialAngleZ":0.0,"centerX":510.295,"centerY":509.18323,"radiusX":330.94498,"radiusY":258.70325},
   "deformerHierarchy": {"head":"DeformHeadContainer","face":"DeformFaceNinePose","frontHair":["DeformHairFrontFollow","DeformHairFrontPhysics"],"backHair":["DeformHairBackFollow","DeformHairBackPhysics"]},
-  "physics": {"enabled":true,"frontHair":true,"backHair":true,"eyeJelly":false,"groups":["PhysicsHairBack","PhysicsHairFront"]},
-  "summary": {"layers":11,"drawables":11,"deformers":14,"parameters":18,"atlasPages":1},
+  "physics": {"enabled":true,"frontHair":true,"backHair":true,"eyeJelly":true,"groups":["PhysicsHairBack","PhysicsHairFront","PhysicsEyeJelly"]},
+  "summary": {"layers":17,"drawables":17,"deformers":21,"parameters":18,"atlasPages":1},
   "layers": [
     {"source":"back hair","type":"preset","tag":"back hair","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshBackHair"},
   {"source":"topwear body","type":"preset","tag":"topwear","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshTopwear"},
@@ -19,11 +19,17 @@
   {"source":"face","type":"preset","tag":"face","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshFace"},
   {"source":"eyewhite-r","type":"preset","tag":"eyewhite","side":"RIGHT","parameter":"","switchId":0,"drawable":"ArtMeshEyewhiteR"},
   {"source":"eyewhite-l","type":"preset","tag":"eyewhite","side":"LEFT","parameter":"","switchId":0,"drawable":"ArtMeshEyewhiteL"},
+  {"source":"iris-r","type":"preset","tag":"irides","side":"RIGHT","parameter":"","switchId":0,"drawable":"ArtMeshIridesR"},
+  {"source":"iris-l","type":"preset","tag":"irides","side":"LEFT","parameter":"","switchId":0,"drawable":"ArtMeshIridesL"},
+  {"source":"eyelash-r","type":"preset","tag":"eyelash","side":"RIGHT","parameter":"","switchId":0,"drawable":"ArtMeshEyelashR"},
+  {"source":"eyelash-l","type":"preset","tag":"eyelash","side":"LEFT","parameter":"","switchId":0,"drawable":"ArtMeshEyelashL"},
+  {"source":"eyebrow-r","type":"preset","tag":"eyebrow","side":"RIGHT","parameter":"","switchId":0,"drawable":"ArtMeshEyebrowR"},
+  {"source":"eyebrow-l","type":"preset","tag":"eyebrow","side":"LEFT","parameter":"","switchId":0,"drawable":"ArtMeshEyebrowL"},
   {"source":"mouth close","type":"preset","tag":"mouth_close","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshMouthClose"},
   {"source":"mouth open / Upper lip outline","type":"preset","tag":"mouth_open","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshMouthOpen_lip_0"},
   {"source":"mouth open / Lower lip outline","type":"preset","tag":"mouth_open","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshMouthOpen_lip_1"},
   {"source":"mouth open","type":"preset","tag":"mouth_open","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshMouthOpen"},
   {"source":"front hair","type":"preset","tag":"front hair","side":"NONE","parameter":"","switchId":0,"drawable":"ArtMeshFrontHair"}
   ],
-  "warnings": ["Duplicate layer names detected: eyewhite; stable layer IDs were used to distinguish them."]
+  "warnings": ["Duplicate layer names detected: eyewhite, iris, eyelash, eyebrow; stable layer IDs were used to distinguish them."]
 }

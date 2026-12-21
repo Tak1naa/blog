@@ -197,7 +197,10 @@ export class Live2DManager {
       isPerched: () => this.perched,
       perch: value => this.setPerched(value),
       dock: () => this.options.perch?.() ?? null,
-      expression: name => { instance.l2d?.setExpression?.(name); root.dataset.expression = name; },
+      expression: (name, visual = true) => {
+        if (visual) instance.l2d?.setExpression?.(name);
+        root.dataset.expression = name;
+      },
       pose: (params, joints, mouth, light) => {
         instance.l2d?.setParams?.(params);
         this.doll?.pose(joints, mouth);

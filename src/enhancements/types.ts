@@ -48,6 +48,10 @@ export interface CompanionVideoSources {
   stretch?: string;
   think?: string;
   look?: string;
+  wave?: string;
+  doze?: string;
+  pout?: string;
+  surprised?: string;
 }
 
 export interface LocalizedText {

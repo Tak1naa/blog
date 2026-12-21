@@ -62,6 +62,25 @@ test("companion video actions use real alpha, reset, and keep one model", async 
   expect(errors).toEqual([]);
 });
 
+test("companion extended video actions use real alpha, reset, and keep one model", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop"); const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
+  await open(page);
+  for (const action of ["wave", "doze", "pout", "surprised"]) {
+    await choose(page, action);
+    await expect(shell(page)).toHaveClass(/is-video-playing/, { timeout: 10000 });
+    await expect(shell(page)).toHaveAttribute("data-video-action", action);
+    expect(await page.locator(".ff-companion-video").evaluate((video: HTMLVideoElement) => {
+      const probe = document.createElement("canvas"); probe.width = probe.height = 1;
+      const ctx = probe.getContext("2d")!; ctx.drawImage(video, 0, 0, 1, 1, 0, 0, 1, 1);
+      return ctx.getImageData(0, 0, 1, 1).data[3];
+    })).toBe(0);
+    await expect(canvas(page)).toHaveCount(1);
+    await expect(shell(page)).not.toHaveClass(/is-video-playing/, { timeout: 11000 });
+    await expect(shell(page)).toHaveAttribute("data-action", "idle");
+  }
+  expect(errors).toEqual([]);
+});
+
 test("companion random actions and PJAX navigation preserve a single companion", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop"); await page.clock.install(); await open(page);
   await choose(page, "random"); await page.clock.fastForward(27_000);

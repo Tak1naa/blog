@@ -63,8 +63,12 @@ live2d:
     stretch: /media/companion/stretch-v1.webm
     think: /media/companion/think-v1.webm
     look: /media/companion/look-v1.webm
+    wave: /media/companion/wave-v1.webm
+    doze: /media/companion/doze-v1.webm
+    pout: /media/companion/pout-v1.webm
+    surprised: /media/companion/surprised-v1.webm
   modelPaths:
-    - /media/live2d/takina-chibi/takina-chibi.model3.json?v=reference-278fdeef1009
+    - /media/live2d/takina-chibi/takina-chibi.model3.json?v=reference-929d4a99264e
   welcomeMessages:
     - Welcome to Takina Studio!
     - Stay curious every day.

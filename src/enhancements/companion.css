@@ -16,6 +16,7 @@
 
 .ff-live2d-shell > .ff-companion-video {
   position: absolute;
+  z-index: 1;
 
   /* Match the 624×696 clips' visible silhouette to Live2D, including padding.
      Keep sizing separate from the transform shared by drag and jelly motions. */
@@ -25,12 +26,24 @@
   object-fit: contain;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 160ms ease-out;
+  transition: opacity 80ms ease-out;
 }
 
-.ff-live2d-shell canvas { transition: opacity 160ms ease-out; }
-.ff-live2d-shell.is-video-playing canvas { opacity: 0; }
-.ff-live2d-shell.is-video-playing > .ff-companion-video { opacity: 1; }
+/* Keep the lower Live2D canvas at opacity 1 while the upper video fades in or
+   out so combined alpha stays 1.0 with zero dip or blank flash on handoff. */
+.ff-live2d-shell canvas {
+  opacity: 1;
+  transition: opacity 0ms linear 0ms;
+}
+
+.ff-live2d-shell.is-video-playing canvas {
+  opacity: 0;
+  transition: opacity 0ms linear 80ms;
+}
+
+.ff-live2d-shell.is-video-playing > .ff-companion-video {
+  opacity: 1;
+}
 
 .ff-companion-bubble {
   position: absolute;

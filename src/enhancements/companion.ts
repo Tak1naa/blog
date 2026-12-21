@@ -13,7 +13,7 @@ interface Hooks {
   isPerched(): boolean;
   perch(value: boolean): void;
   dock(): DOMRect | null;
-  expression(name: string): void;
+  expression(name: string, visual?: boolean): void;
   pose(params: Record<string, number>, joints: DollPose, mouth: number, light: number): void;
 }
 interface Drag { id: number; start: Point; origin: Point; moved: boolean; sling: boolean; trail: TrailPoint[] }
@@ -37,6 +37,7 @@ export class CompanionInteractions {
   private idleTimer?: number;
   private bubbleTimer?: number;
   private action?: Action;
+  private videoFallback = false;
   private actionStarted = 0;
   private actionUntil = 0;
   private lastAction?: Action;
@@ -124,7 +125,7 @@ export class CompanionInteractions {
         this.hooks.perch(false); const direction = this.root.offsetLeft > window.innerWidth / 2 ? -1 : 1;
         this.flight = { x: this.root.offsetLeft, y: this.root.offsetTop, vx: direction * 120, vy: -20 }; this.wake();
       } else if (this.state.random) {
-        const options: Action[] = ["stretch", "think", "look", "wink", "doze", "happy"].filter(value => value !== this.lastAction) as Action[];
+        const options: Action[] = ["stretch", "think", "look", "wave", "doze", "wink", "happy"].filter(value => value !== this.lastAction) as Action[];
         void this.playAction(options[Math.floor(Math.random() * options.length)]!);
       } else this.scheduleIdle();
     }, 16_000 + Math.random() * 10_000);
@@ -135,8 +136,8 @@ export class CompanionInteractions {
     this.bubble.textContent = message; this.bubble.hidden = false;
     this.bubbleTimer = window.setTimeout(() => { this.bubble.hidden = true; }, 5000);
   }
-  private cancelAction(): void {
-    this.generation++; this.action = undefined; this.actionUntil = 0; this.video.cancel();
+  private cancelAction(immediate = false): void {
+    this.generation++; this.action = undefined; this.videoFallback = false; this.actionUntil = 0; this.video.cancel(immediate);
     this.root.dataset.action = this.sleeping ? "sleep" : "idle";
     this.hooks.expression(this.sleeping ? "sleepy" : "neutral");
   }
@@ -145,15 +146,22 @@ export class CompanionInteractions {
     if (!this.ready || this.destroyed || document.hidden || this.drag || this.flight) return;
     if (this.sleeping) this.setSleeping(false);
     this.cancelAction(); const generation = this.generation;
-    this.action = this.lastAction = action; this.actionStarted = performance.now(); this.actionUntil = this.actionStarted + 4500;
+    this.action = this.lastAction = action; this.videoFallback = false; this.actionStarted = performance.now(); this.actionUntil = this.actionStarted + 4500;
     this.root.dataset.action = action;
     const expressions: Record<Action, string> = { stretch: "smile", think: "curious", look: "curious", wink: "wink", doze: "sleepy", happy: "laugh", wave: "smile", surprised: "surprised", pout: "pout", speaking: "speaking" };
-    this.hooks.expression(expressions[action]);
-    if (["stretch", "think", "look"].includes(action)) {
+    const hasVideo = this.video.has(action);
+    // Keep Live2D visually neutral while loading/playing a video so it matches frame 0 and final frame without expression flicker.
+    this.hooks.expression(expressions[action], !hasVideo);
+    if (hasVideo) {
       this.actionUntil = this.actionStarted + 16_000;
-      const started = await this.video.play(action as "stretch" | "think" | "look");
+      const started = await this.video.play(action);
       if (generation !== this.generation || this.destroyed) return;
-      if (!started) { this.actionUntil = performance.now() + 3500; this.say(copy("fallback")); }
+      if (!started) {
+        this.videoFallback = true;
+        this.hooks.expression(expressions[action], true);
+        this.actionUntil = performance.now() + 3500;
+        this.say(copy("fallback"));
+      }
     }
     if (action === "speaking") this.say(copy("hello"));
     this.wake();
@@ -169,7 +177,7 @@ export class CompanionInteractions {
 
   private readonly onDown = (event: PointerEvent): void => {
     if (event.button !== 0 || !this.ready || this.drag) return;
-    this.closeMenu(false); this.cancelAction(); this.flight = undefined;
+    this.closeMenu(false); this.cancelAction(true); this.flight = undefined;
     if (this.sleeping) this.setSleeping(false);
     const now = performance.now(), box = this.root.getBoundingClientRect();
     this.drag = { id: event.pointerId, start: { x: event.clientX, y: event.clientY }, origin: { x: box.left, y: box.top }, moved: false,
@@ -226,7 +234,7 @@ export class CompanionInteractions {
     cancelAnimationFrame(this.frame); this.frame = 0;
     if (this.idleTimer !== undefined) window.clearTimeout(this.idleTimer); this.idleTimer = undefined;
     this.drag = undefined; this.flight = undefined; this.targetAngle = this.angle = this.angularVelocity = 0;
-    this.joints.reset(); this.cancelAction(); this.closeMenu(false); this.bubble.hidden = true;
+    this.joints.reset(); this.cancelAction(true); this.closeMenu(false); this.bubble.hidden = true;
     this.root.classList.remove("is-carried", "is-settling"); this.canvas.style.transform = this.video.element.style.transform = "";
     if (this.state.autoReturn) this.hooks.perch(true); else this.savePosition();
   };
@@ -259,19 +267,31 @@ export class CompanionInteractions {
       this.angle = Math.max(-42, Math.min(12, this.angle + this.angularVelocity * physicsStep));
     }
     this.impulse *= Math.pow(0.9, elapsedFrame * 60);
+    const videoDriven = !!this.action && this.video.has(this.action) && !this.videoFallback;
+    const visualAction = videoDriven ? undefined : this.action;
     const pose: DollPose = held ? [10 + this.impulse, -10 + this.impulse, this.impulse * 0.5 + 5, this.impulse * 0.5 - 5]
-      : this.action === "wave" ? [wave * 12 - 8, 0, 0, 0]
-        : this.action === "happy" ? [wave * 8, -wave * 8, wave * 3, -wave * 3]
-          : this.action === "surprised" ? [-16, 16, -5, 5] : this.action === "pout" ? [6, -6, 2, -2] : [0, 0, 0, 0];
+      : visualAction === "wave" ? [wave * 12 - 8, 0, 0, 0]
+        : visualAction === "happy" ? [wave * 8, -wave * 8, wave * 3, -wave * 3]
+          : visualAction === "surprised" ? [-16, 16, -5, 5] : visualAction === "pout" ? [6, -6, 2, -2] : [0, 0, 0, 0];
     for (let i = 0; i < count; i++) this.joints.step(pose, physicsStep);
-    const mouthTarget = this.action === "speaking" ? 0.2 + 0.6 * Math.abs(Math.sin(now / 130)) : this.action === "happy" ? 0.65 : this.action === "surprised" ? 1 : 0;
+    const mouthTarget = visualAction === "speaking" ? 0.2 + 0.6 * Math.abs(Math.sin(now / 130)) : visualAction === "happy" ? 0.65 : visualAction === "surprised" ? 1 : 0;
     this.mouth += (mouthTarget - this.mouth) * (1 - Math.pow(0.7, step));
-    const dozing = this.action === "doze";
-    const headTarget = { x: this.sleeping ? 0 : this.gaze.x * 6, y: this.sleeping ? -4 : held ? -5 : dozing ? -3 * (0.5 + 0.5 * Math.sin(elapsed * 3)) : this.gaze.y * 4,
-      z: this.sleeping ? 7 : held ? -this.angle * 0.2 : this.action === "happy" ? wave * 3 : this.action === "think" ? 6 : 0 };
+    const dozing = visualAction === "doze";
+    const headTarget = {
+      x: this.sleeping || videoDriven ? 0 : this.gaze.x * 6,
+      y: this.sleeping ? -4 : held ? -5 : videoDriven ? 0 : dozing ? -3 * (0.5 + 0.5 * Math.sin(elapsed * 3)) : this.gaze.y * 4,
+      z: this.sleeping ? 7 : held ? -this.angle * 0.2 : visualAction === "happy" ? wave * 3 : visualAction === "think" ? 6 : 0,
+    };
     const smooth = 1 - Math.pow(0.88, step);
     for (const axis of ["x", "y", "z"] as const) this.head[axis] += (headTarget[axis] - this.head[axis]) * smooth;
     const params: Record<string, number> = { ParamAngleX: this.head.x, ParamAngleY: this.head.y, ParamAngleZ: this.head.z, ParamBodyAngleZ: this.angle * 0.35, ParamMouthOpenY: this.mouth };
+    if (videoDriven) {
+      params.ParamEyeBallX = 0;
+      params.ParamEyeBallY = 0;
+    } else if (!this.sleeping && !dozing && !this.action && !held) {
+      params.ParamEyeBallX = this.gaze.x * 0.6;
+      params.ParamEyeBallY = this.gaze.y * 0.45;
+    }
     if (this.sleeping || dozing) params.ParamEyeLOpen = params.ParamEyeROpen = this.sleeping ? 0 : Math.max(0.05, 0.3 + 0.25 * Math.cos(elapsed * 3));
     this.hooks.pose(params, this.joints.angles, this.mouth, 0.35 + this.head.x * 0.012 + this.angle * 0.008);
     this.root.dataset.headPose = Object.values(this.head).map(value => value.toFixed(3)).join(",");

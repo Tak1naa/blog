@@ -30,7 +30,8 @@ for (const meta of ["blog/feed.xml", "blog/atom.xml", "blog/feed-style.xml", "bl
   assert(existsSync(join(root, meta)), `Missing generated artifact: ${meta}`);
 }
 const allWallpapers = [...config.background.wallpapers, ...(config.background.lightWallpapers ?? [])];
-for (const url of [config.live2d.modelPaths[0], config.music.localTracks[0].url, ...allWallpapers.map(w => w.src)]) {
+const companionVideos = Object.values(config.live2d.videos ?? {}).filter(Boolean);
+for (const url of [config.live2d.modelPaths[0], ...companionVideos, config.music.localTracks[0].url, ...allWallpapers.map(w => w.src)]) {
   assert(url.startsWith("/blog/"));
   const cleanPath = decodeURIComponent(url.split(/[?#]/)[0]);
   assert(existsSync(resolve(root, "." + cleanPath)), `Missing configured media: ${url}`);

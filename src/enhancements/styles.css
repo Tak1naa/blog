@@ -1197,12 +1197,17 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
   filter: drop-shadow(0 3px 5px rgb(12 16 38 / 22%));
 }
 
+.ff-live2d-shell > .ff-companion-video {
+  filter: drop-shadow(0 3px 5px rgb(12 16 38 / 22%));
+}
+
 .ff-live2d-shell.is-carried canvas,
 .ff-live2d-shell.is-settling canvas {
   will-change: transform;
 }
 
-[data-theme="light"] .ff-live2d-shell canvas {
+[data-theme="light"] .ff-live2d-shell canvas,
+[data-theme="light"] .ff-live2d-shell > .ff-companion-video {
   filter: drop-shadow(0 3px 5px rgb(41 53 90 / 15%));
 }
 
@@ -1211,15 +1216,23 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 }
 
 /* Reading surfaces share foreground tokens rather than retaining light-theme
-   heading/copyright colors after a theme switch. */
+   heading/copyright colors after a theme switch. Keep both #post-info and
+   .post-cover-aside clear of the fixed 60px top navbar at all desktop heights. */
 .post #page-header.post-bg {
-  height: clamp(256px, 31vh, 300px) !important;
+  height: clamp(320px, 36vh, 360px) !important;
 }
 
 .post #post-info {
-  top: auto !important;
-  bottom: 1.5rem !important;
-  padding-top: 64px !important;
+  top: 60px !important;
+  bottom: 0 !important;
+  height: calc(100% - 60px) !important;
+  padding-top: 12px !important;
+  padding-bottom: 18px !important;
+  justify-content: center !important;
+}
+
+.post .post-cover-aside {
+  top: calc(50% + 30px) !important;
 }
 
 #post .article-container {
@@ -1333,7 +1346,15 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 }
 
 @media (max-width: 767px) {
-  .post #page-header.post-bg { height: 15.5rem !important; }
+  .post #page-header.post-bg { height: 248px !important; }
+
+  .post #post-info {
+    top: 60px !important;
+    bottom: 0 !important;
+    height: calc(100% - 60px) !important;
+    justify-content: center !important;
+    padding: 12px 1rem 20px !important;
+  }
 
   [data-theme="dark"] .post #post-info {
     background-image: linear-gradient(to bottom, transparent, var(--ff-post-header)) !important;
@@ -1513,7 +1534,22 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 }
 
 .ff-dock button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
   color: var(--ff-dock-ink);
+  background: transparent;
+}
+
+.ff-dock button svg {
+  display: block;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .ff-dock [data-dock="background"]:disabled {
+    display: none;
+  }
 }
 
 .ff-dock button:hover {

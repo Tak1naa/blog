@@ -1,0 +1,25 @@
+{
+  "source_sha256": "edd45a3371c0e85cc0342feb9f729b671c79569833413b4da0768ee11858f172",
+  "generator_model": "veo-3.1-fast-generate-001",
+  "duration_seconds": 6,
+  "fps": 24,
+  "dimensions": [
+    624,
+    696
+  ],
+  "crop": {
+    "x": 328,
+    "y": 8,
+    "width": 624,
+    "height": 696
+  },
+  "audio": false,
+  "filter": "crop=624:696:328:8,chromakey=0x08CE1F:0.14:0.06,format=gbrap,geq=r='r(X,Y)':g='if(gt(g(X,Y),1.35*max(r(X,Y),b(X,Y))),min(g(X,Y),max(r(X,Y),b(X,Y))),g(X,Y))':b='b(X,Y)':a='alpha(X,Y)',format=yuva420p",
+  "encoder": "libvpx-vp9",
+  "crf": 28,
+  "bytes": 532574,
+  "loop_seamless": true,
+  "notes": "First+last frame locked to stretch-v1 neutral standing pose; exact-crop aligned; Chromium alpha verified",
+  "status": "integrated into companion v2; Chromium alpha validated; Safari unverified",
+  "published_path": "/media/companion/wave-v1.webm"
+}

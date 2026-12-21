@@ -97,7 +97,15 @@ const experienceSchema = z.object({
     modelPaths: z.array(mediaPath).min(1),
     welcomeMessages: z.array(z.string()),
     idleMessages: z.array(z.string()),
-    videos: z.object({ stretch: mediaPath.optional(), think: mediaPath.optional(), look: mediaPath.optional() }).optional(),
+    videos: z.object({
+      stretch: mediaPath.optional(),
+      think: mediaPath.optional(),
+      look: mediaPath.optional(),
+      wave: mediaPath.optional(),
+      doze: mediaPath.optional(),
+      pout: mediaPath.optional(),
+      surprised: mediaPath.optional(),
+    }).optional(),
   }),
   effects: z.object({
     enabled: z.boolean(),

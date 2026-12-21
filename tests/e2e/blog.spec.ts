@@ -600,6 +600,19 @@ test("narrow screens separate the hero and keep floating controls apart", async 
     const settings = await page.locator(".ff-settings-trigger").boundingBox();
     expect((dock?.x ?? 0) + (dock?.width ?? 0)).toBeLessThan(width - 60);
     expect((settings?.y ?? 0) + (settings?.height ?? 0)).toBeLessThan(dock?.y ?? 0);
+    await expect(page.locator('.ff-dock [data-dock="background"]')).toBeHidden();
+    const buttons = await page.locator(".ff-dock button:visible").evaluateAll(nodes =>
+      nodes.map(node => {
+        const r = node.getBoundingClientRect();
+        return { left: r.left, right: r.right, width: r.width, height: r.height };
+      }),
+    );
+    expect(buttons.length).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < buttons.length; i += 1) {
+      expect(buttons[i]!.width).toBeGreaterThanOrEqual(28);
+      expect(buttons[i]!.right).toBeLessThanOrEqual((dock?.x ?? 0) + (dock?.width ?? 0) - 2);
+      if (i > 0) expect(buttons[i]!.left).toBeGreaterThanOrEqual(buttons[i - 1]!.right - 0.5);
+    }
   }
 });
 
@@ -620,14 +633,31 @@ test("mobile article exposes its content in the first viewport", async ({ page }
   await page.goto("/posts/tak1na-speedtest/");
   const header = await page.locator("#page-header.post-bg").boundingBox();
   const article = await page.locator("#post").boundingBox();
+  const navBox = (await page.locator("#nav").boundingBox())!;
+  const firstInfoBox = (await page.locator("#post-firstinfo").boundingBox())!;
   expect(header?.height ?? 0).toBeLessThanOrEqual(350);
   expect(article?.y ?? 0).toBeLessThan(500);
+  expect(firstInfoBox.y).toBeGreaterThanOrEqual(navBox.y + navBox.height + 8);
   await page.locator("html").evaluate((html) => html.setAttribute("data-theme", "dark"));
   await expect.poll(() => page.locator("#page-header.post-bg").evaluate((element) =>
     getComputedStyle(element, "::before").backgroundColor,
   )).toBe("rgb(52, 70, 120)");
   const titleColor = await page.locator("#post-info .post-title").evaluate((element) => getComputedStyle(element).color);
   expect(titleColor).toBe("rgb(255, 255, 255)");
+});
+
+test("article header title and cover clear the fixed topbar on desktop", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "desktop article header overlap regression");
+  for (const viewport of [{ width: 1280, height: 760 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/posts/speedtest-architecture/");
+    await expect(page.locator("html")).toHaveClass(/ff-enhancements-ready/);
+    const navBox = (await page.locator("#nav").boundingBox())!;
+    const firstInfoBox = (await page.locator("#post-firstinfo").boundingBox())!;
+    const coverBox = (await page.locator(".post-cover-aside").boundingBox())!;
+    expect(firstInfoBox.y).toBeGreaterThanOrEqual(navBox.y + navBox.height + 8);
+    expect(coverBox.y).toBeGreaterThanOrEqual(navBox.y + navBox.height + 8);
+  }
 });
 
 test("reduced motion keeps a static title and disables decoration", async ({ page }, testInfo) => {

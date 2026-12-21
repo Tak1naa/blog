@@ -41,8 +41,9 @@ export function attachHairLight(l2d: unknown): ((position: number) => void) | un
       const phase = Math.max(0.08, Math.min(0.9, position));
       for (const { index, min, max } of hair) {
         // Each atlas island has its own UV range; never assume the hair occupies
-        // the left half of a texture after repacking.
-        colors.setDrawableScreenColorByRGBA(index, 0.008, 0.012, 0.024, Math.min(0.98, min + (max - min) * phase));
+        // the left half of a texture after repacking. Keep the sheen neutral so
+        // Live2D hair matches the transparent companion videos without a blue cast.
+        colors.setDrawableScreenColorByRGBA(index, 0.004, 0.004, 0.004, Math.min(0.98, min + (max - min) * phase));
       }
     };
   } catch {
