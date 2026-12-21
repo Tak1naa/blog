@@ -4620,7 +4620,7 @@ class Mi {
     const t = ++this.live2dGeneration;
     if (!(this.settings.minimal || !this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
       try {
-        const { Live2DManager: e } = await import("./live2d-Bv_YRj2d.js");
+        const { Live2DManager: e } = await import("./live2d-DgS8l7gB.js");
         if (t !== this.live2dGeneration) return;
         this.live2d = new e(this.config.live2d, { perch: () => this.dock.anchor() }), await this.live2d.start();
       } catch (e) {

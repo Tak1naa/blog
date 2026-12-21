@@ -1,9 +1,9 @@
 {
   "Version": 3,
   "FileReferences": {
-    "Moc": "takina-chibi.moc3?v=c21b5d567996",
+    "Moc": "takina-chibi.moc3?v=e4e68f273076",
     "Textures": [
-      "takina-chibi.2048/texture_00.png?v=b1186517aed1"
+      "takina-chibi.2048/texture_00.png?v=1da17570f33a"
     ],
     "Physics": "takina-chibi.physics3.json",
     "DisplayInfo": "takina-chibi.cdi3.json",

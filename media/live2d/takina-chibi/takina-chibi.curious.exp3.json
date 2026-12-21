@@ -14,6 +14,16 @@
       "Blend": "Overwrite"
     },
     {
+      "Id": "ParamBrowLY",
+      "Value": 0.45,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "Value": -0.15,
+      "Blend": "Overwrite"
+    },
+    {
       "Id": "ParamMouthForm",
       "Value": -0.3,
       "Blend": "Overwrite"

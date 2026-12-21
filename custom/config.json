@@ -188,7 +188,7 @@
     "enabled": true,
     "defaultEnabled": false,
     "modelPaths": [
-      "/blog/media/live2d/takina-chibi/takina-chibi.model3.json?v=reference-278fdeef1009"
+      "/blog/media/live2d/takina-chibi/takina-chibi.model3.json?v=reference-929d4a99264e"
     ],
     "welcomeMessages": [
       "Welcome to Takina Studio!",
@@ -201,7 +201,11 @@
     "videos": {
       "stretch": "/blog/media/companion/stretch-v1.webm",
       "think": "/blog/media/companion/think-v1.webm",
-      "look": "/blog/media/companion/look-v1.webm"
+      "look": "/blog/media/companion/look-v1.webm",
+      "wave": "/blog/media/companion/wave-v1.webm",
+      "doze": "/blog/media/companion/doze-v1.webm",
+      "pout": "/blog/media/companion/pout-v1.webm",
+      "surprised": "/blog/media/companion/surprised-v1.webm"
     }
   },
   "effects": {

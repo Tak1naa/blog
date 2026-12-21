@@ -190,6 +190,30 @@
       "Name": "mouth close"
     },
     {
+      "Id": "ArtMeshEyebrowL",
+      "Name": "eyebrow-l"
+    },
+    {
+      "Id": "ArtMeshEyebrowR",
+      "Name": "eyebrow-r"
+    },
+    {
+      "Id": "ArtMeshEyelashL",
+      "Name": "eyelash-l"
+    },
+    {
+      "Id": "ArtMeshEyelashR",
+      "Name": "eyelash-r"
+    },
+    {
+      "Id": "ArtMeshIridesL",
+      "Name": "iris-l"
+    },
+    {
+      "Id": "ArtMeshIridesR",
+      "Name": "iris-r"
+    },
+    {
       "Id": "ArtMeshEyewhiteL",
       "Name": "eyewhite-l"
     },

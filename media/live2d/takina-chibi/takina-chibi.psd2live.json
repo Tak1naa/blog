@@ -32,10 +32,10 @@
       30
     ],
     "initialAngleZ": 0,
-    "centerX": 506.58002,
-    "centerY": 500.7328,
-    "radiusX": 326.06,
-    "radiusY": 251.81279
+    "centerX": 510.295,
+    "centerY": 509.18323,
+    "radiusX": 330.94498,
+    "radiusY": 258.70325
   },
   "deformerHierarchy": {
     "head": "DeformHeadContainer",
@@ -53,16 +53,17 @@
     "enabled": true,
     "frontHair": true,
     "backHair": true,
-    "eyeJelly": false,
+    "eyeJelly": true,
     "groups": [
       "PhysicsHairBack",
-      "PhysicsHairFront"
+      "PhysicsHairFront",
+      "PhysicsEyeJelly"
     ]
   },
   "summary": {
-    "layers": 11,
-    "drawables": 11,
-    "deformers": 14,
+    "layers": 17,
+    "drawables": 17,
+    "deformers": 21,
     "parameters": 18,
     "atlasPages": 1
   },
@@ -122,6 +123,60 @@
       "drawable": "ArtMeshEyewhiteL"
     },
     {
+      "source": "iris-r",
+      "type": "preset",
+      "tag": "irides",
+      "side": "RIGHT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshIridesR"
+    },
+    {
+      "source": "iris-l",
+      "type": "preset",
+      "tag": "irides",
+      "side": "LEFT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshIridesL"
+    },
+    {
+      "source": "eyelash-r",
+      "type": "preset",
+      "tag": "eyelash",
+      "side": "RIGHT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshEyelashR"
+    },
+    {
+      "source": "eyelash-l",
+      "type": "preset",
+      "tag": "eyelash",
+      "side": "LEFT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshEyelashL"
+    },
+    {
+      "source": "eyebrow-r",
+      "type": "preset",
+      "tag": "eyebrow",
+      "side": "RIGHT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshEyebrowR"
+    },
+    {
+      "source": "eyebrow-l",
+      "type": "preset",
+      "tag": "eyebrow",
+      "side": "LEFT",
+      "parameter": "",
+      "switchId": 0,
+      "drawable": "ArtMeshEyebrowL"
+    },
+    {
       "source": "mouth close",
       "type": "preset",
       "tag": "mouth_close",
@@ -168,6 +223,6 @@
     }
   ],
   "warnings": [
-    "Duplicate layer names detected: eyewhite; stable layer IDs were used to distinguish them."
+    "Duplicate layer names detected: eyewhite, iris, eyelash, eyebrow; stable layer IDs were used to distinguish them."
   ]
 }
