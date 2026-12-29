@@ -1,6 +1,17 @@
 /* These elements live in the Giscus iframe, outside the blog stylesheet. */
+.gsc-main .gsc-header {
+  flex-direction: column;
+}
+
 .gsc-main .gsc-left-header {
+  width: 100%;
+  row-gap: 0.25rem;
   justify-content: center;
+}
+
+.gsc-main .gsc-left-header > em {
+  flex-basis: 100%;
+  text-align: center;
 }
 
 .gsc-main .gsc-comments-count,
