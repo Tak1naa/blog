@@ -1,0 +1,15 @@
+/* These elements live in the Giscus iframe, outside the blog stylesheet. */
+.gsc-main .gsc-left-header {
+  justify-content: center;
+}
+
+.gsc-main .gsc-comments-count,
+.gsc-main .gsc-reactions-count {
+  text-align: center;
+  line-height: 1.5;
+  margin-block: 0;
+}
+
+.gsc-main .gsc-direct-reaction-buttons:empty {
+  display: none;
+}

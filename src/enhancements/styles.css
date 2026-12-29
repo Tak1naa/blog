@@ -1953,6 +1953,9 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 
 .ff-giscus-section {
   margin-top: var(--ff-list-gap);
+  padding: clamp(14px, 2vw, 28px);
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 @media (prefers-reduced-transparency: reduce) {

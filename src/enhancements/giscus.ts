@@ -48,7 +48,9 @@ export class GiscusManager {
   }
 
   private currentTheme(): string {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+    const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+    // The cross-origin widget loads its own stylesheet over HTTPS.
+    return `https://tak1naa.github.io/blog/media/giscus/${theme}.css`;
   }
 
   private currentLang(): string {
