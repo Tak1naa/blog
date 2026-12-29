@@ -2592,7 +2592,7 @@ class ii {
     this.themeObserver.disconnect(), this.unsubscribeLocale();
   }
   currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+    return `https://tak1naa.github.io/blog/media/giscus/${document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light"}.css`;
   }
   currentLang() {
     return ne().toLowerCase().startsWith("zh") ? "zh-CN" : "en";
@@ -4777,7 +4777,7 @@ class Ii {
     const t = ++this.live2dGeneration;
     if (!(this.settings.minimal || !this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
       try {
-        const { Live2DManager: e } = await import("./live2d-DudqgCUL.js");
+        const { Live2DManager: e } = await import("./live2d-CvTZJ9wg.js");
         if (t !== this.live2dGeneration) return;
         this.live2d = new e(this.config.live2d, { perch: () => this.dock.anchor() }), await this.live2d.start();
       } catch (e) {
