@@ -7,7 +7,49 @@
     <description>Takina（Li³⁺）的个人博客：记录 Java 后端、Linux 与自托管折腾、AI 工程评测和踩坑笔记。</description>
     <language>zh-CN</language>
     <atom:link href="https://tak1naa.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 17:40:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:56:47 GMT</lastBuildDate>
+    <item>
+      <title>BJTU_MCP</title>
+      <link>https://tak1naa.github.io/blog/posts/bjtu-mcp/</link>
+      <guid isPermaLink="true">https://tak1naa.github.io/blog/posts/bjtu-mcp/</guid>
+      <pubDate>Mon, 28 Dec 2026 01:51:17 GMT</pubDate>
+      <dc:creator>Takina</dc:creator>
+      <description>能动嘴的问题为什么要自己动手，Let GPT cook.</description>
+      <content:encoded><![CDATA[<p><a class="Github-embed github-repo-link" href="https://github.com/Tak1naa/BJTU_MCP" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span></a></p>
+
+<p>能动嘴的问题为什么要自己动手，Let GPT cook.</p>
+
+<p>基于 TUI 版交大自由行进行的二开。<del>具体看 readme 吧，详情有空补，我要睡大觉。</del></p>
+
+<h1 id="forum-heading-1">更新</h1>
+
+<p>睡醒了。</p>
+
+<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTU_MCP/releases/tag/cli-v1.1.2" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.1.2</span></a></p>
+
+<p>总的来说就是把之前交大自由行 TUI 版本面向用户的内容同步给了你的 agent，从面向用户的校园服务集成终端，升级为面向 AI Agent 的校园数据关联与个人事务统一调度平台。</p>
+
+<p>基本实现贾维斯的功能。<del>收到，已为您均匀涂抹全身。</del></p>
+
+<h2 id="forum-heading-2">构建了时间空间日程联动。</h2>
+<p>按学期、教学周、星期、楼号与连续节次筛选空教室，结合已同步的课程、考试和本地计划核对空闲时段。<br>
+通过 agent 实现先前作业通知机的功能，查询作业截止时间、提交状态及校内邮件标题摘要。</p>
+
+<h2 id="forum-heading-3">学业进度与培养方案解析</h2>
+
+<p><strong>相较于 TUI 版本最大的改动。支持通过教务系统 url 导入本人培养方案与学业进度。</strong>实现按本人入学年级、专业方向及指定方案版本核对课程号与学分，计算均分绩点，agent 依照学业进度给出选课建议。</p>
+
+<h2 id="forum-heading-4">引入未来日程预测</h2>
+
+<p>参考 <a href="https://bjtu.top/d/1723-%E7%9C%89%E7%9B%AE%E7%9A%84%E5%AD%A6%E6%A0%A1" rel="ugc nofollow">历史邮件安排</a> 建立向量库，对 <a href="https://memu.bjtu.top/" rel="ugc nofollow">https://memu.bjtu.top/</a> 进行了本地向量化，为模型提供语料参考。</p>
+
+<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg"><img src="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg" alt="" loading="lazy"></a></p>
+<blockquote class="uncited"><div><p>实际使用示例，此处使用缪斯，当然狗屁通也可以。</p></div></blockquote>]]></content:encoded>
+      <category>Tools</category>
+      <category>Rust</category>
+      <category>MCP</category>
+      <category>BJTU</category>
+    </item>
     <item>
       <title>别他妈拿裸 IP 在公网上挂服务了</title>
       <link>https://tak1naa.github.io/blog/posts/stop-exposing-raw-ip-services/</link>
@@ -45,30 +87,44 @@
       <category>Cloudflare</category>
     </item>
     <item>
-      <title>BJTUselfService-Lite v1.0.0：交大自由行轻量终端版</title>
+      <title>BJTUselfService-Lite v1.1.0：交大自由行 TUI 版</title>
       <link>https://tak1naa.github.io/blog/posts/bjtuselfservice-lite-v1/</link>
       <guid isPermaLink="true">https://tak1naa.github.io/blog/posts/bjtuselfservice-lite-v1/</guid>
       <pubDate>Sat, 21 Nov 2026 12:00:00 GMT</pubDate>
       <dc:creator>Takina</dc:creator>
-      <description>用 Rust 从底层重构的交大自由行轻量终端版（CLI + TUI）：零外部运行库，三端安装包 3.5–6.6 MiB、Linux 静态单文件约 9 MiB，支持课表、邮箱、作业提交下载、GPA、空教室、课件与大物实验。</description>
-      <content:encoded><![CDATA[<blockquote>
-<p>原文同步自 <a href="https://www.bjtu.top/d/1631">思源论坛讨论 #1631</a>。</p>
-</blockquote>
-<blockquote>
-<p>“A year spent in artificial intelligence is enough to make one believe in God. A year spent in GUI design is enough to make one believe in Satan.”</p>
-</blockquote>
-<p>原版 KMP 没有 Linux 版本。用 Rust 从底层重构了交大自由行，顺手编译了 Windows 和 macOS 版（仅过 CI）<del>没米</del>。终端 CLI + TUI，零外部运行库，三端安装包 3.5 ~ 6.6 MiB，Linux 静态单文件约 9 MiB。现已发布 <code>v1.0.0</code>。</p>
+      <description>&quot;A year spent in artificial intelligence is enough to make one believe in God. A year spent in GUI design is enough to make one believe in Satan.&quot;</description>
+      <content:encoded><![CDATA[<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-11-21/1795287666-643814-exp.jpg"><img src="https://www.bjtu.top/assets/files/2026-11-21/1795287666-643814-exp.jpg" alt="" loading="lazy"></a></p>
+
+<blockquote class="uncited"><div><p>"A year spent in artificial intelligence is enough to make one believe in God. A year spent in GUI design is enough to make one believe in Satan."</p></div></blockquote>
+
+<p>原版 KMP 没有 Linux 版本。用 Rust 从底层重构了交大自由行，顺手编译了 Windows 和 macOS 版（仅过 CI ）<span class="spoiler" onclick="removeAttribute('class')"><del>没米</del></span>。终端 CLI +  TUI，零外部运行库，三端安装包 3.5 ~ 6.6 MiB，Linux 静态单文件约 9 MiB。现已发布 <code>v1.0.0</code>。</p>
+
+<p>开源地址：<a class="Github-embed github-repo-link" href="https://github.com/Tak1naa/BJTUselfService-Lite" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTUselfService-Lite</span></a><br>
+下载直链：<a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTUselfService-Lite/releases/tag/cli-v1.0.0" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTUselfService-Lite</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.0.0</span></a></p>
+
+<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTUselfService-Lite/releases/tag/cli-v1.0.1" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTUselfService-Lite</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.0.1</span></a></p>
+
+<h3 id="forum-heading-1">v1.0.1 稳定性与兼容补丁：</h3>
+<h4 id="forum-heading-2">增强网络容错重试，完善同步状态展示与 Windows 桌面快捷方式兼容。将上游依赖 url 升级至 2.5.9（修复新发布的 RUSTSEC-2026-0592 嵌套 blob: URL 栈溢出漏洞）。</h4>
+
+<p>现有 v1.0.0 用户升级方式：</p>
+
+<p><del>便携安装 / TUI 用户：在工作台按 U 或运行<code>campus update --yes</code> 即可自动校验 SHA256SUMS.txt 并完成升级。</del><br>
+.deb / .rpm 用户：运行<code>campus update</code>按提示下载新安装包并执行<code>sudo apt install / sudo dnf install</code>。</p>
 
 
-<h2 id="核心能力与特性"><a href="#核心能力与特性" class="headerlink" title="核心能力与特性"></a>核心能力与特性</h2><ul>
-<li><strong>纯 Rust 终端实现（CLI + TUI）</strong>：无 JVM &#x2F; Electron &#x2F; 外部动态库依赖，启动快、体积小。</li>
-<li><strong>跨平台分发</strong>：提供 Linux 静态单文件（约 9 MiB）以及 Windows &#x2F; macOS CI 预编译构建（3.5 ~ 6.6 MiB）。</li>
-<li><strong>校园教务与日常功能</strong>：覆盖课表查询、校园邮箱、作业提交与下载、GPA 成绩查询、空教室查询、课程课件获取以及大物实验（PhyVlab）入口。</li>
-</ul>
-<h2 id="源码与下载"><a href="#源码与下载" class="headerlink" title="源码与下载"></a>源码与下载</h2><ul>
-<li><strong>开源仓库</strong>：<a href="https://github.com/Tak1naa/BJTUselfService-Lite">Tak1naa&#x2F;BJTUselfService-Lite</a></li>
-<li><strong>Release 下载直链</strong>：<a href="https://github.com/Tak1naa/BJTUselfService-Lite/releases/tag/cli-v1.0.0">cli-v1.0.0</a></li>
-</ul>]]></content:encoded>
+<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTUselfService-Lite/releases/tag/cli-v1.0.2" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTUselfService-Lite</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.0.2</span></a></p>
+<h3 id="forum-heading-3">v1.0.2 稳定性与兼容补丁：</h3>
+<h4 id="forum-heading-4">修复 Windows 自更新必现报错：1.0.2 已改用纯 Rust 内存 ZIP 解压与 CRC-32 校验，不再依赖外部 PowerShell。</h4>
+<p>修正更新安装包报错文案：更新包解压或完整性校验异常时提示「更新安装包解压或完整性校验失败，请重新运行 campus update 重试。」，不再误导提示会话失效或页面改版。<br>
+安全依赖升级：将 cookie 升级至 0.18.3，修复 RUSTSEC-2026-0594。</p>
+
+<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTUselfService-Lite/releases/tag/cli-v1.1.0" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTUselfService-Lite</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.1.0</span></a></p>
+
+<h3 id="forum-heading-5">v1.1.0 功能更新：</h3>
+<h4 id="forum-heading-6">新增学活空闲琴房查询。适配了学校对于内网访问的限制，现在使用 VPN 时校内请求默认直连绕过系统代理（对 TUN 模式无效）。</h4>
+<p>适配最新教务与智慧教学接口，修复了选课期间选课课表与本学期课表重叠的 bug ，更新了上游依赖。<br>
+<del>修复了一些已知问题。</del></p>]]></content:encoded>
       <category>Tools</category>
       <category>Rust</category>
       <category>CLI</category>
@@ -76,46 +132,57 @@
       <category>Linux</category>
     </item>
     <item>
-      <title>High-Performance Self-Hosted Speedtest Architecture</title>
+      <title>真是意气风发啊校园网之测测bps</title>
       <link>https://tak1naa.github.io/blog/posts/speedtest-architecture/</link>
       <guid isPermaLink="true">https://tak1naa.github.io/blog/posts/speedtest-architecture/</guid>
       <pubDate>Mon, 09 Nov 2026 16:00:00 GMT</pubDate>
       <dc:creator>Takina</dc:creator>
-      <description>Engineering design of a lightweight browser-based speedtest service utilizing Web Workers, HAProxy TLS termination, and Redis rate-limiting.</description>
-      <content:encoded><![CDATA[<section lang="en"><h3>English</h3>
-
-<h2 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h2><p>Testing high-throughput campus and local network performance requires predictable concurrency control, bounded resource consumption, and zero persistent user telemetry. This project implements an isolated network measurement node optimized for gigabit local links, measuring download&#x2F;upload bandwidth, Ping, and Jitter over both IPv4 and IPv6.</p>
+      <description>鉴于南航搭建了自己的测速节点，北交怎么能又输一次😡</description>
+      <content:encoded><![CDATA[<h1 id="forum-heading-1">Tak1na 自建测速</h1>
 
 
-<h2 id="Implementation-Security-Boundaries"><a href="#Implementation-Security-Boundaries" class="headerlink" title="Implementation &amp; Security Boundaries"></a>Implementation &amp; Security Boundaries</h2><ol>
-<li><strong>Parallel Web Workers &amp; Reverse Proxy</strong>: Browser telemetry runs in dedicated Web Worker threads to isolate UI rendering from high-frequency network streams. PHP handles measurement endpoints while HAProxy provides TLS termination, and Redis manages sessions and rate limits.</li>
-<li><strong>Stateless Privacy Design</strong>: Upstream telemetry and result databases are disabled. Uploaded payloads are read within strict memory bounds and immediately discarded without server-side retention. Users may optionally submit anonymized metrics to a 7-day transient leaderboard using non-persistent Redis, with browser-side revocation support.</li>
-<li><strong>Operational &amp; Rate Limits</strong>:<ul>
-<li>Single concurrent test across the site; rate-limited to 2 runs per 5 minutes and 5 runs per 12 hours per source IP (including cancelled or failed attempts).</li>
-<li>Measured speeds depend on client hardware, Wi-Fi quality, proxies, and routing paths—campus LAN speedtest throughput does not directly equate to external internet egress bandwidth.</li>
-<li>Wired Ethernet connections are recommended; pause background transfers before testing.</li>
-</ul>
-</li>
-</ol>
-</section>
 
-<section lang="zh-CN"><h3>简体中文</h3>
-
-<h2 id="概览"><a href="#概览" class="headerlink" title="概览"></a>概览</h2><p>高吞吐校园网与局域网性能测量需要可预期的并发控制、有界资源消耗以及零持久化用户遥测。本项目基于 LibreSpeed／bg6cq 构建了一个面向千兆本地链路优化的网页测速节点，支持测量上下行速率、Ping 和 Jitter，并完整支持 IPv4／IPv6 双栈与移动端访问。</p>
+<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-11-09/1794214062-433666-IMG_20261109_164448.png"><img src="https://www.bjtu.top/assets/files/2026-11-09/1794214062-433666-IMG_20261109_164448.png" alt="" loading="lazy"></a></p>
 
 
-<h2 id="实现与隐私边界"><a href="#实现与隐私边界" class="headerlink" title="实现与隐私边界"></a>实现与隐私边界</h2><ol>
-<li><strong>并行 Web Worker 与反向代理</strong>：浏览器通过 Web Worker 发起并行 HTTP 请求以隔离界面渲染与高频网络流计算；PHP 处理测速数据，HAProxy 提供 HTTPS 入口与 TLS 终结，Redis 负责会话管理与限流。沿用上游测速算法，并补充传输错误检查与失败提示。</li>
-<li><strong>无状态隐私设计</strong>：关闭上游遥测与结果数据库，上传内容经过有界读取后立即丢弃，服务器不保留用户负载数据。用户可主动选择提交公开脱敏 IP 参与一周内测速排行，支持原浏览器撤回；排行榜底层使用非持久化 Redis。</li>
-<li><strong>使用与安全边界</strong>：<ul>
-<li>全站同时仅允许一个测速任务；每来源 IP 五分钟最多两次、十二小时最多五次（取消或失败同样计次）。</li>
-<li>结果受终端设备、Wi-Fi、代理与路由路径影响；同校园网内测速不等于互联网出口带宽，IPv6 也不自动意味着经过外网。</li>
-<li>建议使用有线连接并暂停其他传输；测速消耗较多流量，可能影响共享网络环境。</li>
-<li>如遇连接异常，反馈时附上时间、网络与浏览器信息；分享 HAR 抓包前请务必删除 Cookie、令牌与个人地址。</li>
-</ul>
-</li>
-</ol>
-</section>]]></content:encoded>
+
+<p>鉴于南航搭建了自己的测速节点，北交怎么能又输一次😡<br>
+<span class="spoiler" onclick="removeAttribute('class')"><del>可以量化校园网有多烂了</del></span></p>
+
+
+<p>这是一个参考了 <a href="https://test.ustc.edu.cn/" rel="ugc nofollow">中科大测速网</a> ,基于 LibreSpeed/bg6cq 的网页测速站，测量上下行、Ping 和 Jitter，支持校内 IPv4 ，校内外 IPv6 与移动端。</p>
+
+
+<p>由于校园网存在的带宽限制，理论测速上下行速率限制在 1000Mbps ，实际上限约 950Mbps 。</p>
+
+
+<p><a href="https://bjtu.tak1na.top/speedtest/" rel="ugc nofollow">开始测速</a></p>
+
+
+
+<h2 id="forum-heading-2">实现与隐私</h2>
+
+<p>浏览器通过 Web Worker 发起并行 HTTP 请求，PHP 处理测速数据，HAProxy 提供 HTTPS 入口，Redis 管理会话与限流。沿用上游测速算法，补充传输错误检查与失败提示。</p>
+
+<p>关闭上游遥测和结果数据库，上传内容有界读取后丢弃。服务器不保留数据。</p>
+
+<p>用户可主动提交公开脱敏 IP参与一周内测速排行，支持原浏览器撤回；使用非持久化 Redis 。</p>
+
+
+<h2 id="forum-heading-3">使用边界</h2>
+
+<ul><li><strong>全站同时一个测速</strong>；每来源 IP 五分钟两次、十二小时五次，取消或失败也计次。</li>
+<li>结果受设备、Wi-Fi、代理和路由影响；<strong>同校园网测速不等于互联网出口带宽，IPv6 也不自动意味着经过外网</strong>。</li>
+<li>建议有线连接、暂停其他传输；测速消耗较多流量，可能影响共享网络。</li>
+<li>连接异常请反馈时间、网络与浏览器；分享 HAR 前删除 Cookie、令牌和个人地址。</li></ul>
+
+
+
+<p>本人对于 JS PHP 一无所知，适配主要由 GPT Sol 完成。有问题或者建议可以提 issue 或者留言，<del>大概可能应该有空</del>  我会看的。</p>
+
+<p><a href="https://github.com/Tak1naa/SpeedTest" rel="ugc nofollow">项目地址</a></p>
+
+<p><span class="spoiler" onclick="removeAttribute('class')">给我其他项目点点 star 喵 谢谢喵 爱你喵😘</span></p>]]></content:encoded>
       <category>Infrastructure</category>
       <category>Networking</category>
       <category>WebWorker</category>
