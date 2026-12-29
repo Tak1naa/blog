@@ -37,7 +37,7 @@ background:
   video:
     enabled: true
     sources:
-      - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+      - src: /media/background/color-cut.mp4
         type: video/mp4
     poster: /media/takina/aquarium.jpg
     timeoutMs: 8000
