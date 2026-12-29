@@ -1,6 +1,7 @@
 ---
 title: 别他妈拿裸 IP 在公网上挂服务了
 abbrlink: stop-exposing-raw-ip-services
+cover: /media/takina/night-dusk.jpg
 date: 2026-12-11 17:40:00
 updated: 2026-12-11 17:40:00
 categories:

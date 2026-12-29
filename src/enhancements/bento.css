@@ -348,3 +348,49 @@
     .ff-bento-audio[data-state="playing"] .ff-bento-eq i { animation: none; }
   }
 }
+
+.ff-bento .ff-profile-trigger {
+  flex: 1;
+  grid-template-rows: auto auto minmax(98px, 1fr);
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ff-profile-trigger .ff-bento-profile img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  object-position: 67% center;
+}
+.ff-profile-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ff-profile-strip img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+dialog.ff-profile-dialog {
+  width: min(1000px, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: clamp(26px, 5vw, 52px);
+  background: transparent;
+  overscroll-behavior: contain;
+}
+.ff-profile-dialog::backdrop { background: rgb(10 16 32 / 72%); }
+html:has(.ff-profile-dialog[open]) { overflow: hidden; }

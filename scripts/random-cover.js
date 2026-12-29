@@ -34,7 +34,9 @@ function hashSeed(input) {
 }
 
 function createCoverAssigner(pool) {
-  const used = new Set();
+  // Reserve explicit covers and unchanged posts restored from Hexo's cache.
+  const posts = hexo.locals?.get?.("posts")?.toArray?.() ?? [];
+  const used = new Set(posts.map(post => post.cover).filter(src => pool.includes(src)));
   const stride = pool.length > 5 && pool.length % 5 !== 0 ? 5 : 1;
   return function assignCover(key) {
     if (used.size >= pool.length) used.clear();

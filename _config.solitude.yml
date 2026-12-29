@@ -32,7 +32,7 @@ hometop:
   recommendList:
     - order: 1
       sup: Featured
-      title: High-Performance Speedtest Architecture
+      title: 真是意气风发啊校园网之测测bps
       url: /posts/speedtest-architecture/
       img: /media/takina/aquarium.jpg
       color: none
@@ -116,7 +116,7 @@ post:
     locate: Global
     copyright:
       enable: true
-      author: /media/takina/avatar.png
+      author: /media/profile/avatar.webp
       license: CC BY-NC-SA 4.0
       licenurl: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
@@ -187,7 +187,7 @@ css_prefix: false
 
 footer:
   information:
-    author: /media/takina/avatar.png
+    author: /media/profile/avatar.webp
     left: {}
   group:
     Navigation:

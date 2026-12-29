@@ -35,11 +35,12 @@ hexo.extend.filter.register("after_render:html", html => {
 
   // Native image sources must work without executing theme JavaScript.
   html = html.replace(/<img\b[^>]*>/g, tag => {
-    const avatar = /\/media\/takina\/avatar\.png/.test(tag);
+    const profileAvatar = /\/media\/profile\/avatar\.webp/.test(tag);
+    const avatar = profileAvatar || /\/media\/takina\/avatar\.png/.test(tag);
     const landscape = /\/media\/takina\/(?:aquarium|night-[a-z-]+|daylight-[a-z-]+)\.jpg/.test(tag);
     if (!/\bdecoding=/.test(tag)) tag = tag.replace("<img", '<img decoding="async"');
     if ((avatar || landscape) && !/\bwidth=/.test(tag)) {
-      tag = tag.replace("<img", avatar ? '<img width="400" height="400"' : '<img width="1200" height="675"');
+      tag = tag.replace("<img", profileAvatar ? '<img width="1150" height="518"' : avatar ? '<img width="400" height="400"' : '<img width="1200" height="675"');
     }
     if (!/\bloading=/.test(tag) && !/\bnolazyload\b/.test(tag)) tag = tag.replace("<img", '<img loading="lazy"');
     if (!/\balt=/.test(tag)) {

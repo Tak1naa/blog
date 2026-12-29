@@ -229,7 +229,7 @@ export const en: TranslationSchema = {
 
   "bento.label": "Highlights",
   "bento.featured.eyebrow": "Featured Project",
-  "bento.featured.title": "High-Performance Self-Hosted Speedtest Architecture",
+  "bento.featured.title": "Self-Hosted Campus Speed Test",
   "bento.featured.description":
     "Browser-side measurement in Web Workers, HAProxy TLS termination and Redis rate limiting, tuned for gigabit local links.",
   "bento.featured.technologies": "Technologies",

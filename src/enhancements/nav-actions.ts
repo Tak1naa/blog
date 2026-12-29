@@ -1,3 +1,4 @@
+import { Writer } from "./writer";
 import { getLocale, onLocaleChange, setLocale, t } from "./i18n";
 import { ICONS } from "./icons";
 
@@ -33,6 +34,7 @@ export class NavActions {
   private minimal = false;
   private menuOpen = false;
   private readonly basePrefix: string;
+  private readonly writer: Writer;
 
   constructor(
     homePath: string,
@@ -55,6 +57,7 @@ export class NavActions {
       <span class="ff-nav-divider" aria-hidden="true"></span>
     `;
     this.root.addEventListener("click", this.onRootClick);
+    this.writer = new Writer(this.root);
 
     this.menuBtn.type = "button";
     this.menuBtn.className = "ff-nav-btn ff-nav-mobile-menu";
@@ -96,6 +99,7 @@ export class NavActions {
   }
 
   refresh(): void {
+    this.writer.refresh();
     const nav = document.getElementById("nav");
     const navRight = document.getElementById("nav-right");
     if (!nav || !navRight) return;
@@ -129,6 +133,7 @@ export class NavActions {
   }
 
   destroy(): void {
+    this.writer.destroy();
     this.unsubscribeLocale();
     this.themeObserver.disconnect();
     this.mobileQuery.removeEventListener("change", this.onViewportChange);

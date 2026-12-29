@@ -43,10 +43,10 @@ items:
     url: /posts/speedtest-architecture/
     title:
       en: "Self-Hosted Campus Speedtest Node"
-      zh-CN: "高性能自建测速节点架构"
+      zh-CN: "真是意气风发啊校园网之测测bps"
     summary:
       en: "Bilingual self-hosted speed test built on LibreSpeed/bg6cq with Web Workers, HAProxy TLS termination, Redis rate limiting, and zero payload retention."
-      zh-CN: "基于 LibreSpeed/bg6cq 魔改的双栈校园网测速站，独立 Web Worker 并发采样、HAProxy 终结 TLS、Redis 限流与零数据留存。"
+      zh-CN: "基于 LibreSpeed/bg6cq 魔改的双栈校园网测速站，独立 Web Worker 并发采样、HAProxy 终结 TLS、Redis 限流，上传载荷读完即丢弃。"
     cta:
-      en: "Read architecture notes"
-      zh-CN: "阅读架构详解"
+      en: "Read the post"
+      zh-CN: "阅读原帖"

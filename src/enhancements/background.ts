@@ -112,14 +112,16 @@ export class MediaBackgroundManager {
     const staticOnly = this.reducedMotion || (this.isMobile && !this.config.mobile.carousel);
     const activeSet = selectWallpapers(this.config.background, this.theme);
     const wallpapers = staticOnly ? activeSet.slice(0, 1) : activeSet;
+    const images: HTMLImageElement[] = [];
     for (const [index, wallpaper] of wallpapers.entries()) {
       const slide = document.createElement("div");
       slide.className = "ff-wallpaper-slide";
       const image = document.createElement("img");
-      image.src = wallpaper.src;
+      images.push(image);
+      if (index === 0) image.src = wallpaper.src;
       image.alt = wallpaper.alt;
       image.decoding = "async";
-      image.loading = index === 0 ? "eager" : "lazy";
+      if (index > 0) image.fetchPriority = "low";
       image.addEventListener("error", () => slide.classList.add("is-failed"), { once: true });
       slide.append(image);
       this.container.append(slide);
@@ -136,7 +138,26 @@ export class MediaBackgroundManager {
     } else {
       this.autoplay = undefined;
     }
-    this.embla = EmblaCarousel(this.viewport, { loop: true }, plugins);
+    const carousel = EmblaCarousel(this.viewport, { loop: true }, plugins);
+    this.embla = carousel;
+    // Faded slides overlap in the viewport, so native lazy loading fetches them all.
+    let preload: number | undefined;
+    const load = (index: number) => {
+      const image = images[index];
+      const wallpaper = wallpapers[index];
+      if (image && wallpaper && !image.hasAttribute("src")) image.src = wallpaper.src;
+    };
+    const schedule = () => {
+      window.clearTimeout(preload);
+      const current = carousel.selectedScrollSnap();
+      load(current);
+      if (allowAutoplay) {
+        preload = window.setTimeout(() => load((current + 1) % images.length),
+          this.config.background.intervalMs * 0.6);
+      }
+    };
+    carousel.on("select", schedule).on("destroy", () => window.clearTimeout(preload));
+    schedule();
   }
 
   private applyMode(mode: BackgroundMode): void {

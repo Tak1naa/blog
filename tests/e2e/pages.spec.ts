@@ -45,10 +45,9 @@ test("Pages preserves local music, companion video and PJAX without backend requ
   await expect(page.locator("#waline-wrap")).toHaveCount(0);
   await expect(page.locator("#post-comment")).toHaveCount(0);
   await expect(canvas).toHaveAttribute("data-pages-probe", "original");
-  await expect(page.locator("#card-toc .toc-item:not([hidden])")).toHaveCount(2);
+  await expect(page.locator(".article-container h2")).toHaveText(["实现与隐私", "使用边界"]);
   await page.locator('[data-nav-action="lang"]').click();
-  await expect(page.locator('[data-post-lang="en"]')).toBeVisible();
-  await expect(page.locator("#card-toc .toc-item:not([hidden])")).toHaveCount(2);
+  await expect(page.locator(".article-container h1")).toHaveText("Tak1na 自建测速");
   await page.locator('[data-nav-action="minimal"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-minimal", "true");
   await page.locator('[data-nav-action="minimal"]').click();

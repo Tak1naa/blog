@@ -1,6 +1,7 @@
 ---
 title: 从 0 开始的有线校园网部署 PVE + OpenWrt 软路由
 abbrlink: pve-openwrt-campus-router
+cover: /media/takina/night-river.jpg
 date: 2026-05-10 12:00:00
 updated: 2026-05-10 12:00:00
 categories:

@@ -12,6 +12,19 @@ Features an aesthetic layout with a top hero title space, sticky sidebar, altern
 - **Typography & Motion Atmosphere**: Typewriter subtitle cycling, ambient canvas cherry-blossom particles, and smooth layout transitions without breaking PJAX cycles.
 - **Accessible & Scalable**: Fully responsive, dark mode aware, respects `prefers-reduced-motion`, and self-hosts core static vendor assets.
 
+## 站内写作
+
+在 Linux 桌面运行 `./写博客.sh`，默认浏览器会打开本机博客。首页顶栏点「写文章」新建，在文章页点「编辑本文」直接修改当前文章。博客顶栏的明暗切换会同步到编辑器和预览。点 × 收起编辑器，按 Ctrl+C 停止本机服务。关闭标签页后需要重新启动配对。
+
+默认复用上次构建的页面，首次缺少页面时自动构建。要在博客列表和文章页看到保存后的内容，重新运行 `./写博客.sh --build`。含编辑入口的站点部署后，可用 `./写博客.sh --online` 从线上博客进入，浏览器可能要求允许访问本机。两种模式都需要本机写作服务，普通访客没有编辑入口。
+
+- 顶栏选择现有文章，或点「新建」，填写链接名和文章信息。链接名决定 `source/_posts/<链接名>.md` 和文章 URL。日期使用博客配置的 UTC。
+- 正文支持 Markdown、HTML 和内联 CSS。预览使用 Hexo 的 Markdown 渲染器，允许本地媒体，不执行脚本。点击「分栏」切换横向布局。双语文章可切换预览语言。主题样式、Hexo 标签插件及外部资源以最终构建为准。
+- 拖入、粘贴或选择图片、音频、视频。单个文件上限 64 MiB，每次启动最多暂存 256 MiB。点「保存」或 Ctrl+S 时，文中引用的暂存文件会写到 `source/media/uploads/`。保存过的媒体不会随正文删除自动清理。
+- 写作台只监听本机回环地址，启动链接两分钟内可配对一次，编辑会话只用于当前浏览器标签页。不要分享启动链接。仅在可信的个人账户中运行，保管好浏览器会话和源码目录。
+- 保存会修改本机源码，不执行 Git 或发布操作。下次构建会包含已保存的文章和媒体。仅插入可信 HTML，编辑器的预览沙箱不适用于已发布网页。
+- 可用 `node tools/editor/test.mjs` 对临时文章目录做浏览器验证，必要时用 `BROWSER_EXECUTABLE` 指定 Chromium。
+
 ## Local Development
 
 Prerequisites: Node.js 22 and pnpm 11.

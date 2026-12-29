@@ -1,3 +1,4 @@
+import { openProfile } from "./profile";
 import { getLocale, onLocaleChange, t, translateDom } from "./i18n";
 import { ICONS } from "./icons";
 import type { MusicPlayer, MusicSnapshot } from "./music";
@@ -29,6 +30,7 @@ function escapeHtml(value: string): string {
  * every PJAX swap.
  */
 export class BentoGrid {
+  private profile?: HTMLDialogElement;
   private root?: HTMLElement;
   private unsubscribeMusic?: () => void;
   private unsubscribeLocale?: () => void;
@@ -54,6 +56,8 @@ export class BentoGrid {
   }
 
   unmount(): void {
+    this.profile?.close();
+    this.profile = undefined;
     this.unsubscribeMusic?.();
     this.unsubscribeMusic = undefined;
     this.unsubscribeLocale?.();
@@ -106,7 +110,7 @@ export class BentoGrid {
     const tags = featured?.tags?.length ? featured.tags : ["WebWorker", "HAProxy TLS", "Redis"];
     const badgesHtml = tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("");
 
-    const avatarSrc = this.resolveUrl("/media/takina/avatar.png");
+    const avatarSrc = this.resolveUrl("/media/profile/avatar.webp");
     const archivesHref = this.resolveUrl("/archives/");
     const projectsHref = this.resolveUrl("/projects/");
     const aboutHref = this.resolveUrl("/about/");
@@ -125,15 +129,16 @@ export class BentoGrid {
       </article>
 
       <article class="ff-bento-card ff-bento-bio">
-        <header class="ff-bento-eyebrow"><span data-i18n="bento.bio.eyebrow"></span></header>
-        <div class="ff-bento-profile">
-          <img src="${escapeHtml(avatarSrc)}" alt="" width="48" height="48" loading="lazy">
-          <div><h2 class="ff-bento-title" data-i18n="bento.bio.name"></h2><p class="ff-bento-muted" data-i18n="bento.bio.tagline"></p></div>
-        </div>
-        <p class="ff-bento-text" data-i18n="bento.bio.description"></p>
-        <ul class="ff-bento-focus" data-i18n-attr="aria-label:bento.bio.focusLabel">
-          <li data-i18n="bento.bio.focus.distributedSystems"></li><li data-i18n="bento.bio.focus.frontendCraft"></li><li data-i18n="bento.bio.focus.webPerformance"></li>
-        </ul>
+        <button class="ff-profile-trigger" type="button" aria-haspopup="dialog">
+          <span class="ff-bento-eyebrow"><span data-i18n="bento.bio.eyebrow"></span><span aria-hidden="true">↗</span></span>
+          <span class="ff-bento-profile">
+            <img src="${escapeHtml(avatarSrc)}" alt="" loading="lazy">
+            <span><strong class="ff-bento-title">Takina</strong><br>立立子 / Li³⁺</span>
+          </span>
+          <span class="ff-profile-strip" aria-hidden="true">
+            ${["dusk.webp","bikes.webp","wave.webp"].map(file => `<img src="${escapeHtml(this.resolveUrl("/media/profile/" + file))}" alt="" loading="lazy">`).join("")}
+          </span>
+        </button>
         <nav class="ff-bento-profile-links" data-i18n-attr="aria-label:bento.bio.linksLabel">
           <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" data-i18n="bento.bio.github"></a>
           <a href="${escapeHtml(projectsHref)}" data-i18n="bento.bio.projects"></a>
@@ -161,6 +166,9 @@ export class BentoGrid {
         <ol class="ff-bento-posts"></ol>
       </article>`;
 
+    root.querySelector<HTMLButtonElement>(".ff-profile-trigger")!.onclick = () => {
+      this.profile = openProfile(this.homePath, this.music);
+    };
     this.renderPosts(root.querySelector<HTMLOListElement>(".ff-bento-posts")!);
     root.addEventListener("click", this.onClick);
 

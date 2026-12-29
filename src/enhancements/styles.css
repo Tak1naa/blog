@@ -558,6 +558,11 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
   line-height: 0;
 }
 
+#footer [id="footer_mini_logo"] img,
+#post .post-copyright__author_img img.post-copyright__author_img_front {
+  object-position: 67% center !important;
+}
+
 #footer [id="footer_mini_logo"] img {
   display: block;
   width: 100%;
@@ -2026,4 +2031,37 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 
 [data-post-lang][hidden] {
   display: none !important;
+}
+
+.ff-nav-actions .ff-write-button {
+  width: auto;
+  padding-inline: 10px !important;
+  background: var(--ff-category-hover);
+  color: var(--ff-accent) !important;
+  white-space: nowrap;
+}
+.ff-writer:not([hidden]) {
+  position: fixed;
+  inset: 68px 0 0;
+  width: 100%;
+  height: calc(100dvh - 68px);
+  border: 0;
+  z-index: 10001;
+  background: var(--ff-reading-bg);
+}
+html.ff-writing { overflow: hidden; }
+.ff-writing #page-header #nav {
+  position: fixed !important;
+  top: 0 !important;
+  z-index: 10002 !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  .ff-nav-actions .ff-write-button {
+    width: 32px;
+    font-size: 0;
+  }
+  .ff-write-button::before { content: "✎"; font-size: 21px; }
 }
