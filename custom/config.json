@@ -158,7 +158,7 @@
       "enabled": true,
       "sources": [
         {
-          "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          "src": "/blog/media/background/color-cut.mp4",
           "type": "video/mp4"
         }
       ],
