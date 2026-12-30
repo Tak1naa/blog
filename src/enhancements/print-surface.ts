@@ -158,6 +158,7 @@ function renderer(canvas: HTMLCanvasElement) {
       gl.uniform2f(uniform("axis"), x / span, y / span);
       const colors = ["--first", "--middle", "--last"].flatMap((name) => {
         const hex = css.getPropertyValue(name).trim();
+        if (hex.length === 4) return [...hex.slice(1)].map(c => parseInt(c, 16) / 15);
         return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
       });
       gl.uniform3fv(uniform("paper[0]"), colors);
