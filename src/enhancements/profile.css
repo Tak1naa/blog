@@ -121,19 +121,170 @@ button > strong.title {
   margin-bottom: var(--title-gap);
 }
 dialog {
-  padding: 0;
+  --rim: min(4.8vw, 4.6vh);
+  --base: calc(4.5 * var(--rim));
+  --top: calc(1.5 * var(--rim));
+  --left: var(--rim);
+  --right: var(--rim);
+  --angle: 105deg;
+  --first: #f4f4ee;
+  --middle: #ffffff;
+  --last: #f5f6f2;
+  max-width: 94vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: var(--top) var(--right) var(--base) var(--left);
   border: none;
-  border-radius: 18px;
-  background: transparent;
+  border-radius: 2px;
+  background:
+    linear-gradient(112deg, #e4dbcc2e, #cbc4b918 42%, #a49d911e 85%, #fff9ef18),
+    linear-gradient(var(--angle), var(--first), var(--middle), var(--last));
+  box-shadow:
+    inset 1px 1px 2px #ffffff70,
+    inset -1px -2px 2px #524c3930,
+    inset 0 -5px 8px #74674321,
+    1px 2px 1px #27231e66,
+    3px 5px 9px #0005,
+    0 22px 54px #0005;
+  overflow: hidden;
+  isolation: isolate;
   cursor: zoom-out;
+}
+/* Frame references: https://www.instax.com/film/
+   https://www.polaroid.com/en_us/products/color-itype-instant-film-black-frame
+   Adapt only the borders to keep the original photo uncropped. */
+dialog.mini {
+  --rim: min(6.95vw, 4.28vh);
+}
+dialog.wide {
+  --rim: min(3.35vw, 4.28vh);
+}
+dialog.square {
+  --rim: min(4.7vw, 3.75vh);
+  --top: calc(1.6 * var(--rim));
+  --base: calc(5.25 * var(--rim));
+}
+dialog.mini.landscape {
+  --rim: min(4.36vw, 6.8vh);
+  --left: calc(4.5 * var(--rim));
+  --right: calc(1.5 * var(--rim));
+  --top: var(--rim);
+  --base: var(--rim);
+}
+.black {
+  --angle: 105deg;
+  --first: #22232a;
+  --middle: #15161b;
+  --last: #1c1d23;
+}
+.black::before {
+  mix-blend-mode: screen;
+}
+.pink-lemonade {
+  --angle: 180deg;
+  --first: #f4a6c5;
+  --middle: #f4a6c5;
+  --last: #ed96b7;
+}
+.soft-lavender {
+  --angle: 180deg;
+  --first: #b0a7d2;
+  --middle: #b0a7d2;
+  --last: #aca2cd;
+}
+.macaron {
+  --angle: 90deg;
+  --first: #1996c8;
+  --middle: #87c1d3;
+  --last: #c6db99;
+}
+.mermaid-tail {
+  --angle: 168deg;
+  --first: #929bc5;
+  --middle: #a8c6da;
+  --last: #b5dcc1;
+}
+.rainbow {
+  --angle: 180deg;
+  --first: #f57806;
+  --middle: #f8550a;
+  --last: #ed1013;
+}
+.brushed-metallics {
+  --angle: 112deg;
+  --first: #bcb2b4;
+  --middle: #bb9fa5;
+  --last: #b08c75;
+}
+.sunset {
+  --angle: 112deg;
+  --first: #d5e6ef;
+  --middle: #ddc7c9;
+  --last: #e4b898;
+}
+dialog::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68 .86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='4' intercept='-1.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  opacity: 0.065;
+}
+.i-type.red {
+  --angle: 180deg;
+  --first: #bc393e;
+  --middle: #bc393e;
+  --last: #bc393e;
+}
+.i-type.blue {
+  --angle: 180deg;
+  --first: #497bb6;
+  --middle: #497bb6;
+  --last: #497bb6;
+}
+dialog canvas {
+  display: none;
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 2px #0006) drop-shadow(var(--dx) var(--dy) 15px #0006);
+}
+dialog.flexing {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+dialog.flexing img,
+dialog.flexing::before {
+  opacity: 0;
+}
+dialog.flexing canvas {
+  display: block;
 }
 dialog::backdrop {
   background: #101624df;
 }
+/* The three 2400 × 1080 stills contain a centred 1920 × 1080 frame. */
+dialog img.widescreen {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: min(1920px, 94vw - var(--left) - var(--right),
+    (92dvh - var(--top) - var(--base)) * 16 / 9);
+}
 dialog img {
+  position: relative;
+  touch-action: pinch-zoom;
+  filter: contrast(0.94) saturate(0.92) blur(0.4px);
   display: block;
-  max-width: 92vw;
-  max-height: 88vh;
+  max-width: calc(94vw - var(--left) - var(--right));
+  max-height: calc(92vh - var(--top) - var(--base));
+  max-height: calc(92dvh - var(--top) - var(--base));
+  /* Feather only the join, leaving the picture centre opaque. */
+  --edge: transparent, #000 1.8px, #000 calc(100% - 1.8px), transparent;
+  mask-image: linear-gradient(to right, var(--edge)), linear-gradient(var(--edge));
+  mask-composite: intersect;
 }
 footer {
   font-size: 14px;
@@ -296,14 +447,12 @@ header h2 {
 .duo > div {
   min-width: 0;
 }
-.pictures {
-  grid-template-rows: 2fr 1fr;
-  aspect-ratio: 1.15;
-}
 .pictures button:first-child {
   grid-column: span 2;
 }
 .pictures button {
+  width: 100%;
+  aspect-ratio: 16 / 9;
   min-height: 0;
   position: relative;
 }
