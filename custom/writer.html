@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Takina · 写文章</title>
+  <link rel="stylesheet" href="./writer.css" />
+  <body>
+    <header>
+      <img alt="" id="avatar" /><b>Takina</b><span class="badge">写作</span>
+      <select id="posts" aria-label="选择文章">
+        <option value="">新文章</option>
+      </select>
+      <button id="new">＋ 新建</button>
+      <button id="close" aria-label="返回博客" title="返回博客，保留编辑内容">
+        ×
+      </button>
+    </header>
+    <main>
+      <iframe
+        title="即时预览"
+        sandbox="allow-same-origin"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <section id="composer">
+        <div class="row">
+          <strong>编辑</strong>
+          <input
+            id="slug"
+            aria-label="文章链接名"
+            placeholder="文章链接名，如 campus-life"
+            spellcheck="false"
+          />
+          <button id="lang" hidden>EN</button>
+          <button id="metadata" title="编辑标题、日期和标签">文章信息</button>
+          <button id="min" title="收起编辑窗" aria-label="收起编辑窗">−</button>
+          <button id="max" title="放大编辑窗" aria-label="放大编辑窗">⛶</button>
+        </div>
+        <textarea
+          id="meta"
+          hidden
+          aria-label="文章信息"
+          spellcheck="false"
+        ></textarea>
+        <textarea
+          id="text"
+          aria-label="Markdown 正文"
+          placeholder="写点什么吧…  支持 Markdown、HTML 和 CSS，可粘贴或拖入媒体文件。"
+          spellcheck="false"
+        ></textarea>
+        <div class="row tools">
+          <button id="save" disabled>保存</button>
+          <button id="layout" title="切换上下或左右布局">分栏</button>
+          <button id="upload" title="插入图片、音频或视频（最大 64 MiB）">
+            ＋ 媒体
+          </button>
+          <input
+            id="file"
+            type="file"
+            accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.webm,.mp3,.wav,.ogg"
+            hidden
+            multiple
+          />
+          <div id="format"></div>
+        </div>
+        <div class="status">
+          <span role="status" id="status">正在连接本机…</span
+          ><span id="count"></span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./writer.js"></script>
+  </body>
+</html>

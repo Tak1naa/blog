@@ -4273,23 +4273,31 @@ function fi(a, t, e, i, r = Math.random) {
 class pi {
   constructor(t) {
     this.toolbar = t;
-    const e = /^#write=(\d{4,5})\.([\da-f-]{36})$/.exec(location.hash), i = e?.[1] ?? sessionStorage.getItem("ff-writer-port");
-    !i || !/^\d{4,5}$/.test(i) || +i < 1024 || +i > 65535 || (e && history.replaceState(
+    const e = /^#write=(\d{4,5})\.([\da-f-]{36})$/.exec(location.hash), i = location.hostname === "127.0.0.1" || location.hostname === "localhost" ? e?.[1] ?? sessionStorage.getItem("ff-writer-port") : null;
+    this.online = !i || !/^\d{4,5}$/.test(i) || +i < 1024 || +i > 65535, e && history.replaceState(
       history.state,
       "",
       location.pathname + location.search
-    ), this.origin = "http://127.0.0.1:" + i, this.frame.title = "文章编辑器", this.frame.className = "ff-writer", this.frame.hidden = !0, this.frame.referrerPolicy = "no-referrer", this.frame.src = this.origin + "/" + (e ? "#" + e[2] : ""), this.button.className = "ff-nav-btn ff-write-button", this.button.type = "button", this.button.onclick = () => this.toggle(this.frame.hidden), window.addEventListener("message", this.receive), document.body.append(this.frame), this.observer.observe(document.documentElement, {
+    ), this.origin = this.online ? location.origin : "http://127.0.0.1:" + i, this.frame.title = "文章编辑器", this.frame.className = "ff-writer", this.frame.hidden = !0, this.frame.referrerPolicy = "no-referrer", this.online || (this.frame.src = this.origin + "/" + (e ? "#" + e[2] : "")), this.button.className = "ff-nav-btn ff-write-button", this.button.type = "button", this.button.onclick = () => this.toggle(this.frame.hidden), window.addEventListener("message", this.receive), document.body.append(this.frame), this.online && (this.ready = !0, this.toolbar.prepend(this.button), this.refresh()), this.observer.observe(document.documentElement, {
       attributes: !0,
       attributeFilter: ["data-theme"]
-    }));
+    });
   }
   button = document.createElement("button");
   frame = document.createElement("iframe");
   observer = new MutationObserver(() => this.sync());
   origin = "";
+  online = !1;
   ready = !1;
   receive = (t) => {
-    t.origin !== this.origin || t.source !== this.frame.contentWindow || (t.data === "writer-ready" ? (this.ready = !0, sessionStorage.setItem("ff-writer-port", new URL(this.origin).port), this.toolbar.prepend(this.button), this.sync(), this.refresh()) : t.data === "writer-close" ? this.toggle(!1) : t.data === "writer-locked" && sessionStorage.removeItem("ff-writer-port"));
+    if (!(t.origin !== this.origin || t.source !== this.frame.contentWindow))
+      if (t.data === "writer-ready") {
+        if (this.online) {
+          this.sync(), this.frame.hidden || this.toggle(!0);
+          return;
+        }
+        this.ready = !0, sessionStorage.setItem("ff-writer-port", new URL(this.origin).port), this.toolbar.prepend(this.button), this.sync(), this.refresh();
+      } else t.data === "writer-close" ? this.toggle(!1) : t.data === "writer-locked" && sessionStorage.removeItem("ff-writer-port");
   };
   get slug() {
     return location.pathname.match(
@@ -4308,7 +4316,7 @@ class pi {
     );
   }
   toggle(t) {
-    this.frame.hidden = !t, document.documentElement.classList.toggle("ff-writing", t), this.button.setAttribute("aria-expanded", String(t)), t && (this.frame.contentWindow?.postMessage(
+    this.frame.hidden = !t, document.documentElement.classList.toggle("ff-writing", t), this.button.setAttribute("aria-expanded", String(t)), t && (this.online && !this.frame.hasAttribute("src") && (this.frame.src = (location.pathname.startsWith("/blog/") ? "/blog/" : "/") + "custom/writer.html"), this.frame.contentWindow?.postMessage(
       { type: "writer-open", slug: this.slug },
       this.origin
     ), this.frame.focus());
@@ -4984,7 +4992,7 @@ class Bi {
     const t = ++this.live2dGeneration;
     if (!(this.settings.minimal || !this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
       try {
-        const { Live2DManager: e } = await import("./live2d-B8gG5hTc.js");
+        const { Live2DManager: e } = await import("./live2d-Ctv-ImNa.js");
         if (t !== this.live2dGeneration) return;
         this.live2d = new e(this.config.live2d, { perch: () => this.dock.anchor() }), await this.live2d.start();
       } catch (e) {
