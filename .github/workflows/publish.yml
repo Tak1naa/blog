@@ -1,0 +1,69 @@
+name: Publish blog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'source/_posts/**'
+      - 'source/media/uploads/**'
+
+permissions: {}
+concurrency:
+  group: blog-publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/build-pages.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: artifacts/pages/site/blog/
+          include-hidden-files: true
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: blog-pages
+          path: pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Publish verified site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(jq -r .sourceCommit site/release.json)" = "$GITHUB_SHA"
+          test -s site/index.html
+          test ! -e site/.git
+          rsync -a --delete --exclude=.git site/ pages/
+          cd pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish $GITHUB_SHA"
+          git push origin HEAD:blog-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
