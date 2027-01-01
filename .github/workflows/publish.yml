@@ -8,6 +8,8 @@ on:
       - 'source/media/uploads/**'
 
 permissions: {}
+env:
+  VITE_WRITER_AUTH_URL: ${{ vars.VITE_WRITER_AUTH_URL }}
 concurrency:
   group: blog-publication
   cancel-in-progress: false

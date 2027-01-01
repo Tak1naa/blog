@@ -2037,20 +2037,30 @@ html[data-theme="light"]:not([data-minimal="true"]) .ff-hero-copy .ff-quote-sour
 }
 
 .ff-nav-actions .ff-write-button {
-  width: auto;
-  padding-inline: 10px !important;
+  font-size: 0;
+}
+.ff-write-button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5l5 5M3 21l5-1L21 7a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ff-writing .ff-write-button {
   background: var(--ff-category-hover);
   color: var(--ff-accent) !important;
-  white-space: nowrap;
 }
 .ff-writer:not([hidden]) {
+  color-scheme: light;
+  background: transparent !important;
+  border-radius: 0 !important;
   position: fixed;
   inset: 68px 0 0;
   width: 100%;
   height: calc(100dvh - 68px);
   border: 0;
   z-index: 10001;
-  background: var(--ff-reading-bg);
+  backdrop-filter: blur(9px);
 }
 html.ff-writing { overflow: hidden; }
 .ff-writing #page-header #nav {
@@ -2062,9 +2072,11 @@ html.ff-writing { overflow: hidden; }
 }
 
 @media (max-width: 768px) {
+  .ff-writer:not([hidden]) { top: 60px; height: calc(100dvh - 60px); }
   .ff-nav-actions .ff-write-button {
     width: 32px;
     font-size: 0;
   }
-  .ff-write-button::before { content: "✎"; font-size: 21px; }
+
 }
+html[data-theme="dark"] .ff-writer:not([hidden]) { color-scheme: dark; }

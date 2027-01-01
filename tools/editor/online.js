@@ -97,33 +97,69 @@ async function api(action,input) {
 }
 
 const gate=document.createElement("dialog");
-gate.innerHTML=`<form autocomplete="off">
-<h2>Takina · 在线写作</h2>
-<p>仅限 Tak1naa。请使用仅授权 <b>Tak1naa/blog</b> 的 GitHub 细粒度令牌，Contents 选择 Read and write。</p>
-<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">在 GitHub 创建令牌 ↗</a>
+gate.setAttribute("aria-labelledby","writer-title");
+gate.innerHTML=`<form autocomplete="off" tabindex="-1" autofocus>
+<button type="button" class="dismiss" aria-label="返回博客">×</button>
+<img src="${root}media/profile/avatar.webp" alt="">
+<h2 id="writer-title">Takina 的写作台</h2>
+<p>仅限博主 @Tak1naa 进入</p>
+<button type="button" id="github-login"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3.1c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>使用 GitHub 登录</button>
+<p role="alert"></p>
+<details><summary>使用细粒度令牌</summary>
+<p>仅授权 Tak1naa/blog 的 Contents 读写权限。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a></p>
 <input type="password" required autocomplete="off" placeholder="GitHub 细粒度令牌" aria-label="GitHub 细粒度令牌">
-<p role="alert">仅在本页内存中使用。退出后需重新验证。</p>
-<button type="button">返回博客</button> <button type="submit">验证并进入</button></form>`;
+<button type="submit">验证并进入</button></details></form>`;
+document.documentElement.classList.add("login");
 document.body.append(gate);
 gate.showModal();
-const close=()=>parent.postMessage("writer-close", location.origin);
+let poll;
+const close=()=>{poll?.abort();parent.postMessage("writer-close",location.origin)};
 gate.oncancel=e=>{e.preventDefault();close()};
-gate.querySelector("button").onclick=close;
+gate.querySelector(".dismiss").onclick=close;
+gate.onclick=e=>{if(e.target===gate)close()};
 window.addEventListener("message", e=>{
   if(e.source===parent && e.origin===location.origin && e.data?.type==="writer-theme")
     document.documentElement.dataset.theme=e.data.theme;
 });
 parent.postMessage("writer-ready",location.origin);
-$("status").textContent="等待验证";
-gate.querySelector("form").onsubmit=async e=>{
-  e.preventDefault();
-  const field=gate.querySelector("input"), button=gate.querySelector('[type=submit]');
-  token=field.value.trim();
-  field.value="";
-  button.disabled=true;
+const alert=gate.querySelector('[role=alert]');
+const oauth=import.meta.env.VITE_WRITER_AUTH_URL;
+async function authorize(signal){
+  if(!oauth)throw Error("GitHub 授权服务尚未配置，请暂用下方令牌。");
+  const popup=window.open("about:blank","_blank","popup,width=560,height=710");
+  if(!popup)throw Error("请允许 GitHub 登录弹窗");
+  popup.opener=null;
+  const secret=crypto.randomUUID()+crypto.randomUUID().slice(0,20);
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret));
+  const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replaceAll("+","-").replaceAll("/","_").replace("=","");
+  const start=popup.document.createElement("form");
+  start.action=oauth+"start?challenge="+challenge;
+  start.method="POST";
+  popup.document.body.append(start);
+  start.submit();
+  alert.textContent="请在 GitHub 窗口完成授权";
   try {
-    if (!/^github_pat_[a-zA-Z0-9_]*$/.test(token) || (await github("/user")).id!==52879885 || !(await github(repo)).permissions?.push)
-      throw Error("仅限博主使用 GitHub 细粒度令牌进入");
+    const deadline=Date.now()+180000;
+    while(Date.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,1500));
+      const result=await fetch(oauth+"result",{method:"POST",body:secret,credentials:"omit",redirect:"error",signal});
+      if(result.status===200)return result.text();
+      if(result.status!==202)throw Error("授权失败，请确认登录账号");
+    }
+    throw Error("授权超时，请重试");
+  }finally{popup.close()}
+}
+async function login(useGitHub){
+  const field=gate.querySelector("input"), button=gate.querySelector('[type=submit]');
+  if(button.disabled)return;
+  poll=new AbortController();
+  button.disabled=$("github-login").disabled=true;
+  alert.textContent="";
+  try {
+    token=useGitHub?await authorize(poll.signal):field.value.trim();
+    field.value="";
+    if ((!useGitHub && !/^github_pat_[a-zA-Z0-9_]*$/.test(token)) || (await github("/user")).id!==52879885 || !(await github(repo)).permissions?.push)
+      throw Error("仅限博主使用有仓库写入权限的账号进入");
     posts=await files("main");
     $("save").textContent="发布";
     $("new").insertAdjacentHTML("afterend",'<a id="progress" href="https://github.com/Tak1naa/blog/actions/workflows/publish.yml" target="_blank" rel="noopener">构建 ↗</a><button id="logout">退出</button>');
@@ -131,9 +167,12 @@ gate.querySelector("form").onsubmit=async e=>{
     window.onlineWriter=api;
     await import("./edit.js");
     gate.remove();
+    document.documentElement.classList.remove("login");
   } catch(err) {
     token="";
-    gate.querySelector('[role=alert]').textContent=err.message;
-    button.disabled=false;
+    alert.textContent=poll.signal.aborted?"":err.message;
+    button.disabled=$("github-login").disabled=false;
   }
-};
+}
+$("github-login").onclick=()=>login(true);
+gate.querySelector("form").onsubmit=e=>{e.preventDefault();login(false)};

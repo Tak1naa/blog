@@ -16,7 +16,7 @@ Features an aesthetic layout with a top hero title space, sticky sidebar, altern
 
 ### 在线发布
 
-打开 [博客](https://tak1naa.github.io/blog/) 的「写文章」或文章页的「编辑本文」，手机上点顶栏铅笔。仅限 Tak1naa。请在 GitHub 创建短期细粒度令牌，仓库仅选 Tak1naa/blog，Contents 选 Read and write。在可信的博客页面输入，令牌仅保留在页面内存中。点 × 只是收起，点「退出」或关闭标签页结束会话。
+打开 [博客](https://tak1naa.github.io/blog/) 的「写文章」或文章页的「编辑本文」，手机上点顶栏铅笔。仅限 Tak1naa。配置 [GitHub App 授权服务](services/writer-auth/README.md) 后可点击「使用 GitHub 登录」。备用方式为创建短期细粒度令牌，仓库仅选 Tak1naa/blog，Contents 选 Read and write。在可信的博客页面输入，令牌仅保留在页面内存中。点 × 只是收起，点「退出」或关闭标签页结束会话。
 
 新建时填写链接名，在「文章信息」中修改标题，点「返回正文」。支持 Markdown、HTML、内联 CSS 和媒体。在线预览使用 Marked，Hexo 特有语法以构建结果为准。点「发布」或 Ctrl+S 确认后，文章和引用的媒体会一起提交到公开仓库 main。冲突时先复制未保存的内容，再重新载入。不要上传隐私信息或未经检查的 HTML。
 
