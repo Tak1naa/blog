@@ -43,7 +43,14 @@ try {
   const home = new URL(url);
   await page.goto(home.origin + "/blog/");
   await page.waitForSelector(".ff-nav-theme");
-  assert.equal(await page.locator(".ff-write-button").count(), 0);
+  await page.locator(".ff-write-button").click();
+  const guest = page.frameLocator(".ff-writer");
+  await guest.locator("dialog input").fill("invalid");
+  await guest.locator("dialog button[type=submit]").click();
+  await guest.getByText(/仅限博主使用/).waitFor();
+  assert.equal(await guest.locator("#save").isDisabled(), true);
+  await guest.getByText("返回博客").click();
+  await page.locator(".ff-writer").waitFor({ state: "hidden" });
   home.pathname = "/blog/posts/bjtu-mcp/";
   await page.goto(home.href, { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "编辑本文" }).click();
