@@ -8,8 +8,7 @@ export class Writer {
 
   constructor(private toolbar: HTMLElement) {
     const launch = /^#write=(\d{4,5})\.([\da-f-]{36})$/.exec(location.hash);
-    const port = location.hostname === "127.0.0.1" || location.hostname === "localhost"
-      ? launch?.[1] ?? sessionStorage.getItem("ff-writer-port") : null;
+    const port = launch?.[1] ?? sessionStorage.getItem("ff-writer-port");
     this.online = !port || !/^\d{4,5}$/.test(port) || +port < 1024 || +port > 65535;
     if (launch)
       history.replaceState(
