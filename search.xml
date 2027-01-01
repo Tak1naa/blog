@@ -1,6 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>BJTU_MCP</title>
+    <url>/blog/posts/bjtu-mcp/</url>
+    <content><![CDATA[<p><a class="Github-embed github-repo-link" href="https://github.com/Tak1naa/BJTU_MCP" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span></a></p>
+
+<p>能动嘴的问题为什么要自己动手，Let GPT cook.</p>
+
+<p>基于 TUI 版交大自由行进行的二开。<del>具体看 readme 吧，详情有空补，我要睡大觉。</del></p>
+
+<h1 id="forum-heading-1">更新</h1>
+
+<p>睡醒了。</p>
+
+<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTU_MCP/releases/tag/cli-v1.1.2" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.1.2</span></a></p>
+
+<p>总的来说就是把之前交大自由行 TUI 版本面向用户的内容同步给了你的 agent，从面向用户的校园服务集成终端，升级为面向 AI Agent 的校园数据关联与个人事务统一调度平台。</p>
+
+<p>基本实现贾维斯的功能。<del>收到，已为您均匀涂抹全身。</del></p>
+
+<h2 id="forum-heading-2">构建了时间空间日程联动。</h2>
+<p>按学期、教学周、星期、楼号与连续节次筛选空教室，结合已同步的课程、考试和本地计划核对空闲时段。<br>
+通过 agent 实现先前作业通知机的功能，查询作业截止时间、提交状态及校内邮件标题摘要。</p>
+
+<h2 id="forum-heading-3">学业进度与培养方案解析</h2>
+
+<p><strong>相较于 TUI 版本最大的改动。支持通过教务系统 url 导入本人培养方案与学业进度。</strong>实现按本人入学年级、专业方向及指定方案版本核对课程号与学分，计算均分绩点，agent 依照学业进度给出选课建议。</p>
+
+<h2 id="forum-heading-4">引入未来日程预测</h2>
+
+<p>参考 <a href="https://bjtu.top/d/1723-%E7%9C%89%E7%9B%AE%E7%9A%84%E5%AD%A6%E6%A0%A1" rel="ugc nofollow">历史邮件安排</a> 建立向量库，对 <a href="https://memu.bjtu.top/" rel="ugc nofollow">https://memu.bjtu.top/</a> 进行了本地向量化，为模型提供语料参考。</p>
+
+<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg"><img src="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg" alt="" loading="lazy"></a></p>
+<blockquote class="uncited"><div><p>实际使用示例，此处使用缪斯，当然狗屁通也可以。</p></div></blockquote>
+]]></content>
+      <categories>
+        <category>Tools</category>
+      </categories>
+      <tags>
+        <tag>Rust</tag>
+        <tag>MCP</tag>
+        <tag>BJTU</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>BJTUselfService-Lite v1.1.0：交大自由行 TUI 版</title>
     <url>/blog/posts/bjtuselfservice-lite-v1/</url>
     <content><![CDATA[<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-11-21/1795287666-643814-exp.jpg"><img src="https://www.bjtu.top/assets/files/2026-11-21/1795287666-643814-exp.jpg" alt="" loading="lazy"></a></p>
@@ -527,44 +570,6 @@
       </tags>
   </entry>
   <entry>
-    <title>别他妈拿裸 IP 在公网上挂服务了</title>
-    <url>/blog/posts/stop-exposing-raw-ip-services/</url>
-    <content><![CDATA[<blockquote>
-<p>原文同步自 <a href="https://www.bjtu.top/d/1736">思源论坛讨论 #1736</a>。</p>
-</blockquote>
-<p>在公元 2026 年，由于<a href="https://openai.com/zh-Hans-CN/index/gpt-6-astra/">狗屁通 6.2</a>、<a href="https://www.anthropic.com/claude-opus-5-5">无损音频 5.5</a> 之类的高端<a href="https://baike.baidu.com/item/%E6%BA%9C%E6%BA%9C%E6%A2%85">溜溜梅</a>释放，社区里突然爆发了一场烈度堪比<a href="https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%82%BC%E9%92%A2%E9%93%81">大炼钢</a>的别样的校园墙重写大战。随便拉个初中生嘉豪过来都能拿<a href="https://cursor.com/agents">光标</a>十分钟搓个快的啊破爱后端或者本地大模型套壳页面，然后直接把云服务器的公网 IP 往群里一甩 <code>http://114.51.4.191:9810</code>，开始在社交媒体上吹牛逼“uu 们来用我的新项目”。哥们连一年三十块钱的域名都舍不得买，跟个<a href="https://zh.wikipedia.org/wiki/%E5%BC%A5%E8%AF%BA%E9%99%B6%E6%B4%9B%E6%96%AF">牛头人</a>爱好者一样把自己服务器挂公网上当 rbq。</p>
-<span id="more"></span>
-
-<h2 id="谁他妈在扫你的-8000-端口"><a href="#谁他妈在扫你的-8000-端口" class="headerlink" title="谁他妈在扫你的 8000 端口"></a>谁他妈在扫你的 8000 端口</h2><p>说起为什么不买域名，很多刚入门写了两行 <a href="https://zh.wikipedia.org/wiki/%E8%9F%92%E8%9B%87">Python</a> 的傻小子大概会说啊，我这破 IP 又没往外发过，谁他妈知道我上面跑了服务。</p>
-<p>公网 IPv4 地址拢共就那么四十多亿个，全世界无数个 Shodan、FOFA 测绘节点和自动化<a href="https://zh.wikipedia.org/wiki/%E8%82%89%E9%B8%A1">肉鸡</a>脚本 24 小时就在那按顺序挨个<a href="https://zh.wikipedia.org/wiki/%E6%B8%AF%E5%8F%A3">端口</a>敲门。你的 Uvicorn 刚在 8000 端口拉起来，服务器 IP 和端口指纹就已经被全网扫描器登记在案了。要是你挂的还是个没加鉴权的<a href="https://zh.wikipedia.org/wiki/%E7%BE%8A%E9%A9%BC">草泥马</a>或者套壳鹿鹿没接口，几分钟内不知道哪来的脚本就会顺着网线摸过来，<strong>用你充的五十块钱 API 额度去疯狂星期四。</strong></p>
-<p>你哪怕肯花三十块钱买个域名，甚至都不用自己动手在 Nginx 里写死凡是拿纯数字 IP 直连直接掐断丢个 <a href="https://zh.wikipedia.org/wiki/%E5%9B%9B%E7%9A%84%E7%A6%81%E5%BF%8C">444</a>。那些 script kids 的扫描器只认 IP 拿不到域名，连一次完整的 HTTP <a href="https://zh.wikipedia.org/wiki/%E6%8F%A1%E6%89%8B">握手</a> 都建不起来。</p>
-<h2 id="计算机从业者一定要他妈的有计算机基础知识"><a href="#计算机从业者一定要他妈的有计算机基础知识" class="headerlink" title="计算机从业者一定要他妈的有计算机基础知识"></a>计算机从业者一定要他妈的有计算机基础知识</h2><p>很多新手许愿完一股梅味的代码既不删测试文件也不关调试模式，直接就把裸 IP 往外扔，反正大肥鱼写的，自己也看不懂。**代码审查？审个屁！**让 agent 审查 vibe 代码，啊这个这个这个有这么方便的方式你怎么不早点告诉我。</p>
-<p>现在网上一抓一大把的开源漏洞扫描器，像 Nikto、OWASP ZAP 这种玩意根本不需要什么高深黑客技术，下载下来点两下鼠标，几分钟内就能对着你的地址操几千个探测请求，扔在根目录没删的 <code>.env</code> 文件，直接暴露在公网的 <code>.git</code> 目录，还有 Python FastAPI 默认开着你可能都不知道是啥的 <code>/docs</code> 和 <code>/openapi.json</code> 接口文档。</p>
-<p>你拿裸 IP 挂服务，等于在你的后端进程前<strong>按 E 打开外套</strong>，扫描器发出来的这几千个探测包 100% 全砸到你的进程上。知道的知道你在公网部署 Web 服务，不知道的还以为你在给自己那台小机器办粉丝感谢祭。只要目录权限稍微有一点疏漏，几秒钟内敏感配置就被拖得一干二净直接<strong>露出失败返回自宅</strong>。更别提 OWASP ZAP 跑起主动扫描，随便触发个慢查询死循环，或者有人顺着真实 IP 打一波流量攻击，你那台 1 核 2G 的小水管当场就能原地宕机失神，按量计费的流量包直接给你刷到欠费停机。</p>
-<p>要躲开这些破事，你得套上域名把流量接进 Cloudflare 这类边缘防护网络。外面解析出来的全是 CDN 节点 IP，源站真实 IP 严严实实藏在后面，安全组设成仅放行回源 IP 段，外人连你源站门牌号都摸不到。Nikto 或者 ZAP 刚发几十个高频 404 探测，边缘层的 WAF 和速率限制就能认出来把对面 IP 封死，脏流量连你服务器的边都摸不到。</p>
-<h2 id="你在传三小明文"><a href="#你在传三小明文" class="headerlink" title="你在传三小明文"></a>你在传三小明文</h2><p>Let’s Encrypt 这种主流免费 CA 机构压根不支持给裸 IP 签发常规<a href="https://zh.wikipedia.org/wiki/%E7%BB%93%E5%A9%9A%E8%AF%81">证书</a>，有域名的话配个 ACME 协议三分钟就能白嫖全自动续期的正规 TLS 1.3 证书，没域名你是沾不上这个边了。</p>
-<p>于是公网上就冒出来一群人，裸 IP 跑着 <code>http://</code> <a href="https://zh.wikipedia.org/wiki/%E6%98%8E%E6%9C%9D">明文</a>连接，还在那美滋滋地传登录密码和 <code>Authorization: Bearer sk-xxx</code> 密钥。流量在公网路由节点上就是纯明文<a href="https://zh.wikipedia.org/wiki/%E8%A3%B8%E5%A5%94">裸奔</a>，随便在哪个公共 Wi-Fi 或者中间网关<a href="https://zh.wikipedia.org/wiki/%E6%8A%93%E5%91%A8">抓个包</a>，你的账号密码和 API Key 看得一清二楚。最他妈好笑的是还有头铁的，非要自己搓个自签证书，然后在客户端代码里写死 <code>verify=False</code> 跳过校验。你是不是跟证书校验有什么深仇大恨？写完这行代码之后跟没加密没有任何区别，中间人想劫持随便劫持。</p>
-<h3 id="别抬杠说能签裸-IP-证书了"><a href="#别抬杠说能签裸-IP-证书了" class="headerlink" title="别抬杠说能签裸 IP 证书了"></a>别抬杠说能签裸 IP 证书了</h3><p>大肥鱼说都公元 2026 年了，Let’s Encrypt 年初已经放开了裸 IP 证书，大不了去薅个裸 IP 的 HTTPS，或者直接花钱买商业 IP 证书？</p>
-<p>确实啊，Let’s Encrypt 确实支持签裸 IP 了，但强制爱 <code>shortlived</code> 短命配置，有效期拢共就 160 个小时，而且只认 <code>http-01</code> 和 <code>tls-alpn-01</code> 验证，压根没有 <code>dns-01</code>。为了每两三天自动续一次命，你服务器的 80 或者 443 端口必须常年给公网上贡，连关端口上隧道的资格都没有。然后大模型会推荐你花钱买商业 IP 证书或者去折腾免费额度卡死的 ZeroSSL，你有那个冤枉钱和折腾续期的功夫，够买多少年正经域名了？</p>
-<p>就算你真给裸 IP 裹上这层 TLS <a href="https://zh.wikipedia.org/wiki/%E4%BF%9D%E9%B2%9C%E8%86%9C">保鲜膜</a>，除了不让 f12 嘉豪明文抓包，前面那一堆烂事照样一件没少。正经 CA 签出来的证书全都要写进公开的 Certificate Transparency（CT）日志，你的 IP 刚签完证书，全球虎视眈眈 CT 日志的扫描器立马就能收到<a href="https://zh.wikipedia.org/wiki/%E5%B9%BF%E6%92%AD%E7%94%B5%E5%8F%B0">广播</a>，**来全体目光向我看齐，看我看我，**我这台机器刚开了 443。Cloudflare 免费套 CDN 藏源站、边缘 WAF 这些东西全得绑域名，换台云服务器换个 IP 客户端里写死的地址还直接全废。Nikto 和 OWASP ZAP 照样拿着 <code>https://114.51.4.191:9810</code> 给你后端灌成奶油泡芙，带个套就算加密把你那台 1 核 2G 干到宕机失神。</p>
-<h2 id="顺便把你那些破端口全关了"><a href="#顺便把你那些破端口全关了" class="headerlink" title="顺便把你那些破端口全关了"></a>顺便把你那些破端口全关了</h2><p>剩下的我有点懒得喷了，再提一嘴端口。很多人为了让外网连上自己写的小玩具，被忽悠进云厂商安全组把 8000、3000 端口直接对着 <code>0.0.0.0/0</code> 全放开。你向人工智障许愿随便冒烟出来的原生 HTTP Server 根本不是用来抗公网恶意流窜 AI 的，直接上公网过两天上面就会多个得了赛博精神病的摇滚豆包。</p>
-<p>上了域名之后直接挂 Cloudflare Tunnel 这类零信任<a href="https://zh.wikipedia.org/wiki/%E5%9C%B0%E9%81%93%E6%88%98">隧道</a>，把服务器安全组的入站规则全部拒绝，公网端口一个都不开，让本地守护进程主动往外连边缘网关。全世界扫描器再去扫你服务器 IP，只会看到所有端口全关。</p>
-<p>注册个普通域名一年，少吃一两顿拼好饭，把反代自动证书配好，全靠大模型你还他妈不如扔 <code>http://localhost:4000</code>。</p>
-<blockquote>
-<p>参考文献：<a href="https://cubk.cn/articles/stop-rewriting-minecraft-stuff-with-llm">别他妈使用 Rust 重写 Minecraft 的东西了</a> — 过于生草看到第三行就绷不住了。</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>Security</category>
-      </categories>
-      <tags>
-        <tag>Networking</tag>
-        <tag>TLS</tag>
-        <tag>Cloudflare</tag>
-        <tag>Security</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>真是意气风发啊校园网之测测bps</title>
     <url>/blog/posts/speedtest-architecture/</url>
     <content><![CDATA[<h1 id="forum-heading-1">Tak1na 自建测速</h1>
@@ -623,46 +628,41 @@
       </tags>
   </entry>
   <entry>
-    <title>BJTU_MCP</title>
-    <url>/blog/posts/bjtu-mcp/</url>
-    <content><![CDATA[<p><a class="Github-embed github-repo-link" href="https://github.com/Tak1naa/BJTU_MCP" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span></a></p>
+    <title>别他妈拿裸 IP 在公网上挂服务了</title>
+    <url>/blog/posts/stop-exposing-raw-ip-services/</url>
+    <content><![CDATA[<blockquote>
+<p>原文同步自 <a href="https://www.bjtu.top/d/1736">思源论坛讨论 #1736</a>。</p>
+</blockquote>
+<p>在公元 2026 年，由于<a href="https://openai.com/zh-Hans-CN/index/gpt-6-astra/">狗屁通 6.2</a>、<a href="https://www.anthropic.com/claude-opus-5-5">无损音频 5.5</a> 之类的高端<a href="https://baike.baidu.com/item/%E6%BA%9C%E6%BA%9C%E6%A2%85">溜溜梅</a>释放，社区里突然爆发了一场烈度堪比<a href="https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%82%BC%E9%92%A2%E9%93%81">大炼钢</a>的别样的校园墙重写大战。随便拉个初中生嘉豪过来都能拿<a href="https://cursor.com/agents">光标</a>十分钟搓个快的啊破爱后端或者本地大模型套壳页面，然后直接把云服务器的公网 IP 往群里一甩 <code>http://114.51.4.191:9810</code>，开始在社交媒体上吹牛逼“uu 们来用我的新项目”。哥们连一年三十块钱的域名都舍不得买，跟个<a href="https://zh.wikipedia.org/wiki/%E5%BC%A5%E8%AF%BA%E9%99%B6%E6%B4%9B%E6%96%AF">牛头人</a>爱好者一样把自己服务器挂公网上当 rbq。</p>
+<span id="more"></span>
 
-<p>能动嘴的问题为什么要自己动手，Let GPT cook.</p>
-
-<p>基于 TUI 版交大自由行进行的二开。<del>具体看 readme 吧，详情有空补，我要睡大觉。</del></p>
-
-<h1 id="forum-heading-1">更新</h1>
-
-<p>睡醒了。</p>
-
-<p><a class="Github-embed github-release-link" href="https://github.com/Tak1naa/BJTU_MCP/releases/tag/cli-v1.1.2" target="_blank" rel="ugc noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span class="github-repo-name">Tak1naa/BJTU_MCP</span><i class="fas fa-tag" aria-hidden="true"></i><span class="github-release-link--tag">cli-v1.1.2</span></a></p>
-
-<p>总的来说就是把之前交大自由行 TUI 版本面向用户的内容同步给了你的 agent，从面向用户的校园服务集成终端，升级为面向 AI Agent 的校园数据关联与个人事务统一调度平台。</p>
-
-<p>基本实现贾维斯的功能。<del>收到，已为您均匀涂抹全身。</del></p>
-
-<h2 id="forum-heading-2">构建了时间空间日程联动。</h2>
-<p>按学期、教学周、星期、楼号与连续节次筛选空教室，结合已同步的课程、考试和本地计划核对空闲时段。<br>
-通过 agent 实现先前作业通知机的功能，查询作业截止时间、提交状态及校内邮件标题摘要。</p>
-
-<h2 id="forum-heading-3">学业进度与培养方案解析</h2>
-
-<p><strong>相较于 TUI 版本最大的改动。支持通过教务系统 url 导入本人培养方案与学业进度。</strong>实现按本人入学年级、专业方向及指定方案版本核对课程号与学分，计算均分绩点，agent 依照学业进度给出选课建议。</p>
-
-<h2 id="forum-heading-4">引入未来日程预测</h2>
-
-<p>参考 <a href="https://bjtu.top/d/1723-%E7%9C%89%E7%9B%AE%E7%9A%84%E5%AD%A6%E6%A0%A1" rel="ugc nofollow">历史邮件安排</a> 建立向量库，对 <a href="https://memu.bjtu.top/" rel="ugc nofollow">https://memu.bjtu.top/</a> 进行了本地向量化，为模型提供语料参考。</p>
-
-<p><a data-fancybox="single" href="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg"><img src="https://www.bjtu.top/assets/files/2026-12-28/1798444561-132731-b72cdf911134547ed42d965a2b004bae.jpg" alt="" loading="lazy"></a></p>
-<blockquote class="uncited"><div><p>实际使用示例，此处使用缪斯，当然狗屁通也可以。</p></div></blockquote>
+<h2 id="谁他妈在扫你的-8000-端口"><a href="#谁他妈在扫你的-8000-端口" class="headerlink" title="谁他妈在扫你的 8000 端口"></a>谁他妈在扫你的 8000 端口</h2><p>说起为什么不买域名，很多刚入门写了两行 <a href="https://zh.wikipedia.org/wiki/%E8%9F%92%E8%9B%87">Python</a> 的傻小子大概会说啊，我这破 IP 又没往外发过，谁他妈知道我上面跑了服务。</p>
+<p>公网 IPv4 地址拢共就那么四十多亿个，全世界无数个 Shodan、FOFA 测绘节点和自动化<a href="https://zh.wikipedia.org/wiki/%E8%82%89%E9%B8%A1">肉鸡</a>脚本 24 小时就在那按顺序挨个<a href="https://zh.wikipedia.org/wiki/%E6%B8%AF%E5%8F%A3">端口</a>敲门。你的 Uvicorn 刚在 8000 端口拉起来，服务器 IP 和端口指纹就已经被全网扫描器登记在案了。要是你挂的还是个没加鉴权的<a href="https://zh.wikipedia.org/wiki/%E7%BE%8A%E9%A9%BC">草泥马</a>或者套壳鹿鹿没接口，几分钟内不知道哪来的脚本就会顺着网线摸过来，<strong>用你充的五十块钱 API 额度去疯狂星期四。</strong></p>
+<p>你哪怕肯花三十块钱买个域名，甚至都不用自己动手在 Nginx 里写死凡是拿纯数字 IP 直连直接掐断丢个 <a href="https://zh.wikipedia.org/wiki/%E5%9B%9B%E7%9A%84%E7%A6%81%E5%BF%8C">444</a>。那些 script kids 的扫描器只认 IP 拿不到域名，连一次完整的 HTTP <a href="https://zh.wikipedia.org/wiki/%E6%8F%A1%E6%89%8B">握手</a> 都建不起来。</p>
+<h2 id="计算机从业者一定要他妈的有计算机基础知识"><a href="#计算机从业者一定要他妈的有计算机基础知识" class="headerlink" title="计算机从业者一定要他妈的有计算机基础知识"></a>计算机从业者一定要他妈的有计算机基础知识</h2><p>很多新手许愿完一股梅味的代码既不删测试文件也不关调试模式，直接就把裸 IP 往外扔，反正大肥鱼写的，自己也看不懂。**代码审查？审个屁！**让 agent 审查 vibe 代码，啊这个这个这个有这么方便的方式你怎么不早点告诉我。</p>
+<p>现在网上一抓一大把的开源漏洞扫描器，像 Nikto、OWASP ZAP 这种玩意根本不需要什么高深黑客技术，下载下来点两下鼠标，几分钟内就能对着你的地址操几千个探测请求，扔在根目录没删的 <code>.env</code> 文件，直接暴露在公网的 <code>.git</code> 目录，还有 Python FastAPI 默认开着你可能都不知道是啥的 <code>/docs</code> 和 <code>/openapi.json</code> 接口文档。</p>
+<p>你拿裸 IP 挂服务，等于在你的后端进程前<strong>按 E 打开外套</strong>，扫描器发出来的这几千个探测包 100% 全砸到你的进程上。知道的知道你在公网部署 Web 服务，不知道的还以为你在给自己那台小机器办粉丝感谢祭。只要目录权限稍微有一点疏漏，几秒钟内敏感配置就被拖得一干二净直接<strong>露出失败返回自宅</strong>。更别提 OWASP ZAP 跑起主动扫描，随便触发个慢查询死循环，或者有人顺着真实 IP 打一波流量攻击，你那台 1 核 2G 的小水管当场就能原地宕机失神，按量计费的流量包直接给你刷到欠费停机。</p>
+<p>要躲开这些破事，你得套上域名把流量接进 Cloudflare 这类边缘防护网络。外面解析出来的全是 CDN 节点 IP，源站真实 IP 严严实实藏在后面，安全组设成仅放行回源 IP 段，外人连你源站门牌号都摸不到。Nikto 或者 ZAP 刚发几十个高频 404 探测，边缘层的 WAF 和速率限制就能认出来把对面 IP 封死，脏流量连你服务器的边都摸不到。</p>
+<h2 id="你在传三小明文"><a href="#你在传三小明文" class="headerlink" title="你在传三小明文"></a>你在传三小明文</h2><p>Let’s Encrypt 这种主流免费 CA 机构压根不支持给裸 IP 签发常规<a href="https://zh.wikipedia.org/wiki/%E7%BB%93%E5%A9%9A%E8%AF%81">证书</a>，有域名的话配个 ACME 协议三分钟就能白嫖全自动续期的正规 TLS 1.3 证书，没域名你是沾不上这个边了。</p>
+<p>于是公网上就冒出来一群人，裸 IP 跑着 <code>http://</code> <a href="https://zh.wikipedia.org/wiki/%E6%98%8E%E6%9C%9D">明文</a>连接，还在那美滋滋地传登录密码和 <code>Authorization: Bearer sk-xxx</code> 密钥。流量在公网路由节点上就是纯明文<a href="https://zh.wikipedia.org/wiki/%E8%A3%B8%E5%A5%94">裸奔</a>，随便在哪个公共 Wi-Fi 或者中间网关<a href="https://zh.wikipedia.org/wiki/%E6%8A%93%E5%91%A8">抓个包</a>，你的账号密码和 API Key 看得一清二楚。最他妈好笑的是还有头铁的，非要自己搓个自签证书，然后在客户端代码里写死 <code>verify=False</code> 跳过校验。你是不是跟证书校验有什么深仇大恨？写完这行代码之后跟没加密没有任何区别，中间人想劫持随便劫持。</p>
+<h3 id="别抬杠说能签裸-IP-证书了"><a href="#别抬杠说能签裸-IP-证书了" class="headerlink" title="别抬杠说能签裸 IP 证书了"></a>别抬杠说能签裸 IP 证书了</h3><p>大肥鱼说都公元 2026 年了，Let’s Encrypt 年初已经放开了裸 IP 证书，大不了去薅个裸 IP 的 HTTPS，或者直接花钱买商业 IP 证书？</p>
+<p>确实啊，Let’s Encrypt 确实支持签裸 IP 了，但强制爱 <code>shortlived</code> 短命配置，有效期拢共就 160 个小时，而且只认 <code>http-01</code> 和 <code>tls-alpn-01</code> 验证，压根没有 <code>dns-01</code>。为了每两三天自动续一次命，你服务器的 80 或者 443 端口必须常年给公网上贡，连关端口上隧道的资格都没有。然后大模型会推荐你花钱买商业 IP 证书或者去折腾免费额度卡死的 ZeroSSL，你有那个冤枉钱和折腾续期的功夫，够买多少年正经域名了？</p>
+<p>就算你真给裸 IP 裹上这层 TLS <a href="https://zh.wikipedia.org/wiki/%E4%BF%9D%E9%B2%9C%E8%86%9C">保鲜膜</a>，除了不让 f12 嘉豪明文抓包，前面那一堆烂事照样一件没少。正经 CA 签出来的证书全都要写进公开的 Certificate Transparency（CT）日志，你的 IP 刚签完证书，全球虎视眈眈 CT 日志的扫描器立马就能收到<a href="https://zh.wikipedia.org/wiki/%E5%B9%BF%E6%92%AD%E7%94%B5%E5%8F%B0">广播</a>，**来全体目光向我看齐，看我看我，**我这台机器刚开了 443。Cloudflare 免费套 CDN 藏源站、边缘 WAF 这些东西全得绑域名，换台云服务器换个 IP 客户端里写死的地址还直接全废。Nikto 和 OWASP ZAP 照样拿着 <code>https://114.51.4.191:9810</code> 给你后端灌成奶油泡芙，带个套就算加密把你那台 1 核 2G 干到宕机失神。</p>
+<h2 id="顺便把你那些破端口全关了"><a href="#顺便把你那些破端口全关了" class="headerlink" title="顺便把你那些破端口全关了"></a>顺便把你那些破端口全关了</h2><p>剩下的我有点懒得喷了，再提一嘴端口。很多人为了让外网连上自己写的小玩具，被忽悠进云厂商安全组把 8000、3000 端口直接对着 <code>0.0.0.0/0</code> 全放开。你向人工智障许愿随便冒烟出来的原生 HTTP Server 根本不是用来抗公网恶意流窜 AI 的，直接上公网过两天上面就会多个得了赛博精神病的摇滚豆包。</p>
+<p>上了域名之后直接挂 Cloudflare Tunnel 这类零信任<a href="https://zh.wikipedia.org/wiki/%E5%9C%B0%E9%81%93%E6%88%98">隧道</a>，把服务器安全组的入站规则全部拒绝，公网端口一个都不开，让本地守护进程主动往外连边缘网关。全世界扫描器再去扫你服务器 IP，只会看到所有端口全关。</p>
+<p>注册个普通域名一年，少吃一两顿拼好饭，把反代自动证书配好，全靠大模型你还他妈不如扔 <code>http://localhost:4000</code>。</p>
+<blockquote>
+<p>参考文献：<a href="https://cubk.cn/articles/stop-rewriting-minecraft-stuff-with-llm">别他妈使用 Rust 重写 Minecraft 的东西了</a> — 过于生草看到第三行就绷不住了。</p>
+</blockquote>
 ]]></content>
       <categories>
-        <category>Tools</category>
+        <category>Security</category>
       </categories>
       <tags>
-        <tag>Rust</tag>
-        <tag>MCP</tag>
-        <tag>BJTU</tag>
+        <tag>Networking</tag>
+        <tag>TLS</tag>
+        <tag>Cloudflare</tag>
+        <tag>Security</tag>
       </tags>
   </entry>
 </search>
