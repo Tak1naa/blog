@@ -4273,7 +4273,7 @@ function fi(a, t, e, i, r = Math.random) {
 class pi {
   constructor(t) {
     this.toolbar = t;
-    const e = /^#write=(\d{4,5})\.([\da-f-]{36})$/.exec(location.hash), i = location.hostname === "127.0.0.1" || location.hostname === "localhost" ? e?.[1] ?? sessionStorage.getItem("ff-writer-port") : null;
+    const e = /^#write=(\d{4,5})\.([\da-f-]{36})$/.exec(location.hash), i = e?.[1] ?? sessionStorage.getItem("ff-writer-port");
     this.online = !i || !/^\d{4,5}$/.test(i) || +i < 1024 || +i > 65535, e && history.replaceState(
       history.state,
       "",
@@ -4992,7 +4992,7 @@ class Bi {
     const t = ++this.live2dGeneration;
     if (!(this.settings.minimal || !this.settings.live2d || !this.settings.effects || !this.config.live2d.enabled || this.reducedMotion || this.isMobile && !this.config.mobile.live2d))
       try {
-        const { Live2DManager: e } = await import("./live2d-Ctv-ImNa.js");
+        const { Live2DManager: e } = await import("./live2d-Dx1Y56vd.js");
         if (t !== this.live2dGeneration) return;
         this.live2d = new e(this.config.live2d, { perch: () => this.dock.anchor() }), await this.live2d.start();
       } catch (e) {
