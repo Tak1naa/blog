@@ -34,7 +34,7 @@ jobs:
       - run: docker build -f services/music-bridge/Dockerfile -t solitude-music-bridge:${{ github.sha }} .
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

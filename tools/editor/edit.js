@@ -4,11 +4,12 @@ const [text, meta, slug] = fields;
 const select = $("#posts"),
   pane = $("main"),
   frame = $("iframe");
-const blog = "__BLOG_ORIGIN__";
-let ticket = location.hash.slice(1);
-history.replaceState(null, "", "/");
+const online = window.onlineWriter;
+const blog = online ? location.origin : "__BLOG_ORIGIN__";
+let ticket = online ? "" : location.hash.slice(1);
+if (!online) history.replaceState(null, "", "/");
 let language = "zh-CN";
-let session = sessionStorage.getItem("editor"),
+let session = online || sessionStorage.getItem("editor"),
   revision = null,
   dirty = false,
   timer,
@@ -19,6 +20,7 @@ function status(message, error = false) {
   $("#status").classList.toggle("error", error);
 }
 async function api(path, data = {}, auth = session) {
+  if (online) return online(path, data);
   const r = await fetch("/" + path, {
     method: "POST",
     headers: { Authorization: "Bearer " + auth },
@@ -61,7 +63,7 @@ function preview() {
         if (doc.scrollingElement) doc.scrollingElement.scrollTop = scroll;
       };
       frame.srcdoc = `<!doctype html><html lang="zh-CN" data-theme="${document.documentElement.dataset.theme}"><meta charset="utf-8">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src ${location.origin} data: https://www.bjtu.top; media-src ${location.origin}; base-uri 'none'; form-action 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob: ${location.origin} data: https://www.bjtu.top; media-src blob: ${location.origin}; base-uri 'none'; form-action 'none'">
  <style>html{--ink:#1e293b;--title:#17213a;--accent:#4351c6;--muted:#56647d;--code:#e9edf8;background:#f8faff;color-scheme:light}html[data-theme=dark]{--ink:#f1f5ff;--title:#fafaff;--accent:#a1a6ff;--muted:#a9b3ca;--code:#20263a;background:#161926;color-scheme:dark}body{margin:24px auto 50px;max-width:980px;padding:0 5vw;color:var(--ink);font:17px/1.9 system-ui;overflow-wrap:anywhere}h1,h2,h3{line-height:1.35;color:var(--title)}h1{font-size:1.8em}a{color:var(--accent)}img,video,audio{max-width:100%}code,pre{background:var(--code);border-radius:5px;padding:3px 6px}pre{overflow:auto;padding:16px}blockquote{margin:0;border-left:3px solid var(--accent);padding-left:16px;color:var(--muted)}td,th{border:1px solid #405463;padding:6px}table{border-collapse:collapse}small{color:var(--accent)}</style>
  <small>Takina　 /　即时预览</small><h1>${safe.innerHTML}</h1>${html}</html>`;
     } catch (e) {
@@ -175,7 +177,7 @@ async function openPost(name) {
     if (frame.contentDocument?.scrollingElement)
       frame.contentDocument.scrollingElement.scrollTop = 0;
     preview();
-    status(name ? "已载入本地源码" : "填写英文链接名和标题，再切换到正文");
+    status(name ? "已载入文章源码" : "填写英文链接名和标题，再切换到正文");
   } finally {
     busy = false;
   }
@@ -193,6 +195,11 @@ $("#new").onclick = () => openPost("");
 async function save() {
   if (!session || busy || $("#save").disabled) return;
   busy = true;
+  if (online && !confirm("公开发布文章及引用的媒体到 Tak1naa/blog？")) {
+    busy = false;
+    return;
+  }
+  status(online ? "正在提交到 GitHub…" : "正在保存…");
   $("#save").disabled = true;
   slug.disabled = true;
   const input = {
@@ -207,6 +214,13 @@ async function save() {
     slug.disabled = true;
     if (input.meta === meta.value) meta.value = result.meta;
     dirty = input.text !== text.value || meta.value !== result.meta;
+    if (online) {
+      if (!Array.from(select.options).some(o => o.value === input.slug))
+        select.add(new Option(input.slug, input.slug));
+      select.value = input.slug;
+      status(dirty ? "已提交，另有新修改" : "已提交，等待 Pages 构建");
+      return;
+    }
     await list();
     select.value = input.slug;
     status(dirty ? "已保存，另有新修改" : "已保存到本地源码，尚未发布");

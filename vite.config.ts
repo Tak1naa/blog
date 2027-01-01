@@ -1,7 +1,19 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [{
+    name: "blog-writer",
+    buildStart() {
+      this.emitFile({ type: "chunk", id: resolve("tools/editor/online.js"), fileName: "writer.js" });
+      const read = (file: string) => readFileSync(resolve("tools/editor", file), "utf8");
+      this.emitFile({ type: "asset", fileName: "writer.css", source: read("edit.css") });
+      this.emitFile({ type: "asset", fileName: "writer.html", source: read("index.html")
+        .replace("/edit.css", "./writer.css")
+        .replace('<script src="/edit.js">', '<script type="module" src="./writer.js">') });
+    },
+  }, {
     name: "external-unmodified-cubism-core",
     enforce: "pre",
     transform(code, id) {

@@ -279,3 +279,20 @@ section {
     height: 28px;
   }
 }
+dialog {
+  width: min(420px, 92vw);
+  padding: 24px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+dialog::backdrop { background: var(--panel); }
+dialog h2 { margin-top: 0; }
+dialog input { width: 100%; margin-top: 20px; padding: 12px; }
+dialog a, #progress { color: var(--blue); }
+dialog button[type=submit] { color: var(--panel); background: var(--blue); }
+@media (max-width: 740px) {
+  header:has(#logout) { flex-wrap: wrap; }
+  header:has(#logout) :is(b, .badge, img) { display:none; }
+}

@@ -67,3 +67,33 @@ jobs:
           git diff --cached --quiet || git commit -m "Publish $GITHUB_SHA"
           git push origin HEAD:blog-pages
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  server-artifact:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build self-hosted edition
+        run: |
+          pnpm exec vite build
+          pnpm exec hexo generate --config _config.yml,deploy/_config.production.yml
+          node tools/prepare-subpath.mjs artifacts/deploy/raw artifacts/deploy/site /blog/
+          node tools/verify-subpath.mjs artifacts/deploy/site
+          jq -n --arg commit "$GITHUB_SHA" '{commit:$commit,release:$commit,builtAt:(now|todate)}' > artifacts/deploy/site/blog/release.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-site
+          path: artifacts/deploy/site/
+          retention-days: 7

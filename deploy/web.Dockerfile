@@ -7,6 +7,7 @@ RUN pnpm install --frozen-lockfile
 COPY _config.yml _config.solitude.yml ./
 COPY scripts ./scripts
 COPY src ./src
+COPY tools/editor ./tools/editor
 COPY source ./source
 RUN pnpm build
 
